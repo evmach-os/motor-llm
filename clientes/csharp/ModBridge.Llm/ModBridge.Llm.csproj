@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>ModBridge.Llm</RootNamespace>
+    <AssemblyName>ModBridge.Llm</AssemblyName>
+    <Description>Cliente opcional do motor-llm (gRPC local): conversa, sessões, imagem, quadros ao vivo, JSON tipado e ferramentas.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Google.Protobuf" />
+    <PackageReference Include="Grpc.Net.Client" />
+    <PackageReference Include="Grpc.Tools" PrivateAssets="All" IncludeAssets="runtime; build; native; contentfiles; analyzers; buildtransitive" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Fonte da verdade: o contrato do motor (namespace C# MotorLlm.Protocolo.V1). No modbridge: proto\motorllm\v1\motorllm.proto. -->
+    <Protobuf Include="..\..\..\protocolo\proto\motorllm.proto" ProtoRoot="..\..\..\protocolo\proto" GrpcServices="Client" />
+  </ItemGroup>
+
+</Project>

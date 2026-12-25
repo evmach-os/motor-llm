@@ -1,0 +1,85 @@
+﻿EvMach Motor LLM (protótipo) — o mestre dos modelos de linguagem desta máquina
+================================================================================
+
+USAR
+  1. Copie esta pasta inteira para onde quiser (não precisa instalar nada).
+  2. Execute EvMachMotorLLM.exe.
+  3. Na tela Modelos, baixe o Gemma 4 E2B (cerca de 10 GB) se a pasta dados\modelos ainda não o tiver.
+
+OUTROS MODELOS (Hugging Face)
+  Tela Modelos > Adicionar do Hugging Face: procure pelo nome (qwen3.5, gemma-4…) ou cole dono/modelo.
+  O motor confere cada resultado antes de baixar: diz se roda (e por que não, quando não roda) e se cabe na
+  placa ou só na RAM. Rodam os Gemma 4 E2B/E4B (e os Nemotron 3.5 Bolt da NVIDIA, feitos sobre eles), os
+  Qwen3.5 densos (0,8B a 27B), o LFM3, o Llama 3.x, o Granite (IBM) e o Ministral 3 (Mistral), e os ajustes
+  finos feitos sobre eles. Na mesma tela, "Recomendados para rodar junto com o jogo" sugere modelos por
+  faixa de memória (~1 GB, ~2 a 5 GB, ~8 GB), com as medidas e onde rodar cada um. O download continua de onde parou (até depois de fechar o app) e, ao terminar, o motor
+  testa o modelo sozinho. Modelos de acesso restrito pedem o token do Hugging Face (Configurações), que fica
+  criptografado para o seu usuário do Windows.
+
+COMPARAR MODELOS
+  Menu Comparar: roda a mesma bateria (387 cenários em 7 tipos: conversa de NPC, imagem, JSON, Escolher,
+  ferramentas, tradução e raciocínio) nos modelos escolhidos e mostra o acerto e os tempos contra a base.
+  - A base padrão é o Gemma 4 E4B, com as respostas medidas no desenvolvimento embutidas no programa
+    (referência): não precisa rodar nem baixar o E4B aqui. O acerto vale igual; os tempos da base são os da
+    máquina da medição (para comparar tempo, desligue "usar a referência" e rode a base aqui).
+  - O resultado fica em dados\comparacoes\<id>\resultado.json: é o arquivo para levar e trazer. Para ver
+    uma rodada feita em outra máquina, copie a pasta <id> para dados\comparacoes.
+  - Cenários extras (mesmo formato) podem ser postos em dados\comparacao\cenarios, sem recompilar.
+
+APRENDIZADO (nível "Escolher")
+  Um jogo (o modbridge) pode pedir ao motor para ESCOLHER uma ação de uma lista. O motor lê a situação e devolve
+  a chance de cada ação, sem escrever texto (dezenas de milissegundos na placa). Depois o jogo conta como foi a
+  escolha (dano levado, inimigo derrotado...), e o motor aprende quais ações dão certo em situações parecidas.
+  O modelo em si nunca muda: o que aprende é uma camada pequena por cima, por modelo e por tarefa.
+  - Menu Aprendizado: as tarefas, a curva ("está melhorando?") e as últimas decisões com o que o jogo respondeu.
+    Também dá para zerar, exportar e importar.
+  - Conversa > Escolher: testar e treinar na mão (frase + ações -> chances; "deu certo" / "deu errado").
+  - Fica em dados\aprendizado (leve junto para outra máquina para manter o que foi aprendido).
+
+FERRAMENTAS INTERNAS (opcional)
+  Configurações > Ferramentas internas: calculadora, calendário e busca na web, que o próprio motor executa
+  quando o modelo precisa (contas, datas e fatos atuais — o que ele erra sozinho). Desativadas por padrão.
+  "Sob demanda": cada programa diz no pedido quais quer; "Ativado por padrão": todas as ligadas. A busca vai
+  à internet (Wikipedia e DuckDuckGo) só quando está ligada.
+
+O QUE PRECISA NA MÁQUINA
+  - Windows 10 ou 11 (o WebView2 já vem com o Windows).
+  - Para usar a placa de vídeo: uma NVIDIA RTX 20xx / GTX 16xx ou mais nova, com o driver NVIDIA 580 ou mais novo.
+    Sem placa compatível, os modelos rodam na CPU (mais devagar).
+
+LEVAR PARA OUTRA MÁQUINA
+  Basta o EvMachMotorLLM.exe (e este LEIA-ME): não tem DLL nem instalador. O runtime do C vai dentro do .exe,
+  e a placa de vídeo usa o driver da NVIDIA que já está na máquina.
+  Com os dados junto do programa, leve também a pasta dados\.
+  O movimento.zip, ao lado, é opcional: o programa do GEM-X, para tirar animação de vídeos, com as licenças dele.
+  Pode ser apagado. O motor só o instala depois do seu aceite.
+  Os modelos (dados\modelos, cerca de 10 GB o Gemma) podem ir junto, para não baixar de novo.
+  O resto de dados\ (webview, registros, os arquivos .trava e .porta) é desta máquina: não leve, o app recria.
+  O token do Hugging Face (huggingface.token) só abre para o seu usuário nesta máquina: grave de novo lá.
+
+ONDE FICAM OS DADOS
+  Na primeira vez, o programa pergunta: C:\ProgramData\Evmach\MotorLLM (recomendado) ou a pasta dados\, junto
+  com o executável. Vale para tudo: configuração, modelos baixados (modelos\), registros e as depurações
+  exportadas (exportacoes\: Depuração > Exportar..., em Markdown ou JSON).
+  Neste texto, "dados\" é a pasta escolhida. No ProgramData, só o seu usuário do Windows e os administradores
+  abrem os arquivos. A pergunta só aparece se nenhuma das duas existe; se as duas existem, vale a do lado.
+
+OUTROS PROGRAMAS (o jogo, o modbridge)
+  O motor atende pelo gRPC local: named pipe \\.\pipe\motor-llm e TCP 127.0.0.1:47950 (só nesta máquina).
+  Texto em streaming, sessões (o motor guarda a conversa), imagem e quadros ao vivo (Gemma 4), resposta em
+  JSON por esquema e chamada de ferramentas. Contrato: motorllm.proto (no repositório do protótipo).
+  Veja a tela Conexões (clientes, sessões e um exemplo de conexão).
+  VS Code: na mesma tela, "Instalar no VS Code" põe os modelos no chat dele (API em 127.0.0.1:47951).
+
+PEDIDO BLOQUEADO
+  Se a mensagem começa com "[Bloqueado pela plataforma EvMach, não pelo modelo]", foi o programa; sem isso, foi o
+  modelo ou o provedor. O que é bloqueado e por quê: BLOQUEIO-DE-CONTEUDO.txt.
+
+FECHAR
+  O X da janela só esconde (o motor continua atendendo os outros programas).
+  Para sair de verdade: ícone na bandeja (ao lado do relógio) › Sair.
+
+ARGUMENTOS
+  --dados <pasta>     usar outra pasta de dados
+  --na-bandeja        abrir escondido (é o que o "iniciar com o Windows" usa)
+  --sem-janela        só o motor, sem a janela

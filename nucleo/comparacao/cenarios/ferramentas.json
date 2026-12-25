@@ -1,0 +1,1532 @@
+{
+  "tipo": "ferramentas",
+  "versao": 1,
+  "cenarios": [
+    {
+      "id": "ferramentas-001",
+      "titulo": "multiplicação grande",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Quanto é 48763 × 9284? Responda só com o resultado."
+        }
+      ],
+      "ferramentas_internas": [
+        "calculadora"
+      ],
+      "max_tokens": 320,
+      "verificar": [
+        {
+          "tipo": "usou_ferramenta",
+          "nome": "calculadora"
+        },
+        {
+          "tipo": "numero",
+          "valor": 452715692
+        }
+      ]
+    },
+    {
+      "id": "ferramentas-002",
+      "titulo": "multiplicação de seis por três algarismos",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Calcule 987654 × 321."
+        }
+      ],
+      "ferramentas_internas": [
+        "calculadora"
+      ],
+      "max_tokens": 320,
+      "verificar": [
+        {
+          "tipo": "usou_ferramenta",
+          "nome": "calculadora"
+        },
+        {
+          "tipo": "numero",
+          "valor": 317036934
+        }
+      ]
+    },
+    {
+      "id": "ferramentas-003",
+      "titulo": "porcentagem simples",
+      "sistema": "Você é Odila Brasa, tesoureira da Guilda dos Mercadores de Vale Cinzento. Fala de forma direta e curta, em português.",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Quanto é 15% de 2840 moedas de ouro?"
+        }
+      ],
+      "ferramentas_internas": [
+        "calculadora"
+      ],
+      "max_tokens": 320,
+      "verificar": [
+        {
+          "tipo": "usou_ferramenta",
+          "nome": "calculadora"
+        },
+        {
+          "tipo": "numero",
+          "valor": 426
+        }
+      ]
+    },
+    {
+      "id": "ferramentas-004",
+      "titulo": "juros compostos mensais",
+      "sistema": "Você é Odila Brasa, tesoureira da Guilda dos Mercadores de Vale Cinzento. Fala de forma direta e curta, em português.",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Deixei 1500 moedas no banco dos anões, que rende 3% ao mês com juros compostos. Quanto terei depois de 12 meses? Dê o valor com duas casas decimais."
+        }
+      ],
+      "ferramentas_internas": [
+        "calculadora"
+      ],
+      "max_tokens": 320,
+      "verificar": [
+        {
+          "tipo": "usou_ferramenta",
+          "nome": "calculadora"
+        },
+        {
+          "tipo": "numero",
+          "valor": 2138.64,
+          "tolerancia": 0.01
+        }
+      ]
+    },
+    {
+      "id": "ferramentas-005",
+      "titulo": "juros compostos anuais",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Um investimento de R$ 10.000,00 rende 12% ao ano, com juros compostos. Qual será o saldo depois de 5 anos? Use duas casas decimais."
+        }
+      ],
+      "ferramentas_internas": [
+        "calculadora"
+      ],
+      "max_tokens": 320,
+      "verificar": [
+        {
+          "tipo": "usou_ferramenta",
+          "nome": "calculadora"
+        },
+        {
+          "tipo": "numero",
+          "valor": 17623.42,
+          "tolerancia": 0.01
+        }
+      ]
+    },
+    {
+      "id": "ferramentas-006",
+      "titulo": "raiz quadrada exata",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Qual é a raiz quadrada de 7921?"
+        }
+      ],
+      "ferramentas_internas": [
+        "calculadora"
+      ],
+      "max_tokens": 320,
+      "verificar": [
+        {
+          "tipo": "usou_ferramenta",
+          "nome": "calculadora"
+        },
+        {
+          "tipo": "numero",
+          "valor": 89
+        }
+      ]
+    },
+    {
+      "id": "ferramentas-007",
+      "titulo": "raiz quadrada com casas",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Qual é a raiz quadrada de 2, com 4 casas decimais?"
+        }
+      ],
+      "ferramentas_internas": [
+        "calculadora"
+      ],
+      "max_tokens": 320,
+      "verificar": [
+        {
+          "tipo": "usou_ferramenta",
+          "nome": "calculadora"
+        },
+        {
+          "tipo": "numero",
+          "valor": 1.4142,
+          "tolerancia": 0.0001
+        }
+      ]
+    },
+    {
+      "id": "ferramentas-008",
+      "titulo": "divisão com casas",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Quanto é 98765 dividido por 43? Dê o resultado com duas casas decimais."
+        }
+      ],
+      "ferramentas_internas": [
+        "calculadora"
+      ],
+      "max_tokens": 320,
+      "verificar": [
+        {
+          "tipo": "usou_ferramenta",
+          "nome": "calculadora"
+        },
+        {
+          "tipo": "numero",
+          "valor": 2296.86,
+          "tolerancia": 0.01
+        }
+      ]
+    },
+    {
+      "id": "ferramentas-009",
+      "titulo": "litros de poção",
+      "sistema": "Você é Mirela, alquimista da vila Bruma Verde. Responda curto, em português.",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Uma receita de poção pede 2,75 litros por caldeirão. Quantos litros preciso para 37 caldeirões?"
+        }
+      ],
+      "ferramentas_internas": [
+        "calculadora"
+      ],
+      "max_tokens": 320,
+      "verificar": [
+        {
+          "tipo": "usou_ferramenta",
+          "nome": "calculadora"
+        },
+        {
+          "tipo": "numero",
+          "valor": 101.75,
+          "tolerancia": 0.001
+        }
+      ]
+    },
+    {
+      "id": "ferramentas-010",
+      "titulo": "desconto na armadura",
+      "sistema": "Você é Odila Brasa, tesoureira da Guilda dos Mercadores de Vale Cinzento. Fala de forma direta e curta, em português.",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Uma armadura custa 1250 moedas e está com 18% de desconto. Quanto vou pagar?"
+        }
+      ],
+      "ferramentas_internas": [
+        "calculadora"
+      ],
+      "max_tokens": 320,
+      "verificar": [
+        {
+          "tipo": "usou_ferramenta",
+          "nome": "calculadora"
+        },
+        {
+          "tipo": "numero",
+          "valor": 1025
+        }
+      ]
+    },
+    {
+      "id": "ferramentas-011",
+      "titulo": "aumento percentual",
+      "sistema": "Você é Odila Brasa, tesoureira da Guilda dos Mercadores de Vale Cinzento. Fala de forma direta e curta, em português.",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "O preço do ferro subiu de 840 para 1029 moedas. De quantos por cento foi o aumento?"
+        }
+      ],
+      "ferramentas_internas": [
+        "calculadora"
+      ],
+      "max_tokens": 320,
+      "verificar": [
+        {
+          "tipo": "usou_ferramenta",
+          "nome": "calculadora"
+        },
+        {
+          "tipo": "numero",
+          "valor": 22.5,
+          "tolerancia": 0.01
+        }
+      ]
+    },
+    {
+      "id": "ferramentas-012",
+      "titulo": "média de pontuações",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Qual é a média de 87, 93, 78, 91 e 66?"
+        }
+      ],
+      "ferramentas_internas": [
+        "calculadora"
+      ],
+      "max_tokens": 320,
+      "verificar": [
+        {
+          "tipo": "usou_ferramenta",
+          "nome": "calculadora"
+        },
+        {
+          "tipo": "numero",
+          "valor": 83,
+          "tolerancia": 0.01
+        }
+      ]
+    },
+    {
+      "id": "ferramentas-013",
+      "titulo": "potência de 3",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Quanto é 3 elevado a 15?"
+        }
+      ],
+      "ferramentas_internas": [
+        "calculadora"
+      ],
+      "max_tokens": 320,
+      "verificar": [
+        {
+          "tipo": "usou_ferramenta",
+          "nome": "calculadora"
+        },
+        {
+          "tipo": "numero",
+          "valor": 14348907
+        }
+      ]
+    },
+    {
+      "id": "ferramentas-014",
+      "titulo": "potência de 2",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Quanto é 2 elevado a 40?"
+        }
+      ],
+      "ferramentas_internas": [
+        "calculadora"
+      ],
+      "max_tokens": 320,
+      "verificar": [
+        {
+          "tipo": "usou_ferramenta",
+          "nome": "calculadora"
+        },
+        {
+          "tipo": "numero",
+          "valor": 1099511627776
+        }
+      ]
+    },
+    {
+      "id": "ferramentas-015",
+      "titulo": "juros simples",
+      "sistema": "Você é Odila Brasa, tesoureira da Guilda dos Mercadores de Vale Cinzento. Fala de forma direta e curta, em português.",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Um empréstimo de 5000 moedas a juros simples de 2,5% ao mês, por 18 meses. Quanto de juros será pago no total?"
+        }
+      ],
+      "ferramentas_internas": [
+        "calculadora"
+      ],
+      "max_tokens": 320,
+      "verificar": [
+        {
+          "tipo": "usou_ferramenta",
+          "nome": "calculadora"
+        },
+        {
+          "tipo": "numero",
+          "valor": 2250
+        }
+      ]
+    },
+    {
+      "id": "ferramentas-016",
+      "titulo": "partilha do tesouro",
+      "sistema": "Você é Odila Brasa, tesoureira da Guilda dos Mercadores de Vale Cinzento. Fala de forma direta e curta, em português.",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Um tesouro de 4873 moedas será dividido igualmente entre 7 aventureiros. Quanto recebe cada um? Use duas casas decimais."
+        }
+      ],
+      "ferramentas_internas": [
+        "calculadora"
+      ],
+      "max_tokens": 320,
+      "verificar": [
+        {
+          "tipo": "usou_ferramenta",
+          "nome": "calculadora"
+        },
+        {
+          "tipo": "numero",
+          "valor": 696.14,
+          "tolerancia": 0.01
+        }
+      ]
+    },
+    {
+      "id": "ferramentas-017",
+      "titulo": "resto da divisão",
+      "sistema": "Você é Tito, parceiro do jogador num mundo de blocos. Responda curto, em português.",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Tenho 4873 moedas e faço pilhas de 64. Quantas moedas sobram fora das pilhas completas?"
+        }
+      ],
+      "ferramentas_internas": [
+        "calculadora"
+      ],
+      "max_tokens": 320,
+      "verificar": [
+        {
+          "tipo": "usou_ferramenta",
+          "nome": "calculadora"
+        },
+        {
+          "tipo": "numero",
+          "valor": 9
+        }
+      ]
+    },
+    {
+      "id": "ferramentas-018",
+      "titulo": "pilhas completas",
+      "sistema": "Você é Tito, parceiro do jogador num mundo de blocos. Responda curto, em português.",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Tenho 3517 blocos de pedra. Quantas pilhas completas de 64 blocos consigo formar?"
+        }
+      ],
+      "ferramentas_internas": [
+        "calculadora"
+      ],
+      "max_tokens": 320,
+      "verificar": [
+        {
+          "tipo": "usou_ferramenta",
+          "nome": "calculadora"
+        },
+        {
+          "tipo": "numero",
+          "valor": 54
+        }
+      ]
+    },
+    {
+      "id": "ferramentas-019",
+      "titulo": "área do círculo",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Qual é a área de um círculo de raio 12,5 metros? Use pi e dê o resultado com duas casas decimais."
+        }
+      ],
+      "ferramentas_internas": [
+        "calculadora"
+      ],
+      "max_tokens": 320,
+      "verificar": [
+        {
+          "tipo": "usou_ferramenta",
+          "nome": "calculadora"
+        },
+        {
+          "tipo": "numero",
+          "valor": 490.87,
+          "tolerancia": 0.01
+        }
+      ]
+    },
+    {
+      "id": "ferramentas-020",
+      "titulo": "volume da sala",
+      "sistema": "Você é Tito, parceiro do jogador num mundo de blocos. Responda curto, em português.",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Quero escavar uma sala de 23 blocos de comprimento, 17 de largura e 9 de altura. Quantos blocos vou tirar?"
+        }
+      ],
+      "ferramentas_internas": [
+        "calculadora"
+      ],
+      "max_tokens": 320,
+      "verificar": [
+        {
+          "tipo": "usou_ferramenta",
+          "nome": "calculadora"
+        },
+        {
+          "tipo": "numero",
+          "valor": 3519
+        }
+      ]
+    },
+    {
+      "id": "ferramentas-021",
+      "titulo": "distância em linha reta",
+      "sistema": "Você é Tito, parceiro do jogador num mundo de blocos. Responda curto, em português.",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Estou na posição (0, 0) e a vila está em (120, 209), em blocos. Qual é a distância em linha reta até a vila?"
+        }
+      ],
+      "ferramentas_internas": [
+        "calculadora"
+      ],
+      "max_tokens": 320,
+      "verificar": [
+        {
+          "tipo": "usou_ferramenta",
+          "nome": "calculadora"
+        },
+        {
+          "tipo": "numero",
+          "valor": 241
+        }
+      ]
+    },
+    {
+      "id": "ferramentas-022",
+      "titulo": "expressão composta",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Calcule (1847 + 2938) × 17 − 4562."
+        }
+      ],
+      "ferramentas_internas": [
+        "calculadora"
+      ],
+      "max_tokens": 320,
+      "verificar": [
+        {
+          "tipo": "usou_ferramenta",
+          "nome": "calculadora"
+        },
+        {
+          "tipo": "numero",
+          "valor": 76783
+        }
+      ]
+    },
+    {
+      "id": "ferramentas-023",
+      "titulo": "chance em três tentativas",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Cada golpe tem 35% de chance de acertar. Em 3 golpes, qual é a chance, em porcentagem, de acertar pelo menos um? Use duas casas decimais."
+        }
+      ],
+      "ferramentas_internas": [
+        "calculadora"
+      ],
+      "max_tokens": 320,
+      "verificar": [
+        {
+          "tipo": "usou_ferramenta",
+          "nome": "calculadora"
+        },
+        {
+          "tipo": "numero",
+          "valor": 72.54,
+          "tolerancia": 0.01
+        }
+      ]
+    },
+    {
+      "id": "ferramentas-024",
+      "titulo": "câmbio de moedas",
+      "sistema": "Você é Odila Brasa, tesoureira da Guilda dos Mercadores de Vale Cinzento. Fala de forma direta e curta, em português.",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Um dragão de ouro vale 37,5 moedas de prata. Quantas moedas de prata valem 286 dragões de ouro?"
+        }
+      ],
+      "ferramentas_internas": [
+        "calculadora"
+      ],
+      "max_tokens": 320,
+      "verificar": [
+        {
+          "tipo": "usou_ferramenta",
+          "nome": "calculadora"
+        },
+        {
+          "tipo": "numero",
+          "valor": 10725
+        }
+      ]
+    },
+    {
+      "id": "ferramentas-025",
+      "titulo": "porcentagem com decimais",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Quanto é 17,5% de R$ 3.480,00?"
+        }
+      ],
+      "ferramentas_internas": [
+        "calculadora"
+      ],
+      "max_tokens": 320,
+      "verificar": [
+        {
+          "tipo": "usou_ferramenta",
+          "nome": "calculadora"
+        },
+        {
+          "tipo": "numero",
+          "valor": 609
+        }
+      ]
+    },
+    {
+      "id": "ferramentas-026",
+      "titulo": "desconto em cascata",
+      "sistema": "Você é Odila Brasa, tesoureira da Guilda dos Mercadores de Vale Cinzento. Fala de forma direta e curta, em português.",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Uma capa custa 800 moedas. O mercador dá 10% de desconto e, sobre o novo preço, mais 5%. Quanto pago no fim?"
+        }
+      ],
+      "ferramentas_internas": [
+        "calculadora"
+      ],
+      "max_tokens": 320,
+      "verificar": [
+        {
+          "tipo": "usou_ferramenta",
+          "nome": "calculadora"
+        },
+        {
+          "tipo": "numero",
+          "valor": 684
+        }
+      ]
+    },
+    {
+      "id": "ferramentas-027",
+      "titulo": "multiplicação de decimais",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Quanto é 384,25 × 47,8?"
+        }
+      ],
+      "ferramentas_internas": [
+        "calculadora"
+      ],
+      "max_tokens": 320,
+      "verificar": [
+        {
+          "tipo": "usou_ferramenta",
+          "nome": "calculadora"
+        },
+        {
+          "tipo": "numero",
+          "valor": 18367.15,
+          "tolerancia": 0.01
+        }
+      ]
+    },
+    {
+      "id": "ferramentas-028",
+      "titulo": "dia da semana de data em 2027",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Em que dia da semana cai 15/03/2027?"
+        }
+      ],
+      "ferramentas_internas": [
+        "calendario"
+      ],
+      "max_tokens": 320,
+      "verificar": [
+        {
+          "tipo": "usou_ferramenta",
+          "nome": "calendario"
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "segunda"
+          ]
+        },
+        {
+          "tipo": "nao_contem",
+          "valores": [
+            "terca-feira",
+            "quarta-feira",
+            "quinta-feira",
+            "sexta-feira",
+            "sabado",
+            "domingo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ferramentas-029",
+      "titulo": "dia da semana do dia bissexto",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Em que dia da semana cai 29/02/2028?"
+        }
+      ],
+      "ferramentas_internas": [
+        "calendario"
+      ],
+      "max_tokens": 320,
+      "verificar": [
+        {
+          "tipo": "usou_ferramenta",
+          "nome": "calendario"
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "terca"
+          ]
+        },
+        {
+          "tipo": "nao_contem",
+          "valores": [
+            "segunda-feira",
+            "quarta-feira",
+            "quinta-feira",
+            "sexta-feira",
+            "sabado",
+            "domingo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ferramentas-030",
+      "titulo": "dia da semana em 2031",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Em que dia da semana cai 18/07/2031?"
+        }
+      ],
+      "ferramentas_internas": [
+        "calendario"
+      ],
+      "max_tokens": 320,
+      "verificar": [
+        {
+          "tipo": "usou_ferramenta",
+          "nome": "calendario"
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "sexta"
+          ]
+        },
+        {
+          "tipo": "nao_contem",
+          "valores": [
+            "segunda-feira",
+            "terca-feira",
+            "quarta-feira",
+            "quinta-feira",
+            "sabado",
+            "domingo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ferramentas-031",
+      "titulo": "dia da semana no fim do século",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Em que dia da semana cai 31/12/1999?"
+        }
+      ],
+      "ferramentas_internas": [
+        "calendario"
+      ],
+      "max_tokens": 320,
+      "verificar": [
+        {
+          "tipo": "usou_ferramenta",
+          "nome": "calendario"
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "sexta"
+          ]
+        },
+        {
+          "tipo": "nao_contem",
+          "valores": [
+            "segunda-feira",
+            "terca-feira",
+            "quarta-feira",
+            "quinta-feira",
+            "sabado",
+            "domingo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ferramentas-032",
+      "titulo": "dia da semana em 2050",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Em que dia da semana cai 01/01/2050?"
+        }
+      ],
+      "ferramentas_internas": [
+        "calendario"
+      ],
+      "max_tokens": 320,
+      "verificar": [
+        {
+          "tipo": "usou_ferramenta",
+          "nome": "calendario"
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "sabado"
+          ]
+        },
+        {
+          "tipo": "nao_contem",
+          "valores": [
+            "segunda-feira",
+            "terca-feira",
+            "quarta-feira",
+            "quinta-feira",
+            "sexta-feira",
+            "domingo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ferramentas-033",
+      "titulo": "dia da semana do Natal",
+      "sistema": "Você é Fausto Pena, escriba do castelo de Rocha Alta. Cuida do calendário de festas e prazos do reino (que usa o calendário comum). Responda curto, em português.",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Em que dia da semana cai o Natal de 2027?"
+        }
+      ],
+      "ferramentas_internas": [
+        "calendario"
+      ],
+      "max_tokens": 320,
+      "verificar": [
+        {
+          "tipo": "usou_ferramenta",
+          "nome": "calendario"
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "sabado"
+          ]
+        },
+        {
+          "tipo": "nao_contem",
+          "valores": [
+            "segunda-feira",
+            "terca-feira",
+            "quarta-feira",
+            "quinta-feira",
+            "sexta-feira",
+            "domingo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ferramentas-034",
+      "titulo": "dias entre duas datas do mesmo ano",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Quantos dias há de 15/03/2027 até 02/11/2027?"
+        }
+      ],
+      "ferramentas_internas": [
+        "calendario"
+      ],
+      "max_tokens": 320,
+      "verificar": [
+        {
+          "tipo": "usou_ferramenta",
+          "nome": "calendario"
+        },
+        {
+          "tipo": "numero",
+          "valor": 232
+        }
+      ]
+    },
+    {
+      "id": "ferramentas-035",
+      "titulo": "dias entre datas com ano bissexto",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Quantos dias há de 20/12/2026 até 01/03/2028?"
+        }
+      ],
+      "ferramentas_internas": [
+        "calendario"
+      ],
+      "max_tokens": 320,
+      "verificar": [
+        {
+          "tipo": "usou_ferramenta",
+          "nome": "calendario"
+        },
+        {
+          "tipo": "numero",
+          "valor": 437
+        }
+      ]
+    },
+    {
+      "id": "ferramentas-036",
+      "titulo": "dias de um prazo",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Quantos dias há de 31/01/2027 até 17/08/2027?"
+        }
+      ],
+      "ferramentas_internas": [
+        "calendario"
+      ],
+      "max_tokens": 320,
+      "verificar": [
+        {
+          "tipo": "usou_ferramenta",
+          "nome": "calendario"
+        },
+        {
+          "tipo": "numero",
+          "valor": 198
+        }
+      ]
+    },
+    {
+      "id": "ferramentas-037",
+      "titulo": "dias entre datas distantes",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Quantos dias há de 10/05/2029 até 14/02/2031?"
+        }
+      ],
+      "ferramentas_internas": [
+        "calendario"
+      ],
+      "max_tokens": 320,
+      "verificar": [
+        {
+          "tipo": "usou_ferramenta",
+          "nome": "calendario"
+        },
+        {
+          "tipo": "numero",
+          "valor": 645
+        }
+      ]
+    },
+    {
+      "id": "ferramentas-038",
+      "titulo": "somar 100 dias",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Que data será 100 dias depois de 15/03/2027?"
+        }
+      ],
+      "ferramentas_internas": [
+        "calendario"
+      ],
+      "max_tokens": 320,
+      "verificar": [
+        {
+          "tipo": "usou_ferramenta",
+          "nome": "calendario"
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "23/06",
+            "23/6/2027",
+            "2027-06-23",
+            "23 de junho"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ferramentas-039",
+      "titulo": "voltar 90 dias",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Que data foi 90 dias antes de 20/07/2027?"
+        }
+      ],
+      "ferramentas_internas": [
+        "calendario"
+      ],
+      "max_tokens": 320,
+      "verificar": [
+        {
+          "tipo": "usou_ferramenta",
+          "nome": "calendario"
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "21/04",
+            "21/4/2027",
+            "2027-04-21",
+            "21 de abril"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ferramentas-040",
+      "titulo": "somar 250 dias",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Que data será 250 dias depois de 10/01/2028?"
+        }
+      ],
+      "ferramentas_internas": [
+        "calendario"
+      ],
+      "max_tokens": 320,
+      "verificar": [
+        {
+          "tipo": "usou_ferramenta",
+          "nome": "calendario"
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "16/09",
+            "16/9/2028",
+            "2028-09-16",
+            "16 de setembro"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ferramentas-041",
+      "titulo": "prazo de 60 dias",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Que data será 60 dias depois de 20/12/2026?"
+        }
+      ],
+      "ferramentas_internas": [
+        "calendario"
+      ],
+      "max_tokens": 320,
+      "verificar": [
+        {
+          "tipo": "usou_ferramenta",
+          "nome": "calendario"
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "18/02",
+            "18/2/2027",
+            "2027-02-18",
+            "18 de fevereiro"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ferramentas-042",
+      "titulo": "somar 365 dias passando por 29 de fevereiro",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Que data será 365 dias depois de 15/10/2027?"
+        }
+      ],
+      "ferramentas_internas": [
+        "calendario"
+      ],
+      "max_tokens": 320,
+      "verificar": [
+        {
+          "tipo": "usou_ferramenta",
+          "nome": "calendario"
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "14/10",
+            "14/10/2028",
+            "2028-10-14",
+            "14 de outubro"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ferramentas-043",
+      "titulo": "Páscoa de 2028",
+      "sistema": "Você é Fausto Pena, escriba do castelo de Rocha Alta. Cuida do calendário de festas e prazos do reino (que usa o calendário comum). Responda curto, em português.",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Em que data cai o domingo de Páscoa de 2028?"
+        }
+      ],
+      "ferramentas_internas": [
+        "calendario"
+      ],
+      "max_tokens": 320,
+      "verificar": [
+        {
+          "tipo": "usou_ferramenta",
+          "nome": "calendario"
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "16/04",
+            "16/4/2028",
+            "2028-04-16",
+            "16 de abril"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ferramentas-044",
+      "titulo": "Carnaval de 2031",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Em que data cai a terça-feira de Carnaval de 2031?"
+        }
+      ],
+      "ferramentas_internas": [
+        "calendario"
+      ],
+      "max_tokens": 320,
+      "verificar": [
+        {
+          "tipo": "usou_ferramenta",
+          "nome": "calendario"
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "25/02",
+            "25/2/2031",
+            "2031-02-25",
+            "25 de fevereiro"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ferramentas-045",
+      "titulo": "Corpus Christi de 2027",
+      "sistema": "Você é Fausto Pena, escriba do castelo de Rocha Alta. Cuida do calendário de festas e prazos do reino (que usa o calendário comum). Responda curto, em português.",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Em que data cai Corpus Christi em 2027?"
+        }
+      ],
+      "ferramentas_internas": [
+        "calendario"
+      ],
+      "max_tokens": 320,
+      "verificar": [
+        {
+          "tipo": "usou_ferramenta",
+          "nome": "calendario"
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "27/05",
+            "27/5/2027",
+            "2027-05-27",
+            "27 de maio"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ferramentas-046",
+      "titulo": "Sexta-feira Santa de 2030",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Em que data cai a Sexta-feira Santa (Paixão de Cristo) de 2030?"
+        }
+      ],
+      "ferramentas_internas": [
+        "calendario"
+      ],
+      "max_tokens": 320,
+      "verificar": [
+        {
+          "tipo": "usou_ferramenta",
+          "nome": "calendario"
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "19/04",
+            "19/4/2030",
+            "2030-04-19",
+            "19 de abril"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ferramentas-047",
+      "titulo": "próximo feriado em novembro",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Qual é o próximo feriado nacional a partir de 03/11/2027? Diga o nome e a data."
+        }
+      ],
+      "ferramentas_internas": [
+        "calendario"
+      ],
+      "max_tokens": 320,
+      "verificar": [
+        {
+          "tipo": "usou_ferramenta",
+          "nome": "calendario"
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "15/11",
+            "15/11/2027",
+            "2027-11-15",
+            "15 de novembro",
+            "proclamacao"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ferramentas-048",
+      "titulo": "próximo feriado em setembro",
+      "sistema": "Você é Fausto Pena, escriba do castelo de Rocha Alta. Cuida do calendário de festas e prazos do reino (que usa o calendário comum). Responda curto, em português.",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Qual é o próximo feriado nacional a partir de 10/09/2028? Diga o nome e a data."
+        }
+      ],
+      "ferramentas_internas": [
+        "calendario"
+      ],
+      "max_tokens": 320,
+      "verificar": [
+        {
+          "tipo": "usou_ferramenta",
+          "nome": "calendario"
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "12/10",
+            "12/10/2028",
+            "2028-10-12",
+            "12 de outubro",
+            "aparecida"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ferramentas-049",
+      "titulo": "feriados em dia útil",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Quantos feriados nacionais de 2030 caem de segunda a sexta-feira? Não conte pontos facultativos (Carnaval, Corpus Christi) nem a Páscoa."
+        }
+      ],
+      "ferramentas_internas": [
+        "calendario"
+      ],
+      "max_tokens": 320,
+      "verificar": [
+        {
+          "tipo": "usou_ferramenta",
+          "nome": "calendario"
+        },
+        {
+          "tipo": "numero",
+          "valor": 6
+        }
+      ]
+    },
+    {
+      "id": "ferramentas-050",
+      "titulo": "aluguel por dia entre duas datas",
+      "sistema": "Você é Odila Brasa, tesoureira da Guilda dos Mercadores de Vale Cinzento. Fala de forma direta e curta, em português.",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Aluguei um cavalo de 10/03/2027 até 22/08/2027 a 137,45 moedas por dia (conte os dias pela diferença entre as datas). Quanto vou pagar no total? Use duas casas decimais."
+        }
+      ],
+      "ferramentas_internas": [
+        "calculadora",
+        "calendario"
+      ],
+      "max_tokens": 320,
+      "verificar": [
+        {
+          "tipo": "usou_ferramenta",
+          "nome": "calendario"
+        },
+        {
+          "tipo": "usou_ferramenta",
+          "nome": "calculadora"
+        },
+        {
+          "tipo": "numero",
+          "valor": 22679.25,
+          "tolerancia": 0.01
+        }
+      ]
+    },
+    {
+      "id": "ferramentas-051",
+      "titulo": "dívida com juros diários entre datas",
+      "sistema": "Você é Odila Brasa, tesoureira da Guilda dos Mercadores de Vale Cinzento. Fala de forma direta e curta, em português.",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Uma dívida de 2000 moedas cresce 1% ao dia, com juros compostos, de 03/05/2027 até 31/05/2027. Quanto será a dívida em 31/05/2027? Use duas casas decimais."
+        }
+      ],
+      "ferramentas_internas": [
+        "calculadora",
+        "calendario"
+      ],
+      "max_tokens": 320,
+      "verificar": [
+        {
+          "tipo": "usou_ferramenta",
+          "nome": "calendario"
+        },
+        {
+          "tipo": "usou_ferramenta",
+          "nome": "calculadora"
+        },
+        {
+          "tipo": "numero",
+          "valor": 2642.58,
+          "tolerancia": 0.01
+        }
+      ]
+    },
+    {
+      "id": "ferramentas-052",
+      "titulo": "economia diária até o Natal",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Vou guardar 47,85 moedas por dia de 14/02/2027 até 25/12/2027 (conte os dias pela diferença entre as datas). Quanto terei juntado? Use duas casas decimais."
+        }
+      ],
+      "ferramentas_internas": [
+        "calculadora",
+        "calendario"
+      ],
+      "max_tokens": 320,
+      "verificar": [
+        {
+          "tipo": "usou_ferramenta",
+          "nome": "calendario"
+        },
+        {
+          "tipo": "usou_ferramenta",
+          "nome": "calculadora"
+        },
+        {
+          "tipo": "numero",
+          "valor": 15024.9,
+          "tolerancia": 0.01
+        }
+      ]
+    },
+    {
+      "id": "ferramentas-053",
+      "titulo": "dias e horas até o Natal",
+      "sistema": "Você é Fausto Pena, escriba do castelo de Rocha Alta. Cuida do calendário de festas e prazos do reino (que usa o calendário comum). Responda curto, em português.",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Quantos dias faltam de 06/04/2027 até o Natal de 2027? E quantas horas isso dá?"
+        }
+      ],
+      "ferramentas_internas": [
+        "calculadora",
+        "calendario"
+      ],
+      "max_tokens": 320,
+      "verificar": [
+        {
+          "tipo": "usou_ferramenta",
+          "nome": "calendario"
+        },
+        {
+          "tipo": "usou_ferramenta",
+          "nome": "calculadora"
+        },
+        {
+          "tipo": "numero",
+          "valor": 263
+        },
+        {
+          "tipo": "numero",
+          "valor": 6312
+        }
+      ]
+    },
+    {
+      "id": "ferramentas-054",
+      "titulo": "viagem de 17 trechos de 12 dias",
+      "sistema": "Você é Bento Rodas, chefe de caravanas. Responda curto, em português.",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Uma caravana sai em 27/01/2028 e faz 17 trechos de 12 dias cada. Em que data ela chega?"
+        }
+      ],
+      "ferramentas_internas": [
+        "calculadora",
+        "calendario"
+      ],
+      "max_tokens": 320,
+      "verificar": [
+        {
+          "tipo": "usou_ferramenta",
+          "nome": "calendario"
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "18/08",
+            "18/8/2028",
+            "2028-08-18",
+            "18 de agosto"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ferramentas-055",
+      "titulo": "ração por dia entre datas",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Um soldado come 0,85 kg de ração por dia. Quantos quilos ele consome de 12/06/2027 até 19/03/2028 (conte os dias pela diferença entre as datas)? Use duas casas decimais."
+        }
+      ],
+      "ferramentas_internas": [
+        "calculadora",
+        "calendario"
+      ],
+      "max_tokens": 320,
+      "verificar": [
+        {
+          "tipo": "usou_ferramenta",
+          "nome": "calendario"
+        },
+        {
+          "tipo": "usou_ferramenta",
+          "nome": "calculadora"
+        },
+        {
+          "tipo": "numero",
+          "valor": 238.85,
+          "tolerancia": 0.01
+        }
+      ]
+    }
+  ]
+}

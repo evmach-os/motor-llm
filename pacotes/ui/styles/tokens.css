@@ -1,0 +1,45 @@
+/**
+ * EvMach — Paleta primitiva única (design system @evmach/ui).
+ *
+ * FONTE ÚNICA dos tokens brutos da marca. O CSS principal
+ * importa este arquivo no topo:
+ *
+ *   @import '@evmach/ui/styles/tokens.css';
+ *
+ * As camadas SEMÂNTICAS (--color-*, e os tokens shadcn --primary/--accent/etc.) ficam fora daqui; elas referenciam os primitivos definidos aqui.
+ */
+:root {
+  /* === Azul EvMach — cor principal da marca === */
+  --evmach-blue-900: #002952; /* hsl(210 100% 16%) — escuro profundo     */
+  --evmach-blue-800: #003D7A; /* hsl(210 100% 24%) — primary brand        */
+  --evmach-blue-700: #0054A8; /* hsl(210 100% 33%) — hover primário       */
+  --evmach-blue-600: #0066CC; /* hsl(210 100% 40%) — primary (dark mode)  */
+  --evmach-blue-500: #0073E6; /* hsl(210 100% 45%) — hover (dark mode)    */
+
+  /* === Cyan — accent técnico (substituiu o dourado) === */
+  --evmach-cyan-500: #05ACD6; /* hsl(192 95% 43%) — accent principal      */
+  --evmach-cyan-400: #30C3E8; /* hsl(192 80% 55%) — light / hover         */
+
+  /* === Neutros / Slate === */
+  --evmach-white:     #FFFFFF;
+  --evmach-slate-50:  #F1F5F9; /* hsl(210 40% 96%) — fundo claro           */
+  --evmach-slate-200: #D7E0EA; /* hsl(210 30% 88%) — borda / input         */
+  --evmach-slate-400: #98A4B3; /* hsl(215 15% 65%) — texto muted (dark)    */
+  --evmach-slate-500: #4F5C6D; /* hsl(215 16% 37%) — texto muted (light)   */
+  --evmach-slate-800: #121D2B; /* hsl(215 40% 12%) — card (dark)           */
+  --evmach-slate-900: #1B2432; /* hsl(215 30% 15%) — muted bg (dark)       */
+  --evmach-slate-950: #0B1522; /* hsl(215 50% 9%)  — bg dark / header      */
+
+  /* === Escuros nomeados (fundo dark, header, footer) === */
+  --evmach-dark:        #0B1522; /* hsl(215 50% 9%)  */
+  --evmach-dark-card:   #121D2B; /* hsl(215 40% 12%) */
+  --evmach-dark-muted:  #1B2432; /* hsl(215 30% 15%) */
+  --evmach-dark-border: #263140; /* hsl(215 25% 20%) */
+
+  /* === Texto / feedback === */
+  --evmach-text-dark:   #0B1522; /* hsl(215 50% 9%)  — foreground (light) */
+  --evmach-text-light:  #E0E6EB; /* hsl(210 20% 90%) — foreground (dark)  */
+  --evmach-destructive: #EF4343; /* hsl(0 84% 60%)   — erro / deletar     */
+  --evmach-success:     #16A34A; /* hsl(142 76% 36%) — melhor / positivo     */
+  --evmach-warning:     #D97706; /* hsl(32 95% 44%)  — atenção / em linha     */
+}

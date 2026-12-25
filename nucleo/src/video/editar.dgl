@@ -1,0 +1,58 @@
+# version: 0.0.0
+# motor-llm: muda um trecho de vídeo pelo texto com o Wan2.1 VACE.
+#
+# É a tarefa "gray" do VACE: o vídeo em tons de cinza guia a forma e o movimento, e o texto decide cor, material e estilo.
+#   inativo/     cinza neutro e, no começo, os quadros já prontos do trecho anterior
+#   reativo/     o vídeo em tons de cinza
+#   base/        o vídeo com as cores dele: com força menor que 1, a geração parte dele com ruído, em vez de só ruído
+#   mascara.npy  a vace_mask já reduzida ao latente: 1 em tudo, 0 nos quadros já prontos
+# Os quadros prontos saem em saida/.
+
+var {
+{{variaveis}}
+}
+
+fn gravar(indice, args) {
+    return image::save(args.caminho, args.quadros[:, :, :, indice])
+}
+
+fn cortar_pela_forca(sigmas, forca) {
+    passos = tensor::numel(sigmas) - 1
+    ficam = math::min(math::floor(passos * forca) + 1, passos)
+    return sigmas[passos - ficam:]
+}
+
+fn main() {
+    inativo_lido = video::load(inativo, fps_num = fps, audio = false)
+    reativo_lido = video::load(reativo, fps_num = fps, audio = false)
+    original_lido = video::load(original, fps_num = fps, audio = false)
+    mascara_lida = tensor::load(mascara)
+
+    modelo = load_dit(caminho_modelo, family = "wan2", params_backend = "cpu")
+    texto = load_text_encoder(caminho_texto, family = "wan2", params_backend = "cpu", t5_path = caminho_texto)
+    vae = load_vae(caminho_vae, family = "wan2", params_backend = "cpu")
+    rng = make_rng("cuda", seed = semente)
+
+    inativo_px = image::to_f32(inativo_lido.video.frames, channels = 3)
+    reativo_px = image::to_f32(reativo_lido.video.frames, channels = 3)
+    original_px = image::to_f32(original_lido.video.frames, channels = 3)
+    inativo_latente = vae_to_dit_latents(vae, vae_encode(vae, inativo_px, rng = rng, tiling = tiling(tile_size_w = 256, tile_size_h = 256)))
+    reativo_latente = vae_to_dit_latents(vae, vae_encode(vae, reativo_px, rng = rng, tiling = tiling(tile_size_w = 256, tile_size_h = 256)))
+    base = vae_to_dit_latents(vae, vae_encode(vae, original_px, rng = rng, tiling = tiling(tile_size_w = 256, tile_size_h = 256)))
+
+    contexto = tensor::concat([inativo_latente, reativo_latente, mascara_lida], axis = 3)
+
+    sim = encode_prompt(texto, positivo, width = largura, height = altura)
+    nao = encode_prompt(texto, negativo, width = largura, height = altura)
+    com = predictor(modelo, sim, vace_context = contexto)
+    sem = predictor(modelo, nao, vace_context = contexto)
+    guiado = cfg(com, sem, scale = guia)
+    todos = make_sigmas(guiado, latent = base, steps = passos, scheduler = "discrete", flow_shift = 5.0)
+    sigmas = cortar_pela_forca(todos, forca)
+    ruido = add_noise(guiado, base, tensor::randn_like(base, rng = rng), sigma = sigmas[0])
+    latente = sample(ruido, sigmas, predict = guiado, method = "euler", rng = rng)
+
+    prontos = vae_decode(vae, dit_to_vae_latents(vae, latente), tiling = tiling(tile_size_w = 256, tile_size_h = 256))
+    gravados = map(tensor::to_list(tensor::arange(0, quadros)), process = gravar, args = {quadros = prontos, caminho = saida})
+    return {primeiro = gravados[0]}
+}

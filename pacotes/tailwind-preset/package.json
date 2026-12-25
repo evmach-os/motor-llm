@@ -1,0 +1,23 @@
+{
+  "name": "@evmach/tailwind-preset",
+  "version": "0.1.0",
+  "description": "Preset Tailwind (v3) com os tokens base do design system EvMach. Para apps em Tailwind 4 (CSS-first), os mesmos tokens vivem no @theme do CSS.",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js"
+  },
+  "files": [
+    "index.js"
+  ],
+  "peerDependencies": {
+    "tailwindcss": ">=3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/evmach-os/motor-llm.git",
+    "directory": "pacotes/tailwind-preset"
+  },
+  "private": true
+}

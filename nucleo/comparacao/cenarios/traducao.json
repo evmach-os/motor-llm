@@ -1,0 +1,2214 @@
+{
+  "tipo": "traducao",
+  "versao": 1,
+  "cenarios": [
+    {
+      "id": "traducao-001",
+      "titulo": "missão: peles de lobo",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Traduza para o inglês e responda só com a tradução: Traga dez peles de lobo para a ferreira da vila."
+        }
+      ],
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "idioma",
+          "valor": "en"
+        },
+        {
+          "tipo": "contem_todos",
+          "valores": [
+            "wolf"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "ten",
+            "10"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "pelt",
+            "skin",
+            "hide",
+            "fur"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "smith",
+            "forger"
+          ]
+        },
+        {
+          "tipo": "nao_contem",
+          "valores": [
+            "peles",
+            "lobo",
+            "ferreira"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traducao-002",
+      "titulo": "aviso: lava atrás da parede",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Traduza para o inglês e responda só com a tradução: Cuidado: há lava atrás desta parede."
+        }
+      ],
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "idioma",
+          "valor": "en"
+        },
+        {
+          "tipo": "contem_todos",
+          "valores": [
+            "wall",
+            "behind"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "careful",
+            "caution",
+            "beware",
+            "watch out",
+            "warning"
+          ]
+        },
+        {
+          "tipo": "nao_contem",
+          "valores": [
+            "cuidado",
+            "parede",
+            "atras"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traducao-003",
+      "titulo": "item: espada quebrada",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Traduza para o inglês e responda só com a tradução: A espada de ferro está quebrada e precisa de conserto."
+        }
+      ],
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "idioma",
+          "valor": "en"
+        },
+        {
+          "tipo": "contem_todos",
+          "valores": [
+            "iron",
+            "sword"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "broken",
+            "shattered",
+            "damaged",
+            "cracked"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "repair",
+            "fix",
+            "mend"
+          ]
+        },
+        {
+          "tipo": "nao_contem",
+          "valores": [
+            "espada",
+            "ferro",
+            "quebrada"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traducao-004",
+      "titulo": "evento: baú de moedas",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Traduza para o inglês e responda só com a tradução: Você encontrou um baú cheio de moedas de ouro!"
+        }
+      ],
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "idioma",
+          "valor": "en"
+        },
+        {
+          "tipo": "contem_todos",
+          "valores": [
+            "gold"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "found",
+            "find",
+            "discover"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "chest",
+            "trunk",
+            "coffer"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "coin",
+            "gold piece"
+          ]
+        },
+        {
+          "tipo": "nao_contem",
+          "valores": [
+            "moedas",
+            "cheio",
+            "encontrou"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traducao-005",
+      "titulo": "guarda: portão fecha",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Traduza para o inglês e responda só com a tradução: O portão da cidade fecha ao pôr do sol."
+        }
+      ],
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "idioma",
+          "valor": "en"
+        },
+        {
+          "tipo": "contem_todos",
+          "valores": [
+            "gate"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "sunset",
+            "sundown",
+            "dusk",
+            "sun sets",
+            "sun goes down",
+            "nightfall"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "close",
+            "shut"
+          ]
+        },
+        {
+          "tipo": "nao_contem",
+          "valores": [
+            "portao",
+            "cidade",
+            "fecha"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traducao-006",
+      "titulo": "missão: derrotar o dragão",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Traduza para o inglês e responda só com a tradução: Missão: derrote o dragão que vive na Montanha Rubra."
+        }
+      ],
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "idioma",
+          "valor": "en"
+        },
+        {
+          "tipo": "contem_todos",
+          "valores": [
+            "dragon"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "defeat",
+            "slay",
+            "kill",
+            "vanquish",
+            "beat"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "quest",
+            "mission"
+          ]
+        },
+        {
+          "tipo": "nao_contem",
+          "valores": [
+            "derrote",
+            "dragao",
+            "missao"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traducao-007",
+      "titulo": "item: poção de vida",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Traduza para o inglês e responda só com a tradução: Beba esta poção para recuperar sua vida."
+        }
+      ],
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "idioma",
+          "valor": "en"
+        },
+        {
+          "tipo": "contem_todos",
+          "valores": [
+            "drink",
+            "potion"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "health",
+            "life",
+            "hp",
+            "hit points"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "restore",
+            "recover",
+            "regain",
+            "heal",
+            "replenish",
+            "refill"
+          ]
+        },
+        {
+          "tipo": "nao_contem",
+          "valores": [
+            "beba",
+            "pocao",
+            "recuperar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traducao-008",
+      "titulo": "mercador: só prata",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Traduza para o inglês e responda só com a tradução: O mercador só aceita prata, não aceita cobre."
+        }
+      ],
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "idioma",
+          "valor": "en"
+        },
+        {
+          "tipo": "contem_todos",
+          "valores": [
+            "silver",
+            "copper"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "merchant",
+            "trader",
+            "vendor",
+            "dealer",
+            "shopkeeper"
+          ]
+        },
+        {
+          "tipo": "nao_contem",
+          "valores": [
+            "prata",
+            "cobre",
+            "mercador"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traducao-009",
+      "titulo": "interface: inventário cheio",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Traduza para o inglês e responda só com a tradução: Seu inventário está cheio."
+        }
+      ],
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "idioma",
+          "valor": "en"
+        },
+        {
+          "tipo": "contem_todos",
+          "valores": [
+            "inventory",
+            "full"
+          ]
+        },
+        {
+          "tipo": "nao_contem",
+          "valores": [
+            "cheio",
+            "inventario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traducao-010",
+      "titulo": "dica: zumbis e o sol",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Traduza para o inglês e responda só com a tradução: Os zumbis queimam quando o sol nasce."
+        }
+      ],
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "idioma",
+          "valor": "en"
+        },
+        {
+          "tipo": "contem_todos",
+          "valores": [
+            "zombie",
+            "sun"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "burn",
+            "fire",
+            "flame"
+          ]
+        },
+        {
+          "tipo": "nao_contem",
+          "valores": [
+            "zumbis",
+            "queimam",
+            "nasce"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traducao-011",
+      "titulo": "dica: olhar do enderman",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Traduza para o inglês e responda só com a tradução: Não olhe nos olhos do enderman, ou ele vai atacar."
+        }
+      ],
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "idioma",
+          "valor": "en"
+        },
+        {
+          "tipo": "contem_todos",
+          "valores": [
+            "eyes",
+            "attack"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "look",
+            "stare",
+            "gaze"
+          ]
+        },
+        {
+          "tipo": "nao_contem",
+          "valores": [
+            "olhe",
+            "olhos",
+            "atacar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traducao-012",
+      "titulo": "parceiro: precisa de flechas",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Traduza para o inglês e responda só com a tradução: Preciso de mais flechas antes de enfrentar os esqueletos."
+        }
+      ],
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "idioma",
+          "valor": "en"
+        },
+        {
+          "tipo": "contem_todos",
+          "valores": [
+            "arrow",
+            "skeleton",
+            "before"
+          ]
+        },
+        {
+          "tipo": "nao_contem",
+          "valores": [
+            "flechas",
+            "esqueletos",
+            "preciso"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traducao-013",
+      "titulo": "taverna: cardápio",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Traduza para o inglês e responda só com a tradução: A taverna serve ensopado de cordeiro e hidromel."
+        }
+      ],
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "idioma",
+          "valor": "en"
+        },
+        {
+          "tipo": "contem_todos",
+          "valores": [
+            "lamb",
+            "stew"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "mead",
+            "hydromel"
+          ]
+        },
+        {
+          "tipo": "nao_contem",
+          "valores": [
+            "ensopado",
+            "cordeiro",
+            "hidromel"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traducao-014",
+      "titulo": "interface: salvando o jogo",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Traduza para o inglês e responda só com a tradução: Salvando o jogo. Não desligue o console."
+        }
+      ],
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "idioma",
+          "valor": "en"
+        },
+        {
+          "tipo": "contem_todos",
+          "valores": [
+            "saving",
+            "game"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "turn off",
+            "switch off",
+            "shut down",
+            "power off",
+            "unplug",
+            "turn the console off",
+            "switch the console off"
+          ]
+        },
+        {
+          "tipo": "nao_contem",
+          "valores": [
+            "salvando",
+            "jogo",
+            "desligue"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traducao-015",
+      "titulo": "guarda: salvo-conduto",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Traduza para o inglês e responda só com a tradução: O guarda pediu o salvo-conduto com o selo do barão."
+        }
+      ],
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "idioma",
+          "valor": "en"
+        },
+        {
+          "tipo": "contem_todos",
+          "valores": [
+            "guard",
+            "seal",
+            "baron"
+          ]
+        },
+        {
+          "tipo": "nao_contem",
+          "valores": [
+            "selo",
+            "barao",
+            "pediu"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traducao-016",
+      "titulo": "mineração: camada funda",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Traduza para o inglês e responda só com a tradução: Cave até a camada mais funda para achar diamantes."
+        }
+      ],
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "idioma",
+          "valor": "en"
+        },
+        {
+          "tipo": "contem_todos",
+          "valores": [
+            "diamond"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "dig",
+            "mine",
+            "excavate",
+            "tunnel"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "deep",
+            "lowest",
+            "bottom"
+          ]
+        },
+        {
+          "tipo": "nao_contem",
+          "valores": [
+            "diamantes",
+            "camada",
+            "achar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traducao-017",
+      "titulo": "parceiro: pouca vida",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Traduza para o inglês e responda só com a tradução: Seu companheiro está com pouca vida. Dê uma maçã a ele."
+        }
+      ],
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "idioma",
+          "valor": "en"
+        },
+        {
+          "tipo": "contem_todos",
+          "valores": [
+            "apple",
+            "give"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "companion",
+            "partner",
+            "friend",
+            "ally",
+            "buddy",
+            "mate"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "health",
+            "life",
+            "hp"
+          ]
+        },
+        {
+          "tipo": "nao_contem",
+          "valores": [
+            "maca",
+            "companheiro",
+            "pouca"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traducao-018",
+      "titulo": "aviso: ponte frágil",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Traduza para o inglês e responda só com a tradução: A ponte de madeira vai cair se três pessoas passarem juntas."
+        }
+      ],
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "idioma",
+          "valor": "en"
+        },
+        {
+          "tipo": "contem_todos",
+          "valores": [
+            "bridge",
+            "three",
+            "wood"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "collapse",
+            "fall",
+            "break",
+            "give way"
+          ]
+        },
+        {
+          "tipo": "nao_contem",
+          "valores": [
+            "ponte",
+            "madeira",
+            "juntas"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traducao-019",
+      "titulo": "missão: recompensa",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Traduza para o inglês e responda só com a tradução: Recompensa: 50 moedas de ouro e um anel mágico."
+        }
+      ],
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "idioma",
+          "valor": "en"
+        },
+        {
+          "tipo": "contem_todos",
+          "valores": [
+            "reward",
+            "gold",
+            "ring",
+            "magic"
+          ]
+        },
+        {
+          "tipo": "nao_contem",
+          "valores": [
+            "recompensa",
+            "anel",
+            "moedas"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traducao-020",
+      "titulo": "loja: bruxa do pântano",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Traduza para o inglês e responda só com a tradução: A bruxa do pântano vende poções de veneno."
+        }
+      ],
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "idioma",
+          "valor": "en"
+        },
+        {
+          "tipo": "contem_todos",
+          "valores": [
+            "witch",
+            "poison",
+            "sell"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "swamp",
+            "marsh",
+            "bog",
+            "fen"
+          ]
+        },
+        {
+          "tipo": "nao_contem",
+          "valores": [
+            "bruxa",
+            "pantano",
+            "veneno"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traducao-021",
+      "titulo": "dica: experiência à noite",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Traduza para o inglês e responda só com a tradução: Ganhe experiência derrotando monstros à noite."
+        }
+      ],
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "idioma",
+          "valor": "en"
+        },
+        {
+          "tipo": "contem_todos",
+          "valores": [
+            "experience",
+            "monster",
+            "night"
+          ]
+        },
+        {
+          "tipo": "nao_contem",
+          "valores": [
+            "ganhe",
+            "derrotando",
+            "noite"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traducao-022",
+      "titulo": "porto: partida do navio",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Traduza para o inglês e responda só com a tradução: O navio parte amanhã ao meio-dia."
+        }
+      ],
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "idioma",
+          "valor": "en"
+        },
+        {
+          "tipo": "contem_todos",
+          "valores": [
+            "tomorrow"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "ship",
+            "boat",
+            "vessel"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "noon",
+            "midday",
+            "12"
+          ]
+        },
+        {
+          "tipo": "nao_contem",
+          "valores": [
+            "navio",
+            "amanha",
+            "meio-dia"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traducao-023",
+      "titulo": "dica: abrigo antes da noite",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Traduza para o inglês e responda só com a tradução: Construa um abrigo antes que a noite chegue."
+        }
+      ],
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "idioma",
+          "valor": "en"
+        },
+        {
+          "tipo": "contem_todos",
+          "valores": [
+            "build",
+            "shelter",
+            "night"
+          ]
+        },
+        {
+          "tipo": "nao_contem",
+          "valores": [
+            "construa",
+            "abrigo",
+            "noite"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traducao-024",
+      "titulo": "aldeão: esmeraldas insuficientes",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Traduza para o inglês e responda só com a tradução: Você não tem esmeraldas suficientes para essa troca."
+        }
+      ],
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "idioma",
+          "valor": "en"
+        },
+        {
+          "tipo": "contem_todos",
+          "valores": [
+            "emerald",
+            "enough"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "trade",
+            "exchange",
+            "deal",
+            "barter",
+            "transaction"
+          ]
+        },
+        {
+          "tipo": "nao_contem",
+          "valores": [
+            "esmeraldas",
+            "suficientes",
+            "troca"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traducao-025",
+      "titulo": "bestiário: aranha venenosa",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Traduza para o inglês e responda só com a tradução: A aranha venenosa se esconde na caverna escura."
+        }
+      ],
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "idioma",
+          "valor": "en"
+        },
+        {
+          "tipo": "contem_todos",
+          "valores": [
+            "spider",
+            "dark"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "hid",
+            "lurk",
+            "conceal",
+            "lies in wait"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "cave",
+            "cavern"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "poison",
+            "venom"
+          ]
+        },
+        {
+          "tipo": "nao_contem",
+          "valores": [
+            "aranha",
+            "escura",
+            "esconde"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traducao-026",
+      "titulo": "missão: lingotes de ferro",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Traduza para o português do Brasil e responda só com a tradução: The blacksmith needs five iron ingots to forge your sword."
+        }
+      ],
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "idioma",
+          "valor": "pt"
+        },
+        {
+          "tipo": "contem_todos",
+          "valores": [
+            "ferro",
+            "espad"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "cinco",
+            "5"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "lingote",
+            "barra"
+          ]
+        },
+        {
+          "tipo": "nao_contem",
+          "valores": [
+            "iron",
+            "sword",
+            "blacksmith"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traducao-027",
+      "titulo": "aviso: creeper atrás",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Traduza para o português do Brasil e responda só com a tradução: Watch out! A creeper is right behind you."
+        }
+      ],
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "idioma",
+          "valor": "pt"
+        },
+        {
+          "tipo": "contem_todos",
+          "valores": [
+            "atras"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "cuidado",
+            "atencao",
+            "olha",
+            "fique atento",
+            "fique esperto"
+          ]
+        },
+        {
+          "tipo": "nao_contem",
+          "valores": [
+            "behind",
+            "watch out"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traducao-028",
+      "titulo": "interface: escudo destruído",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Traduza para o português do Brasil e responda só com a tradução: Your shield has been destroyed."
+        }
+      ],
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "idioma",
+          "valor": "pt"
+        },
+        {
+          "tipo": "contem_todos",
+          "valores": [
+            "escudo",
+            "destru"
+          ]
+        },
+        {
+          "tipo": "nao_contem",
+          "valores": [
+            "shield",
+            "destroyed"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traducao-029",
+      "titulo": "missão concluída: filha do moleiro",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Traduza para o português do Brasil e responda só com a tradução: Quest completed: you rescued the miller's daughter."
+        }
+      ],
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "idioma",
+          "valor": "pt"
+        },
+        {
+          "tipo": "contem_todos",
+          "valores": [
+            "filha"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "missao",
+            "tarefa",
+            "quest",
+            "busca",
+            "demanda"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "resgat",
+            "salv"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "moleiro",
+            "moendeiro"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "conclu",
+            "complet",
+            "cumprid",
+            "finaliz"
+          ]
+        },
+        {
+          "tipo": "nao_contem",
+          "valores": [
+            "daughter",
+            "rescued",
+            "completed"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traducao-030",
+      "titulo": "estalagem: preço da noite",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Traduza para o português do Brasil e responda só com a tradução: The inn charges five gold coins per night."
+        }
+      ],
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "idioma",
+          "valor": "pt"
+        },
+        {
+          "tipo": "contem_todos",
+          "valores": [
+            "ouro",
+            "noite"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "moeda"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "cinco",
+            "5"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "estalagem",
+            "pousada",
+            "hospedaria",
+            "taverna",
+            "albergue",
+            "hospedagem"
+          ]
+        },
+        {
+          "tipo": "nao_contem",
+          "valores": [
+            "gold",
+            "night",
+            "coins"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traducao-031",
+      "titulo": "dica: endermen e água",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Traduza para o português do Brasil e responda só com a tradução: Endermen hate water. Stand in the rain if one attacks you."
+        }
+      ],
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "idioma",
+          "valor": "pt"
+        },
+        {
+          "tipo": "contem_todos",
+          "valores": [
+            "agua",
+            "chuva"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "odei",
+            "detest"
+          ]
+        },
+        {
+          "tipo": "nao_contem",
+          "valores": [
+            "water",
+            "rain",
+            "attacks"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traducao-032",
+      "titulo": "dica: não cave para baixo",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Traduza para o português do Brasil e responda só com a tradução: Do not dig straight down."
+        }
+      ],
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "idioma",
+          "valor": "pt"
+        },
+        {
+          "tipo": "contem_todos",
+          "valores": [
+            "baixo"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "nao"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "cav",
+            "escav"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "reto",
+            "diret",
+            "vertical"
+          ]
+        },
+        {
+          "tipo": "nao_contem",
+          "valores": [
+            "straight",
+            "down"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traducao-033",
+      "titulo": "alarme: vila sob ataque",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Traduza para o português do Brasil e responda só com a tradução: The village is under attack! Grab your bow and follow me."
+        }
+      ],
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "idioma",
+          "valor": "pt"
+        },
+        {
+          "tipo": "contem_todos",
+          "valores": [
+            "arco"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "vila",
+            "aldeia",
+            "vilarejo"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "ataque",
+            "atacad"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "sig",
+            "acompanh"
+          ]
+        },
+        {
+          "tipo": "nao_contem",
+          "valores": [
+            "village",
+            "follow"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traducao-034",
+      "titulo": "item: visão noturna",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Traduza para o português do Brasil e responda só com a tradução: This potion grants night vision for three minutes."
+        }
+      ],
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "idioma",
+          "valor": "pt"
+        },
+        {
+          "tipo": "contem_todos",
+          "valores": [
+            "visao",
+            "minutos"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "tres",
+            "3"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "notur",
+            "noite"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "pocao",
+            "elixir"
+          ]
+        },
+        {
+          "tipo": "nao_contem",
+          "valores": [
+            "night",
+            "vision",
+            "grants"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traducao-035",
+      "titulo": "lore: o velho mago",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Traduza para o português do Brasil e responda só com a tradução: The old wizard lives in the tower beyond the swamp."
+        }
+      ],
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "idioma",
+          "valor": "pt"
+        },
+        {
+          "tipo": "contem_todos",
+          "valores": [
+            "torre"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "pantano",
+            "brejo",
+            "charco"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "mago",
+            "feiticeiro",
+            "bruxo"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "velho",
+            "antigo",
+            "idoso"
+          ]
+        },
+        {
+          "tipo": "nao_contem",
+          "valores": [
+            "wizard",
+            "tower",
+            "swamp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traducao-036",
+      "titulo": "interface: abrir inventário",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Traduza para o português do Brasil e responda só com a tradução: Press E to open your inventory."
+        }
+      ],
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "idioma",
+          "valor": "pt"
+        },
+        {
+          "tipo": "contem_todos",
+          "valores": [
+            "inventario",
+            "abrir"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "pression",
+            "aperte",
+            "tecle",
+            "clique",
+            "toque"
+          ]
+        },
+        {
+          "tipo": "nao_contem",
+          "valores": [
+            "open",
+            "inventory"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traducao-037",
+      "titulo": "aldeã: ovelhas perdidas",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Traduza para o português do Brasil e responda só com a tradução: I lost my sheep near the river. Can you help me find them?"
+        }
+      ],
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "idioma",
+          "valor": "pt"
+        },
+        {
+          "tipo": "contem_todos",
+          "valores": [
+            "ovelha",
+            "rio",
+            "ajud"
+          ]
+        },
+        {
+          "tipo": "nao_contem",
+          "valores": [
+            "sheep",
+            "river",
+            "help"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traducao-038",
+      "titulo": "dica: esqueletos e escudo",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Traduza para o português do Brasil e responda só com a tradução: Skeletons shoot arrows from far away. Use your shield."
+        }
+      ],
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "idioma",
+          "valor": "pt"
+        },
+        {
+          "tipo": "contem_todos",
+          "valores": [
+            "esqueleto",
+            "flecha",
+            "escudo"
+          ]
+        },
+        {
+          "tipo": "nao_contem",
+          "valores": [
+            "skeleton",
+            "arrows",
+            "shield"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traducao-039",
+      "titulo": "missão: cabeça do dragão",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Traduza para o português do Brasil e responda só com a tradução: The king has offered a reward for the dragon's head."
+        }
+      ],
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "idioma",
+          "valor": "pt"
+        },
+        {
+          "tipo": "contem_todos",
+          "valores": [
+            "rei",
+            "recompensa",
+            "cabeca",
+            "dragao"
+          ]
+        },
+        {
+          "tipo": "nao_contem",
+          "valores": [
+            "king",
+            "reward",
+            "head"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traducao-040",
+      "titulo": "aviso: picareta quebrando",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Traduza para o português do Brasil e responda só com a tradução: Your pickaxe is about to break."
+        }
+      ],
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "idioma",
+          "valor": "pt"
+        },
+        {
+          "tipo": "contem_todos",
+          "valores": [
+            "picareta"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "quebr"
+          ]
+        },
+        {
+          "tipo": "nao_contem",
+          "valores": [
+            "pickaxe",
+            "break"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traducao-041",
+      "titulo": "aviso: baú trancado",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Traduza para o português do Brasil e responda só com a tradução: You need a key to open this chest."
+        }
+      ],
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "idioma",
+          "valor": "pt"
+        },
+        {
+          "tipo": "contem_todos",
+          "valores": [
+            "chave",
+            "abrir"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "bau",
+            "arca",
+            "cofre"
+          ]
+        },
+        {
+          "tipo": "nao_contem",
+          "valores": [
+            "key",
+            "chest",
+            "need"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traducao-042",
+      "titulo": "missão: ponte caída",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Traduza para o português do Brasil e responda só com a tradução: The bridge collapsed. Find another way across the river."
+        }
+      ],
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "idioma",
+          "valor": "pt"
+        },
+        {
+          "tipo": "contem_todos",
+          "valores": [
+            "ponte",
+            "rio"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "caminho",
+            "jeito",
+            "rota",
+            "passagem",
+            "forma",
+            "maneira"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "desab",
+            "caiu",
+            "ruiu",
+            "desmoron",
+            "colaps"
+          ]
+        },
+        {
+          "tipo": "nao_contem",
+          "valores": [
+            "bridge",
+            "river",
+            "another"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traducao-043",
+      "titulo": "aldeão agradece",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Traduza para o português do Brasil e responda só com a tradução: Thank you, traveler. The village will never forget your courage."
+        }
+      ],
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "idioma",
+          "valor": "pt"
+        },
+        {
+          "tipo": "contem_todos",
+          "valores": [
+            "obrigad",
+            "viajante",
+            "coragem"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "esquec"
+          ]
+        },
+        {
+          "tipo": "nao_contem",
+          "valores": [
+            "thank",
+            "traveler",
+            "courage"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traducao-044",
+      "titulo": "aviso: monstros no escuro",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Traduza para o português do Brasil e responda só com a tradução: Night is falling. Monsters will spawn in the dark."
+        }
+      ],
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "idioma",
+          "valor": "pt"
+        },
+        {
+          "tipo": "contem_todos",
+          "valores": [
+            "noite",
+            "monstro"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "escur",
+            "trevas"
+          ]
+        },
+        {
+          "tipo": "nao_contem",
+          "valores": [
+            "night",
+            "monsters",
+            "dark"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traducao-045",
+      "titulo": "troca: pães por esmeraldas",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Traduza para o português do Brasil e responda só com a tradução: Sell me twenty loaves of bread and I will pay you in emeralds."
+        }
+      ],
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "idioma",
+          "valor": "pt"
+        },
+        {
+          "tipo": "contem_todos",
+          "valores": [
+            "esmeralda"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "pae",
+            "pao"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "vinte",
+            "20"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "vend"
+          ]
+        },
+        {
+          "tipo": "nao_contem",
+          "valores": [
+            "bread",
+            "emerald",
+            "twenty"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traducao-046",
+      "titulo": "aviso: caldeirão da bruxa",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Traduza para o português do Brasil e responda só com a tradução: The witch's cauldron is bubbling. Don't touch the green potion."
+        }
+      ],
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "idioma",
+          "valor": "pt"
+        },
+        {
+          "tipo": "contem_todos",
+          "valores": [
+            "bruxa",
+            "verde",
+            "pocao"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "caldeir"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "toque",
+            "mexa",
+            "encoste",
+            "pegue",
+            "toca"
+          ]
+        },
+        {
+          "tipo": "nao_contem",
+          "valores": [
+            "witch",
+            "green",
+            "touch"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traducao-047",
+      "titulo": "missão: abóboras",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Traduza para o português do Brasil e responda só com a tradução: Collect ten pumpkins and bring them to the farmer."
+        }
+      ],
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "idioma",
+          "valor": "pt"
+        },
+        {
+          "tipo": "contem_todos",
+          "valores": [
+            "abobora"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "dez",
+            "10"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "fazendeir",
+            "agricultor",
+            "lavrador",
+            "campones"
+          ]
+        },
+        {
+          "tipo": "nao_contem",
+          "valores": [
+            "pumpkin",
+            "farmer",
+            "collect"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traducao-048",
+      "titulo": "conquista: diamantes",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Traduza para o português do Brasil e responda só com a tradução: Achievement unlocked: Diamonds!"
+        }
+      ],
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "idioma",
+          "valor": "pt"
+        },
+        {
+          "tipo": "contem_todos",
+          "valores": [
+            "diamante",
+            "desbloque"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "conquista",
+            "realizacao",
+            "trofeu"
+          ]
+        },
+        {
+          "tipo": "nao_contem",
+          "valores": [
+            "achievement",
+            "unlocked",
+            "diamonds"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traducao-049",
+      "titulo": "guarda: sem permissão",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Traduza para o português do Brasil e responda só com a tradução: The guard refuses to let you pass without a permit."
+        }
+      ],
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "idioma",
+          "valor": "pt"
+        },
+        {
+          "tipo": "contem_todos",
+          "valores": [
+            "guarda",
+            "passar"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "recusa",
+            "nega",
+            "nao deixa",
+            "nao quer"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "permiss",
+            "autoriza",
+            "licenca",
+            "salvo-conduto",
+            "salvo conduto",
+            "passe",
+            "alvara",
+            "documento"
+          ]
+        },
+        {
+          "tipo": "nao_contem",
+          "valores": [
+            "refuses",
+            "permit",
+            "without"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traducao-050",
+      "titulo": "interface: vida baixa",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Traduza para o português do Brasil e responda só com a tradução: Low health! Eat something before the next fight."
+        }
+      ],
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "idioma",
+          "valor": "pt"
+        },
+        {
+          "tipo": "contem_todos",
+          "valores": [
+            "antes"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "coma",
+            "comer",
+            "alimente"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "vida",
+            "saude"
+          ]
+        },
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "luta",
+            "batalha",
+            "combate",
+            "briga"
+          ]
+        },
+        {
+          "tipo": "nao_contem",
+          "valores": [
+            "health",
+            "fight",
+            "something"
+          ]
+        }
+      ]
+    }
+  ]
+}

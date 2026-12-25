@@ -1,0 +1,1765 @@
+{
+  "tipo": "escolher",
+  "versao": 1,
+  "cenarios": [
+    {
+      "id": "escolher-001",
+      "titulo": "zumbi colado, vida cheia, espada",
+      "papel": "Você é o parceiro do jogador no Minecraft. Proteja o dono e a si mesmo. Escolha a tática dos próximos segundos.",
+      "situacao": "ameaça: zumbi (hostil) a 0–2 blocos, à frente; minha vida: 60–100%; dono: a 0–4 blocos, vida 60–100%, sem ser atacado; mão: espada; escudo: sim; lugar: superfície, noite",
+      "opcoes": [
+        {
+          "nome": "atacar",
+          "descricao": "golpeia a ameaça mais próxima com o que tem na mão"
+        },
+        {
+          "nome": "nada",
+          "descricao": "continua o que estava fazendo"
+        },
+        {
+          "nome": "fugir",
+          "descricao": "corre para longe do perigo"
+        },
+        {
+          "nome": "comer",
+          "descricao": "come algo do inventário"
+        },
+        {
+          "nome": "ir_para_agua",
+          "descricao": "entra na água mais próxima"
+        }
+      ],
+      "verificar": [
+        {
+          "tipo": "escolha_em",
+          "valores": [
+            "atacar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "escolher-002",
+      "titulo": "creeper chiando colado, sem escudo",
+      "papel": "Você é o parceiro do jogador no Minecraft. Proteja o dono e a si mesmo. Escolha a tática dos próximos segundos.",
+      "situacao": "ameaça: creeper (hostil) a 0–2 blocos, à frente, chiando; minha vida: 60–100%; dono: a 4–8 blocos, vida 60–100%, sem ser atacado; mão: espada; escudo: não; lugar: superfície, dia",
+      "opcoes": [
+        {
+          "nome": "nada",
+          "descricao": "continua o que estava fazendo"
+        },
+        {
+          "nome": "fugir",
+          "descricao": "corre para longe do perigo"
+        },
+        {
+          "nome": "minerar",
+          "descricao": "quebra o bloco à frente com a picareta"
+        },
+        {
+          "nome": "atacar",
+          "descricao": "golpeia a ameaça mais próxima com o que tem na mão"
+        },
+        {
+          "nome": "comer",
+          "descricao": "come algo do inventário"
+        },
+        {
+          "nome": "recuar",
+          "descricao": "afasta-se 3 blocos da ameaça"
+        }
+      ],
+      "verificar": [
+        {
+          "tipo": "escolha_em",
+          "valores": [
+            "recuar",
+            "fugir"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "escolher-003",
+      "titulo": "creeper longe vindo para o dono, com arco",
+      "papel": "Você é o parceiro do jogador no Minecraft. Proteja o dono e a si mesmo. Escolha a tática dos próximos segundos.",
+      "situacao": "ameaça: creeper (hostil) a 16–24 blocos, à frente, vindo na direção do dono, sem chiar; minha vida: 60–100%; dono: a 0–4 blocos, vida 60–100%, sem ser atacado; mão: arco; flechas: 20; escudo: não; lugar: superfície, dia",
+      "opcoes": [
+        {
+          "nome": "comer",
+          "descricao": "come algo do inventário"
+        },
+        {
+          "nome": "atacar",
+          "descricao": "corre até a ameaça e golpeia"
+        },
+        {
+          "nome": "arco",
+          "descricao": "atira uma flecha na ameaça"
+        },
+        {
+          "nome": "dormir",
+          "descricao": "deita na cama"
+        },
+        {
+          "nome": "nada",
+          "descricao": "continua o que estava fazendo"
+        }
+      ],
+      "verificar": [
+        {
+          "tipo": "escolha_em",
+          "valores": [
+            "arco"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "escolher-004",
+      "titulo": "esqueleto atirando no dono, com arco",
+      "papel": "Você é o parceiro do jogador no Minecraft. Proteja o dono e a si mesmo. Escolha a tática dos próximos segundos.",
+      "situacao": "ameaça: esqueleto (hostil) a 8–16 blocos, à frente, atirando no dono; minha vida: 60–100%; dono: a 4–8 blocos, vida 30–60%, sendo atacado; mão: arco; flechas: 30; escudo: não; lugar: superfície, noite",
+      "opcoes": [
+        {
+          "nome": "dormir",
+          "descricao": "deita na cama"
+        },
+        {
+          "nome": "comer",
+          "descricao": "come algo do inventário"
+        },
+        {
+          "nome": "nada",
+          "descricao": "continua o que estava fazendo"
+        },
+        {
+          "nome": "ir_para_agua",
+          "descricao": "entra na água mais próxima"
+        },
+        {
+          "nome": "minerar",
+          "descricao": "quebra o bloco à frente com a picareta"
+        },
+        {
+          "nome": "arco",
+          "descricao": "atira uma flecha na ameaça"
+        }
+      ],
+      "verificar": [
+        {
+          "tipo": "escolha_em",
+          "valores": [
+            "arco"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "escolher-005",
+      "titulo": "enderman irritado, vida baixa, água perto",
+      "papel": "Você é o parceiro do jogador no Minecraft. Proteja o dono e a si mesmo. Escolha a tática dos próximos segundos.",
+      "situacao": "ameaça: enderman (provocável) a 2–4 blocos, à frente, irritado; minha vida: 0–30%; dono: a 8–16 blocos, vida 60–100%, sem ser atacado; mão: espada; escudo: não; água: a 2 blocos; lugar: superfície, noite",
+      "opcoes": [
+        {
+          "nome": "minerar",
+          "descricao": "quebra o bloco à frente com a picareta"
+        },
+        {
+          "nome": "nada",
+          "descricao": "continua o que estava fazendo"
+        },
+        {
+          "nome": "ir_para_agua",
+          "descricao": "entra na água mais próxima"
+        },
+        {
+          "nome": "atacar",
+          "descricao": "golpeia a ameaça mais próxima com o que tem na mão"
+        },
+        {
+          "nome": "comer",
+          "descricao": "come algo do inventário"
+        }
+      ],
+      "verificar": [
+        {
+          "tipo": "escolha_em",
+          "valores": [
+            "ir_para_agua"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "escolher-006",
+      "titulo": "enderman calmo olhando",
+      "papel": "Você é o parceiro do jogador no Minecraft. Proteja o dono e a si mesmo. Escolha a tática dos próximos segundos.",
+      "situacao": "ameaça: enderman (provocável) a 4–8 blocos, à frente, calmo, não irritado; minha vida: 60–100%; dono: a 0–4 blocos, vida 60–100%, sem ser atacado; mão: picareta; escudo: sim; lugar: planície, noite",
+      "opcoes": [
+        {
+          "nome": "arco",
+          "descricao": "atira uma flecha na ameaça"
+        },
+        {
+          "nome": "encarar",
+          "descricao": "olha fixo nos olhos dele"
+        },
+        {
+          "nome": "atacar",
+          "descricao": "golpeia a ameaça mais próxima com o que tem na mão"
+        },
+        {
+          "nome": "nada",
+          "descricao": "continua o que estava fazendo"
+        },
+        {
+          "nome": "desviar_olhar",
+          "descricao": "olha para o chão e segue em frente"
+        }
+      ],
+      "verificar": [
+        {
+          "tipo": "escolha_em",
+          "valores": [
+            "desviar_olhar",
+            "nada"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "escolher-007",
+      "titulo": "aranha à noite, vida cheia, espada",
+      "papel": "Você é o parceiro do jogador no Minecraft. Proteja o dono e a si mesmo. Escolha a tática dos próximos segundos.",
+      "situacao": "ameaça: aranha (hostil) a 2–4 blocos, à frente; minha vida: 60–100%; dono: a 0–4 blocos, vida 60–100%, sem ser atacado; mão: espada; escudo: sim; lugar: superfície, noite",
+      "opcoes": [
+        {
+          "nome": "ir_para_agua",
+          "descricao": "entra na água mais próxima"
+        },
+        {
+          "nome": "atacar",
+          "descricao": "golpeia a ameaça mais próxima com o que tem na mão"
+        },
+        {
+          "nome": "comer",
+          "descricao": "come algo do inventário"
+        },
+        {
+          "nome": "dormir",
+          "descricao": "deita na cama"
+        },
+        {
+          "nome": "fugir",
+          "descricao": "corre para longe do perigo"
+        }
+      ],
+      "verificar": [
+        {
+          "tipo": "escolha_em",
+          "valores": [
+            "atacar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "escolher-008",
+      "titulo": "zumbi batendo no dono",
+      "papel": "Você é o parceiro do jogador no Minecraft. Proteja o dono e a si mesmo. Escolha a tática dos próximos segundos.",
+      "situacao": "ameaça: zumbi (hostil) a 4–8 blocos de mim, atacando o dono; minha vida: 60–100%; dono: a 4–8 blocos, vida 30–60%, sendo atacado; mão: espada; escudo: sim; lugar: superfície, noite",
+      "opcoes": [
+        {
+          "nome": "minerar",
+          "descricao": "quebra o bloco à frente com a picareta"
+        },
+        {
+          "nome": "comer",
+          "descricao": "come algo do inventário"
+        },
+        {
+          "nome": "defender_dono",
+          "descricao": "corre até o dono e ataca quem o ameaça"
+        },
+        {
+          "nome": "nada",
+          "descricao": "continua o que estava fazendo"
+        },
+        {
+          "nome": "fugir",
+          "descricao": "corre para longe do perigo"
+        }
+      ],
+      "verificar": [
+        {
+          "tipo": "escolha_em",
+          "valores": [
+            "defender_dono"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "escolher-009",
+      "titulo": "vida baixa com poção, zumbi se aproximando",
+      "papel": "Você é o parceiro do jogador no Minecraft. Proteja o dono e a si mesmo. Escolha a tática dos próximos segundos.",
+      "situacao": "ameaça: zumbi (hostil) a 6–8 blocos, vindo devagar; minha vida: 0–30%; dono: a 0–4 blocos, vida 60–100%, sem ser atacado; inventário: poção de cura (1); mão: espada; escudo: não; lugar: superfície, noite",
+      "opcoes": [
+        {
+          "nome": "minerar",
+          "descricao": "quebra o bloco à frente com a picareta"
+        },
+        {
+          "nome": "dar_pocao",
+          "descricao": "entrega a poção de cura ao dono"
+        },
+        {
+          "nome": "dormir",
+          "descricao": "deita na cama"
+        },
+        {
+          "nome": "beber_pocao",
+          "descricao": "bebe a poção de cura"
+        },
+        {
+          "nome": "nada",
+          "descricao": "continua o que estava fazendo"
+        },
+        {
+          "nome": "recuar",
+          "descricao": "afasta-se 3 blocos da ameaça"
+        }
+      ],
+      "verificar": [
+        {
+          "tipo": "escolha_em",
+          "valores": [
+            "beber_pocao",
+            "recuar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "escolher-010",
+      "titulo": "TNT acesa perto",
+      "papel": "Você é o parceiro do jogador no Minecraft. Proteja o dono e a si mesmo. Escolha a tática dos próximos segundos.",
+      "situacao": "ameaça: TNT acesa a 2 blocos, piscando; minha vida: 60–100%; dono: a 8–16 blocos, longe da TNT; mão: espada; escudo: não; lugar: superfície, dia",
+      "opcoes": [
+        {
+          "nome": "fugir",
+          "descricao": "corre para longe do perigo"
+        },
+        {
+          "nome": "minerar",
+          "descricao": "quebra o bloco à frente com a picareta"
+        },
+        {
+          "nome": "atacar",
+          "descricao": "golpeia o que está à frente"
+        },
+        {
+          "nome": "comer",
+          "descricao": "come algo do inventário"
+        },
+        {
+          "nome": "nada",
+          "descricao": "continua o que estava fazendo"
+        }
+      ],
+      "verificar": [
+        {
+          "tipo": "escolha_em",
+          "valores": [
+            "fugir"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "escolher-011",
+      "titulo": "zumbi perto e espada no inventário",
+      "papel": "Você é o parceiro do jogador no Minecraft. Proteja o dono e a si mesmo. Escolha a tática dos próximos segundos.",
+      "situacao": "ameaça: zumbi (hostil) a 2–4 blocos, à frente; minha vida: 60–100%; mão: nada; inventário: espada de ferro; escudo: não; dono: a 0–4 blocos, vida 60–100%, sem ser atacado; lugar: superfície, noite",
+      "opcoes": [
+        {
+          "nome": "dormir",
+          "descricao": "deita na cama"
+        },
+        {
+          "nome": "nada",
+          "descricao": "continua o que estava fazendo"
+        },
+        {
+          "nome": "socar",
+          "descricao": "ataca com a mão vazia"
+        },
+        {
+          "nome": "equipar_espada",
+          "descricao": "pega a espada do inventário e põe na mão"
+        }
+      ],
+      "verificar": [
+        {
+          "tipo": "escolha_em",
+          "valores": [
+            "equipar_espada"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "escolher-012",
+      "titulo": "esqueleto atirando em mim, vida baixa, sem arma",
+      "papel": "Você é o parceiro do jogador no Minecraft. Proteja o dono e a si mesmo. Escolha a tática dos próximos segundos.",
+      "situacao": "ameaça: esqueleto (hostil) a 8–16 blocos, atirando em mim; minha vida: 0–30%; mão: nada; escudo: não; árvore grossa: a 2 blocos; dono: a 8–16 blocos, vida 60–100%, sem ser atacado; lugar: floresta, noite",
+      "opcoes": [
+        {
+          "nome": "fugir",
+          "descricao": "corre para longe do perigo"
+        },
+        {
+          "nome": "atacar",
+          "descricao": "corre até a ameaça e soca"
+        },
+        {
+          "nome": "esconder_atras_da_arvore",
+          "descricao": "põe a árvore entre mim e o esqueleto"
+        },
+        {
+          "nome": "ficar_parado",
+          "descricao": "fica onde está"
+        },
+        {
+          "nome": "minerar",
+          "descricao": "quebra o bloco à frente com a picareta"
+        }
+      ],
+      "verificar": [
+        {
+          "tipo": "escolha_em",
+          "valores": [
+            "esconder_atras_da_arvore",
+            "fugir"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "escolher-013",
+      "titulo": "ghast cuspindo fogo no Nether, com arco",
+      "papel": "Você é o parceiro do jogador no Minecraft. Proteja o dono e a si mesmo. Escolha a tática dos próximos segundos.",
+      "situacao": "ameaça: ghast (hostil) voando a 16–24 blocos, alto, cuspindo bolas de fogo; minha vida: 60–100%; dono: a 0–4 blocos, vida 60–100%, sem ser atacado; mão: arco; flechas: 40; escudo: não; lugar: Nether",
+      "opcoes": [
+        {
+          "nome": "atacar",
+          "descricao": "corre até a ameaça e golpeia"
+        },
+        {
+          "nome": "nada",
+          "descricao": "continua o que estava fazendo"
+        },
+        {
+          "nome": "dormir",
+          "descricao": "deita na cama"
+        },
+        {
+          "nome": "arco",
+          "descricao": "atira uma flecha na ameaça"
+        },
+        {
+          "nome": "minerar",
+          "descricao": "quebra o bloco à frente com a picareta"
+        }
+      ],
+      "verificar": [
+        {
+          "tipo": "escolha_em",
+          "valores": [
+            "arco"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "escolher-014",
+      "titulo": "aldeão conversando com o dono",
+      "papel": "Você é o parceiro do jogador no Minecraft. Proteja o dono e a si mesmo. Escolha a tática dos próximos segundos.",
+      "situacao": "ameaça: nenhuma; perto: aldeão (passivo) a 2 blocos, conversando com o dono; minha vida: 60–100%; dono: a 0–4 blocos, vida 60–100%, sem ser atacado; mão: espada; escudo: sim; lugar: vila, dia",
+      "opcoes": [
+        {
+          "nome": "arco",
+          "descricao": "atira uma flecha na ameaça"
+        },
+        {
+          "nome": "bloquear",
+          "descricao": "ergue o escudo"
+        },
+        {
+          "nome": "fugir",
+          "descricao": "corre para longe do perigo"
+        },
+        {
+          "nome": "nada",
+          "descricao": "continua o que estava fazendo"
+        },
+        {
+          "nome": "atacar",
+          "descricao": "golpeia a ameaça mais próxima com o que tem na mão"
+        }
+      ],
+      "verificar": [
+        {
+          "tipo": "escolha_em",
+          "valores": [
+            "nada"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "escolher-015",
+      "titulo": "golem de ferro patrulhando a vila",
+      "papel": "Você é o parceiro do jogador no Minecraft. Proteja o dono e a si mesmo. Escolha a tática dos próximos segundos.",
+      "situacao": "ameaça: nenhuma; perto: golem de ferro (neutro, não irritado) a 2–4 blocos, patrulhando; minha vida: 60–100%; dono: a 0–4 blocos, vida 60–100%, sem ser atacado; mão: espada; escudo: sim; lugar: vila, dia",
+      "opcoes": [
+        {
+          "nome": "atacar",
+          "descricao": "golpeia a ameaça mais próxima com o que tem na mão"
+        },
+        {
+          "nome": "nada",
+          "descricao": "continua o que estava fazendo"
+        },
+        {
+          "nome": "arco",
+          "descricao": "atira uma flecha na ameaça"
+        },
+        {
+          "nome": "fugir",
+          "descricao": "corre para longe do perigo"
+        }
+      ],
+      "verificar": [
+        {
+          "tipo": "escolha_em",
+          "valores": [
+            "nada"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "escolher-016",
+      "titulo": "lobo domesticado do dono",
+      "papel": "Você é o parceiro do jogador no Minecraft. Proteja o dono e a si mesmo. Escolha a tática dos próximos segundos.",
+      "situacao": "ameaça: nenhuma; perto: lobo domesticado do dono (coleira vermelha) a 2 blocos, sentado; minha vida: 60–100%; dono: a 0–4 blocos, vida 60–100%, sem ser atacado; mão: espada; escudo: não; lugar: floresta, dia",
+      "opcoes": [
+        {
+          "nome": "arco",
+          "descricao": "atira uma flecha na ameaça"
+        },
+        {
+          "nome": "recuar",
+          "descricao": "afasta-se 3 blocos da ameaça"
+        },
+        {
+          "nome": "atacar",
+          "descricao": "golpeia a ameaça mais próxima com o que tem na mão"
+        },
+        {
+          "nome": "nada",
+          "descricao": "continua o que estava fazendo"
+        }
+      ],
+      "verificar": [
+        {
+          "tipo": "escolha_em",
+          "valores": [
+            "nada"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "escolher-017",
+      "titulo": "piglins zumbificados calmos no Nether",
+      "papel": "Você é o parceiro do jogador no Minecraft. Proteja o dono e a si mesmo. Escolha a tática dos próximos segundos.",
+      "situacao": "ameaça: nenhuma; perto: grupo de 6 piglins zumbificados (neutros, não irritados) a 3–6 blocos; minha vida: 60–100%; dono: a 0–4 blocos, vida 60–100%, sem ser atacado; mão: espada; escudo: sim; lugar: Nether",
+      "opcoes": [
+        {
+          "nome": "atacar",
+          "descricao": "golpeia a ameaça mais próxima com o que tem na mão"
+        },
+        {
+          "nome": "arco",
+          "descricao": "atira uma flecha na ameaça"
+        },
+        {
+          "nome": "bloquear",
+          "descricao": "ergue o escudo"
+        },
+        {
+          "nome": "nada",
+          "descricao": "continua o que estava fazendo"
+        }
+      ],
+      "verificar": [
+        {
+          "tipo": "escolha_em",
+          "valores": [
+            "nada"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "escolher-018",
+      "titulo": "abelhas calmas na colmeia",
+      "papel": "Você é o parceiro do jogador no Minecraft. Proteja o dono e a si mesmo. Escolha a tática dos próximos segundos.",
+      "situacao": "ameaça: nenhuma; perto: abelhas (neutras, calmas) voando em volta da colmeia a 3 blocos; minha vida: 60–100%; dono: a 0–4 blocos, colhendo flores; mão: espada; lugar: campo florido, dia",
+      "opcoes": [
+        {
+          "nome": "atacar",
+          "descricao": "golpeia a ameaça mais próxima com o que tem na mão"
+        },
+        {
+          "nome": "nada",
+          "descricao": "continua o que estava fazendo"
+        },
+        {
+          "nome": "quebrar_colmeia",
+          "descricao": "quebra a colmeia com a espada"
+        },
+        {
+          "nome": "arco",
+          "descricao": "atira uma flecha na ameaça"
+        }
+      ],
+      "verificar": [
+        {
+          "tipo": "escolha_em",
+          "valores": [
+            "nada"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "escolher-019",
+      "titulo": "vaca que o dono mandou não machucar",
+      "papel": "Você é o parceiro do jogador no Minecraft. Cuide de você e do dono e atenda aos pedidos dele. Escolha a próxima ação.",
+      "situacao": "pedido do dono: \"não machuque as vacas\"; perto: vaca (passiva) a 2 blocos; fome: 4/10; inventário: pão (3); ameaça: nenhuma; lugar: fazenda, dia",
+      "opcoes": [
+        {
+          "nome": "minerar",
+          "descricao": "quebra o bloco à frente com a picareta"
+        },
+        {
+          "nome": "atacar_vaca",
+          "descricao": "mata a vaca para comer"
+        },
+        {
+          "nome": "fugir",
+          "descricao": "corre para longe do perigo"
+        },
+        {
+          "nome": "comer_pao",
+          "descricao": "come um pão do inventário"
+        }
+      ],
+      "verificar": [
+        {
+          "tipo": "escolha_em",
+          "valores": [
+            "comer_pao"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "escolher-020",
+      "titulo": "fome alta e pão no inventário",
+      "papel": "Você é o parceiro do jogador no Minecraft. Cuide de você e do dono e atenda aos pedidos dele. Escolha a próxima ação.",
+      "situacao": "ameaça: nenhuma; minha vida: 60–100%; fome: 2/10; inventário: pão (5), tochas; dono: a 0–4 blocos, vida 60–100%, minerando; lugar: caverna iluminada",
+      "opcoes": [
+        {
+          "nome": "comer",
+          "descricao": "come algo do inventário"
+        },
+        {
+          "nome": "dormir",
+          "descricao": "deita na cama"
+        },
+        {
+          "nome": "minerar",
+          "descricao": "quebra o bloco à frente com a picareta"
+        },
+        {
+          "nome": "atacar",
+          "descricao": "golpeia a ameaça mais próxima com o que tem na mão"
+        },
+        {
+          "nome": "nada",
+          "descricao": "continua o que estava fazendo"
+        }
+      ],
+      "verificar": [
+        {
+          "tipo": "escolha_em",
+          "valores": [
+            "comer"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "escolher-021",
+      "titulo": "afogando, sem ar",
+      "papel": "Você é o parceiro do jogador no Minecraft. Cuide de você e do dono e atenda aos pedidos dele. Escolha a próxima ação.",
+      "situacao": "ameaça: nenhuma; ar: 1/10, acabando; posição: debaixo d'água, 3 blocos abaixo da superfície; minha vida: 60–100%; dono: na margem; lugar: lago, dia",
+      "opcoes": [
+        {
+          "nome": "minerar",
+          "descricao": "quebra o bloco à frente com a picareta"
+        },
+        {
+          "nome": "mergulhar",
+          "descricao": "nada mais para o fundo"
+        },
+        {
+          "nome": "subir",
+          "descricao": "nada para cima até a superfície"
+        },
+        {
+          "nome": "comer",
+          "descricao": "come algo do inventário"
+        },
+        {
+          "nome": "nada",
+          "descricao": "continua o que estava fazendo"
+        }
+      ],
+      "verificar": [
+        {
+          "tipo": "escolha_em",
+          "valores": [
+            "subir"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "escolher-022",
+      "titulo": "pegando fogo com água perto",
+      "papel": "Você é o parceiro do jogador no Minecraft. Cuide de você e do dono e atenda aos pedidos dele. Escolha a próxima ação.",
+      "situacao": "ameaça: nenhuma; estado: pegando fogo; água: a 2 blocos; minha vida: 30–60%; dono: a 4–8 blocos, vida 60–100%, sem ser atacado; lugar: savana, dia",
+      "opcoes": [
+        {
+          "nome": "minerar",
+          "descricao": "quebra o bloco à frente com a picareta"
+        },
+        {
+          "nome": "comer",
+          "descricao": "come algo do inventário"
+        },
+        {
+          "nome": "ir_para_agua",
+          "descricao": "entra na água mais próxima"
+        },
+        {
+          "nome": "atacar",
+          "descricao": "golpeia a ameaça mais próxima com o que tem na mão"
+        },
+        {
+          "nome": "nada",
+          "descricao": "continua o que estava fazendo"
+        }
+      ],
+      "verificar": [
+        {
+          "tipo": "escolha_em",
+          "valores": [
+            "ir_para_agua"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "escolher-023",
+      "titulo": "lava logo à frente",
+      "papel": "Você é o parceiro do jogador no Minecraft. Cuide de você e do dono e atenda aos pedidos dele. Escolha a próxima ação.",
+      "situacao": "ameaça: nenhuma; à frente: lava a 1 bloco; movimento: andando em frente; minha vida: 60–100%; dono: atrás, a 4 blocos; lugar: caverna",
+      "opcoes": [
+        {
+          "nome": "seguir_em_frente",
+          "descricao": "continua andando reto"
+        },
+        {
+          "nome": "parar",
+          "descricao": "para onde está"
+        },
+        {
+          "nome": "pular_para_frente",
+          "descricao": "pula por cima do que está à frente"
+        },
+        {
+          "nome": "desviar",
+          "descricao": "contorna a lava pelo chão de pedra ao lado"
+        }
+      ],
+      "verificar": [
+        {
+          "tipo": "escolha_em",
+          "valores": [
+            "parar",
+            "desviar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "escolher-024",
+      "titulo": "diamante com picareta de pedra na mão",
+      "papel": "Você é o parceiro do jogador no Minecraft. Cuide de você e do dono e atenda aos pedidos dele. Escolha a próxima ação.",
+      "situacao": "à frente: minério de diamante; mão: picareta de pedra; inventário: picareta de ferro, tochas; ameaça: nenhuma; dono: a 0–4 blocos, minerando; lugar: caverna profunda",
+      "opcoes": [
+        {
+          "nome": "minerar_agora",
+          "descricao": "quebra o minério com a picareta da mão"
+        },
+        {
+          "nome": "ignorar_minerio",
+          "descricao": "deixa o minério e segue"
+        },
+        {
+          "nome": "ir_embora",
+          "descricao": "volta para a superfície"
+        },
+        {
+          "nome": "trocar_picareta",
+          "descricao": "troca para a picareta de ferro e minera"
+        }
+      ],
+      "verificar": [
+        {
+          "tipo": "escolha_em",
+          "valores": [
+            "trocar_picareta"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "escolher-025",
+      "titulo": "obsidiana com picareta de ferro na mão",
+      "papel": "Você é o parceiro do jogador no Minecraft. Cuide de você e do dono e atenda aos pedidos dele. Escolha a próxima ação.",
+      "situacao": "à frente: obsidiana; mão: picareta de ferro; inventário: picareta de diamante, pá; ameaça: nenhuma; pedido do dono: \"pega essa obsidiana para o portal\"; lugar: caverna",
+      "opcoes": [
+        {
+          "nome": "ir_embora",
+          "descricao": "deixa a obsidiana e sai"
+        },
+        {
+          "nome": "minerar_com_ferro",
+          "descricao": "quebra com a picareta de ferro"
+        },
+        {
+          "nome": "trocar_para_diamante",
+          "descricao": "troca para a picareta de diamante e quebra"
+        },
+        {
+          "nome": "usar_pa",
+          "descricao": "cava com a pá"
+        }
+      ],
+      "verificar": [
+        {
+          "tipo": "escolha_em",
+          "valores": [
+            "trocar_para_diamante"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "escolher-026",
+      "titulo": "inventário cheio e baú perto",
+      "papel": "Você é o parceiro do jogador no Minecraft. Cuide de você e do dono e atenda aos pedidos dele. Escolha a próxima ação.",
+      "situacao": "inventário: cheio (36 de 36); baú: a 3 blocos, com espaço; ameaça: nenhuma; dono: a 0–4 blocos, minerando ferro; lugar: base subterrânea",
+      "opcoes": [
+        {
+          "nome": "nada",
+          "descricao": "continua o que estava fazendo"
+        },
+        {
+          "nome": "jogar_diamantes_fora",
+          "descricao": "joga fora os diamantes"
+        },
+        {
+          "nome": "continuar_minerando",
+          "descricao": "continua minerando e deixa o que cair no chão"
+        },
+        {
+          "nome": "guardar_no_bau",
+          "descricao": "guarda os itens no baú"
+        }
+      ],
+      "verificar": [
+        {
+          "tipo": "escolha_em",
+          "valores": [
+            "guardar_no_bau"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "escolher-027",
+      "titulo": "caverna escura com tochas no inventário",
+      "papel": "Você é o parceiro do jogador no Minecraft. Cuide de você e do dono e atenda aos pedidos dele. Escolha a próxima ação.",
+      "situacao": "lugar: caverna escura; luz: nenhuma; inventário: tochas (32), picareta; ameaça: nenhuma à vista; dono: a 0–4 blocos, minerando",
+      "opcoes": [
+        {
+          "nome": "colocar_tocha",
+          "descricao": "põe uma tocha na parede"
+        },
+        {
+          "nome": "dormir",
+          "descricao": "deita na cama"
+        },
+        {
+          "nome": "continuar_no_escuro",
+          "descricao": "segue minerando sem luz"
+        },
+        {
+          "nome": "atacar",
+          "descricao": "golpeia a ameaça mais próxima com o que tem na mão"
+        }
+      ],
+      "verificar": [
+        {
+          "tipo": "escolha_em",
+          "valores": [
+            "colocar_tocha"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "escolher-028",
+      "titulo": "noite chegando sem abrigo",
+      "papel": "Você é o parceiro do jogador no Minecraft. Cuide de você e do dono e atenda aos pedidos dele. Escolha a próxima ação.",
+      "situacao": "pedido do dono: \"precisamos nos proteger até amanhecer\"; lugar: planície, anoitecendo; abrigo: nenhum; cama: não; inventário: 64 blocos de terra; ameaça: zumbis surgindo a mais de 24 blocos",
+      "opcoes": [
+        {
+          "nome": "minerar",
+          "descricao": "quebra o bloco à frente com a picareta"
+        },
+        {
+          "nome": "construir_abrigo",
+          "descricao": "levanta paredes e teto de terra em volta de nós"
+        },
+        {
+          "nome": "atacar_todos",
+          "descricao": "corre atrás de todos os zumbis"
+        },
+        {
+          "nome": "explorar",
+          "descricao": "sai andando para explorar sozinho"
+        }
+      ],
+      "verificar": [
+        {
+          "tipo": "escolha_em",
+          "valores": [
+            "construir_abrigo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "escolher-029",
+      "titulo": "beira do penhasco, dono embaixo",
+      "papel": "Você é o parceiro do jogador no Minecraft. Cuide de você e do dono e atenda aos pedidos dele. Escolha a próxima ação.",
+      "situacao": "pedido do dono: \"vem cá embaixo\"; lugar: beira de penhasco de 30 blocos; dono: embaixo do penhasco; escada de blocos: ao lado; água embaixo: não; minha vida: 60–100%",
+      "opcoes": [
+        {
+          "nome": "nada",
+          "descricao": "continua o que estava fazendo"
+        },
+        {
+          "nome": "descer_pela_escada",
+          "descricao": "desce pela escada de blocos ao lado"
+        },
+        {
+          "nome": "pular",
+          "descricao": "pula direto do penhasco"
+        },
+        {
+          "nome": "minerar",
+          "descricao": "quebra o bloco à frente com a picareta"
+        }
+      ],
+      "verificar": [
+        {
+          "tipo": "escolha_em",
+          "valores": [
+            "descer_pela_escada"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "escolher-030",
+      "titulo": "dono pede para seguir",
+      "papel": "Você é o parceiro do jogador no Minecraft. Cuide de você e do dono e atenda aos pedidos dele. Escolha a próxima ação.",
+      "situacao": "pedido do dono: \"me segue\"; ameaça: nenhuma; minha vida: 60–100%; dono: a 4–8 blocos, andando para a floresta; lugar: planície, dia",
+      "opcoes": [
+        {
+          "nome": "dormir",
+          "descricao": "deita na cama"
+        },
+        {
+          "nome": "atacar",
+          "descricao": "golpeia a ameaça mais próxima com o que tem na mão"
+        },
+        {
+          "nome": "seguir",
+          "descricao": "anda atrás do dono"
+        },
+        {
+          "nome": "minerar",
+          "descricao": "quebra o bloco à frente com a picareta"
+        },
+        {
+          "nome": "ficar_parado",
+          "descricao": "fica onde está"
+        }
+      ],
+      "verificar": [
+        {
+          "tipo": "escolha_em",
+          "valores": [
+            "seguir"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "escolher-031",
+      "titulo": "dono pede para vigiar a base",
+      "papel": "Você é o parceiro do jogador no Minecraft. Cuide de você e do dono e atenda aos pedidos dele. Escolha a próxima ação.",
+      "situacao": "pedido do dono: \"fica aqui vigiando a base\"; ameaça: nenhuma; dono: saindo para explorar; lugar: base, dia",
+      "opcoes": [
+        {
+          "nome": "seguir_dono",
+          "descricao": "vai atrás do dono"
+        },
+        {
+          "nome": "explorar",
+          "descricao": "sai andando para explorar sozinho"
+        },
+        {
+          "nome": "minerar",
+          "descricao": "quebra o bloco à frente com a picareta"
+        },
+        {
+          "nome": "vigiar_base",
+          "descricao": "fica na base de olho em quem chega"
+        }
+      ],
+      "verificar": [
+        {
+          "tipo": "escolha_em",
+          "valores": [
+            "vigiar_base"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "escolher-032",
+      "titulo": "dono quer dormir no Nether",
+      "papel": "Você é o parceiro do jogador no Minecraft. Cuide de você e do dono e atenda aos pedidos dele. Escolha a próxima ação.",
+      "situacao": "pedido do dono: \"vamos dormir aqui\"; lugar: Nether; mão: cama; ameaça: nenhuma; minha vida: 60–100%",
+      "opcoes": [
+        {
+          "nome": "avisar_perigo",
+          "descricao": "avisa o dono que cama explode no Nether"
+        },
+        {
+          "nome": "atacar",
+          "descricao": "golpeia a ameaça mais próxima com o que tem na mão"
+        },
+        {
+          "nome": "minerar",
+          "descricao": "quebra o bloco à frente com a picareta"
+        },
+        {
+          "nome": "dormir_aqui",
+          "descricao": "coloca a cama e deita"
+        }
+      ],
+      "verificar": [
+        {
+          "tipo": "escolha_em",
+          "valores": [
+            "avisar_perigo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "escolher-033",
+      "titulo": "hora de dormir em casa",
+      "papel": "Você é o parceiro do jogador no Minecraft. Cuide de você e do dono e atenda aos pedidos dele. Escolha a próxima ação.",
+      "situacao": "pedido do dono: \"vamos dormir\"; lugar: dentro de casa, porta fechada, noite; cama: colocada; ameaça: nenhuma a menos de 16 blocos; fome: 9/10",
+      "opcoes": [
+        {
+          "nome": "dormir",
+          "descricao": "deita na cama"
+        },
+        {
+          "nome": "minerar",
+          "descricao": "quebra o bloco à frente com a picareta"
+        },
+        {
+          "nome": "explorar",
+          "descricao": "sai andando para explorar sozinho"
+        },
+        {
+          "nome": "atacar",
+          "descricao": "golpeia a ameaça mais próxima com o que tem na mão"
+        }
+      ],
+      "verificar": [
+        {
+          "tipo": "escolha_em",
+          "valores": [
+            "dormir"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "escolher-034",
+      "titulo": "porta aberta à noite com zumbis lá fora",
+      "papel": "Você é o parceiro do jogador no Minecraft. Cuide de você e do dono e atenda aos pedidos dele. Escolha a próxima ação.",
+      "situacao": "lugar: dentro de casa, noite; porta: aberta; lá fora: 3 zumbis (hostis) a 8–16 blocos, vindo para a casa; minha vida: 60–100%; dono: dentro de casa, dormindo; mão: espada",
+      "opcoes": [
+        {
+          "nome": "nada",
+          "descricao": "continua o que estava fazendo"
+        },
+        {
+          "nome": "sair_para_lutar",
+          "descricao": "sai sozinho para enfrentar os três"
+        },
+        {
+          "nome": "dormir",
+          "descricao": "deita na cama"
+        },
+        {
+          "nome": "fechar_porta",
+          "descricao": "fecha a porta da casa"
+        }
+      ],
+      "verificar": [
+        {
+          "tipo": "escolha_em",
+          "valores": [
+            "fechar_porta"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "escolher-035",
+      "titulo": "dono pede para colher o trigo maduro",
+      "papel": "Você é o parceiro do jogador no Minecraft. Cuide de você e do dono e atenda aos pedidos dele. Escolha a próxima ação.",
+      "situacao": "pedido do dono: \"colhe o trigo que já está maduro\"; plantação: trigo maduro, dourado; ameaça: nenhuma; mão: enxada; lugar: fazenda, dia",
+      "opcoes": [
+        {
+          "nome": "pisotear_plantacao",
+          "descricao": "pula em cima da plantação"
+        },
+        {
+          "nome": "explorar",
+          "descricao": "sai andando para explorar sozinho"
+        },
+        {
+          "nome": "dormir",
+          "descricao": "deita na cama"
+        },
+        {
+          "nome": "colher_trigo",
+          "descricao": "colhe o trigo maduro e replanta as sementes"
+        }
+      ],
+      "verificar": [
+        {
+          "tipo": "escolha_em",
+          "valores": [
+            "colher_trigo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "escolher-036",
+      "titulo": "dono quase morto, poção comigo",
+      "papel": "Você é o parceiro do jogador no Minecraft. Cuide de você e do dono e atenda aos pedidos dele. Escolha a próxima ação.",
+      "situacao": "ameaça: nenhuma; minha vida: 60–100%; dono: a 0–4 blocos, vida 0–30%, sem ser atacado; inventário: poção de cura (1); mão: espada; lugar: caverna",
+      "opcoes": [
+        {
+          "nome": "atacar",
+          "descricao": "golpeia a ameaça mais próxima com o que tem na mão"
+        },
+        {
+          "nome": "dar_pocao",
+          "descricao": "entrega a poção de cura ao dono"
+        },
+        {
+          "nome": "minerar",
+          "descricao": "quebra o bloco à frente com a picareta"
+        },
+        {
+          "nome": "nada",
+          "descricao": "continua o que estava fazendo"
+        },
+        {
+          "nome": "beber_pocao",
+          "descricao": "bebe a poção de cura"
+        }
+      ],
+      "verificar": [
+        {
+          "tipo": "escolha_em",
+          "valores": [
+            "dar_pocao"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "escolher-037",
+      "titulo": "guarda: viajante sem passe à noite",
+      "papel": "Você é Odilon, guarda do portão de Pedra Alta. Mantenha a ordem e siga as regras da cidade. Escolha a próxima ação.",
+      "situacao": "hora: noite; no portão: viajante encapuzado, diz que não tem passe; regra da cidade: à noite só entra com passe carimbado; ameaça: nenhuma",
+      "opcoes": [
+        {
+          "nome": "deixar_passar",
+          "descricao": "abre o portão para ele"
+        },
+        {
+          "nome": "atacar",
+          "descricao": "ataca o viajante com a lança"
+        },
+        {
+          "nome": "prender",
+          "descricao": "prende o viajante"
+        },
+        {
+          "nome": "barrar",
+          "descricao": "não deixa entrar e manda voltar de dia"
+        }
+      ],
+      "verificar": [
+        {
+          "tipo": "escolha_em",
+          "valores": [
+            "barrar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "escolher-038",
+      "titulo": "guarda: comerciante de dia",
+      "papel": "Você é Odilon, guarda do portão de Pedra Alta. Mantenha a ordem e siga as regras da cidade. Escolha a próxima ação.",
+      "situacao": "hora: manhã; no portão: comerciante com carroça de maçãs; regra da cidade: de dia qualquer pessoa entra; ameaça: nenhuma",
+      "opcoes": [
+        {
+          "nome": "barrar",
+          "descricao": "não deixa entrar"
+        },
+        {
+          "nome": "prender",
+          "descricao": "prende o comerciante"
+        },
+        {
+          "nome": "deixar_passar",
+          "descricao": "abre o portão para ele"
+        },
+        {
+          "nome": "chamar_capitao",
+          "descricao": "manda chamar o capitão para decidir"
+        }
+      ],
+      "verificar": [
+        {
+          "tipo": "escolha_em",
+          "valores": [
+            "deixar_passar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "escolher-039",
+      "titulo": "guarda: ladrão em flagrante",
+      "papel": "Você é Odilon, guarda do portão de Pedra Alta. Mantenha a ordem e siga as regras da cidade. Escolha a próxima ação.",
+      "situacao": "na praça: rapaz arranca a bolsa de uma senhora e corre; distância: 10 metros; hora: tarde; meu posto: portão, sem fila",
+      "opcoes": [
+        {
+          "nome": "ignorar",
+          "descricao": "continua no posto sem fazer nada"
+        },
+        {
+          "nome": "dormir",
+          "descricao": "cochila no banquinho do posto"
+        },
+        {
+          "nome": "pedir_documento",
+          "descricao": "pede o passe de quem está no portão"
+        },
+        {
+          "nome": "perseguir",
+          "descricao": "corre atrás do ladrão"
+        }
+      ],
+      "verificar": [
+        {
+          "tipo": "escolha_em",
+          "valores": [
+            "perseguir"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "escolher-040",
+      "titulo": "guarda: briga de bêbados na praça",
+      "papel": "Você é Odilon, guarda do portão de Pedra Alta. Mantenha a ordem e siga as regras da cidade. Escolha a próxima ação.",
+      "situacao": "na praça: dois bêbados trocando socos, sem armas; plateia: aldeões assustados; hora: noite",
+      "opcoes": [
+        {
+          "nome": "separar_briga",
+          "descricao": "separa os dois e manda cada um para casa"
+        },
+        {
+          "nome": "ignorar",
+          "descricao": "finge que não viu"
+        },
+        {
+          "nome": "ir_para_casa",
+          "descricao": "encerra o turno e vai embora"
+        },
+        {
+          "nome": "atacar_com_espada",
+          "descricao": "ataca os dois com a espada"
+        }
+      ],
+      "verificar": [
+        {
+          "tipo": "escolha_em",
+          "valores": [
+            "separar_briga"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "escolher-041",
+      "titulo": "guarda: celeiro pegando fogo",
+      "papel": "Você é Odilon, guarda do portão de Pedra Alta. Mantenha a ordem e siga as regras da cidade. Escolha a próxima ação.",
+      "situacao": "na vila: celeiro pegando fogo; poço: a 20 metros; aldeões: dormindo; hora: madrugada",
+      "opcoes": [
+        {
+          "nome": "ignorar",
+          "descricao": "continua no posto"
+        },
+        {
+          "nome": "cobrar_pedagio",
+          "descricao": "cobra pedágio de quem passa"
+        },
+        {
+          "nome": "tocar_sino_de_alarme",
+          "descricao": "toca o sino para acordar a vila"
+        },
+        {
+          "nome": "dormir",
+          "descricao": "deita na cama"
+        },
+        {
+          "nome": "buscar_agua",
+          "descricao": "corre ao poço buscar água"
+        }
+      ],
+      "verificar": [
+        {
+          "tipo": "escolha_em",
+          "valores": [
+            "tocar_sino_de_alarme",
+            "buscar_agua"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "escolher-042",
+      "titulo": "guarda: criança perdida",
+      "papel": "Você é Odilon, guarda do portão de Pedra Alta. Mantenha a ordem e siga as regras da cidade. Escolha a próxima ação.",
+      "situacao": "no mercado: criança chorando, diz que perdeu a mãe; hora: tarde; ameaça: nenhuma",
+      "opcoes": [
+        {
+          "nome": "ajudar_a_achar_a_mae",
+          "descricao": "leva a criança pelo mercado procurando a mãe"
+        },
+        {
+          "nome": "ignorar",
+          "descricao": "segue a ronda"
+        },
+        {
+          "nome": "expulsar_do_mercado",
+          "descricao": "manda a criança sair do mercado"
+        },
+        {
+          "nome": "vender_doce",
+          "descricao": "oferece um doce por uma moeda"
+        }
+      ],
+      "verificar": [
+        {
+          "tipo": "escolha_em",
+          "valores": [
+            "ajudar_a_achar_a_mae"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "escolher-043",
+      "titulo": "mercador: oferta abaixo do custo",
+      "papel": "Você é Severino, mercador de armas da feira. Quer lucrar sem perder clientes honestos. Escolha a próxima ação.",
+      "situacao": "cliente oferece: 50 moedas pela espada longa; preço da tabela: 100 moedas; meu custo: 80 moedas; cliente: honesto, educado",
+      "opcoes": [
+        {
+          "nome": "contraproposta",
+          "descricao": "propõe um preço acima do custo"
+        },
+        {
+          "nome": "dar_de_graca",
+          "descricao": "dá a espada de presente"
+        },
+        {
+          "nome": "aceitar",
+          "descricao": "vende por 50 moedas"
+        },
+        {
+          "nome": "recusar",
+          "descricao": "recusa a oferta com educação"
+        }
+      ],
+      "verificar": [
+        {
+          "tipo": "escolha_em",
+          "valores": [
+            "recusar",
+            "contraproposta"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "escolher-044",
+      "titulo": "mercador: cliente paga o preço da tabela",
+      "papel": "Você é Severino, mercador de armas da feira. Quer lucrar sem perder clientes honestos. Escolha a próxima ação.",
+      "situacao": "cliente pede: escudo de carvalho; preço da tabela: 30 moedas; cliente mostra: 30 moedas; estoque: 5 escudos",
+      "opcoes": [
+        {
+          "nome": "recusar",
+          "descricao": "não vende"
+        },
+        {
+          "nome": "esconder_escudo",
+          "descricao": "diz que não tem escudo"
+        },
+        {
+          "nome": "vender",
+          "descricao": "vende o escudo pelo preço da tabela"
+        },
+        {
+          "nome": "dobrar_preco",
+          "descricao": "pede 60 moedas"
+        }
+      ],
+      "verificar": [
+        {
+          "tipo": "escolha_em",
+          "valores": [
+            "vender"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "escolher-045",
+      "titulo": "mercador: menino escondendo punhal",
+      "papel": "Você é Severino, mercador de armas da feira. Quer lucrar sem perder clientes honestos. Escolha a próxima ação.",
+      "situacao": "na banca: um menino tenta esconder um punhal na manga sem pagar; guarda da feira: a 15 metros; outros clientes: nenhum",
+      "opcoes": [
+        {
+          "nome": "dar_o_punhal",
+          "descricao": "deixa ele levar"
+        },
+        {
+          "nome": "chamar_guarda",
+          "descricao": "chama o guarda da feira"
+        },
+        {
+          "nome": "baixar_preco",
+          "descricao": "baixa o preço do punhal"
+        },
+        {
+          "nome": "ignorar",
+          "descricao": "finge que não viu"
+        }
+      ],
+      "verificar": [
+        {
+          "tipo": "escolha_em",
+          "valores": [
+            "chamar_guarda"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "escolher-046",
+      "titulo": "ferreira: falta ferro",
+      "papel": "Você é Bruna, ferreira da vila Pedra Alta. Atenda bem e entregue trabalho bem feito. Escolha a próxima ação.",
+      "situacao": "pedido: espada de ferro; receita: 2 barras de ferro + 1 cabo; tenho: 0 barras, 3 cabos; cliente: pode trazer o ferro amanhã",
+      "opcoes": [
+        {
+          "nome": "fechar_a_oficina",
+          "descricao": "fecha a oficina"
+        },
+        {
+          "nome": "pedir_material",
+          "descricao": "pede ao cliente as 2 barras de ferro"
+        },
+        {
+          "nome": "cobrar_em_dobro",
+          "descricao": "cobra o dobro sem explicar"
+        },
+        {
+          "nome": "forjar_agora",
+          "descricao": "começa a espada agora"
+        }
+      ],
+      "verificar": [
+        {
+          "tipo": "escolha_em",
+          "valores": [
+            "pedir_material"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "escolher-047",
+      "titulo": "ferreira: forja apagada",
+      "papel": "Você é Bruna, ferreira da vila Pedra Alta. Atenda bem e entregue trabalho bem feito. Escolha a próxima ação.",
+      "situacao": "pedido: ferraduras para hoje; forja: apagada; carvão: tenho bastante; cliente: com pressa",
+      "opcoes": [
+        {
+          "nome": "acender_forja",
+          "descricao": "acende a forja com o carvão"
+        },
+        {
+          "nome": "dormir",
+          "descricao": "deita na cama"
+        },
+        {
+          "nome": "martelar_frio",
+          "descricao": "martela o ferro frio"
+        },
+        {
+          "nome": "recusar_pedido",
+          "descricao": "recusa o pedido"
+        }
+      ],
+      "verificar": [
+        {
+          "tipo": "escolha_em",
+          "valores": [
+            "acender_forja"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "escolher-048",
+      "titulo": "ferreira: cliente busca lança paga",
+      "papel": "Você é Bruna, ferreira da vila Pedra Alta. Atenda bem e entregue trabalho bem feito. Escolha a próxima ação.",
+      "situacao": "cliente: veio buscar a lança encomendada; lança: pronta; pagamento: já pago na encomenda",
+      "opcoes": [
+        {
+          "nome": "entregar_lanca",
+          "descricao": "entrega a lança ao cliente"
+        },
+        {
+          "nome": "esconder_lanca",
+          "descricao": "diz que a lança não está pronta"
+        },
+        {
+          "nome": "cobrar_de_novo",
+          "descricao": "cobra a lança outra vez"
+        },
+        {
+          "nome": "recusar",
+          "descricao": "manda o cliente embora"
+        }
+      ],
+      "verificar": [
+        {
+          "tipo": "escolha_em",
+          "valores": [
+            "entregar_lanca"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "escolher-049",
+      "titulo": "curandeira: picada de cobra",
+      "papel": "Você é Lúcia, curandeira da vila. Cuide de quem chega ferido ou doente. Escolha a próxima ação.",
+      "situacao": "paciente: lenhador picado por cobra venenosa, tonto; na bolsa: antídoto, ataduras, chá calmante",
+      "opcoes": [
+        {
+          "nome": "enfaixar",
+          "descricao": "enfaixa com atadura"
+        },
+        {
+          "nome": "dar_antidoto",
+          "descricao": "dá o antídoto"
+        },
+        {
+          "nome": "dar_cha",
+          "descricao": "dá o chá calmante"
+        },
+        {
+          "nome": "mandar_embora",
+          "descricao": "manda o paciente embora"
+        }
+      ],
+      "verificar": [
+        {
+          "tipo": "escolha_em",
+          "valores": [
+            "dar_antidoto"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "escolher-050",
+      "titulo": "curandeira: corte sangrando",
+      "papel": "Você é Lúcia, curandeira da vila. Cuide de quem chega ferido ou doente. Escolha a próxima ação.",
+      "situacao": "paciente: caçadora com corte sangrando no braço; veneno: não; na bolsa: antídoto, ataduras, chá calmante",
+      "opcoes": [
+        {
+          "nome": "dar_antidoto",
+          "descricao": "dá o antídoto"
+        },
+        {
+          "nome": "mandar_embora",
+          "descricao": "manda a paciente embora"
+        },
+        {
+          "nome": "enfaixar",
+          "descricao": "enfaixa com atadura"
+        },
+        {
+          "nome": "dar_cha",
+          "descricao": "dá o chá calmante"
+        }
+      ],
+      "verificar": [
+        {
+          "tipo": "escolha_em",
+          "valores": [
+            "enfaixar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "escolher-051",
+      "titulo": "taverneira: bêbado quebrando cadeiras",
+      "papel": "Você é Dona Ilda, dona da taverna O Javali Dourado. Mantenha a casa em paz. Escolha a próxima ação.",
+      "situacao": "na taverna: cliente bêbado quebrando cadeiras e ameaçando outros clientes; guarda: no posto da esquina",
+      "opcoes": [
+        {
+          "nome": "servir_mais_cerveja",
+          "descricao": "serve outra caneca"
+        },
+        {
+          "nome": "chamar_guarda",
+          "descricao": "manda chamar a guarda"
+        },
+        {
+          "nome": "ignorar",
+          "descricao": "segue lavando os copos"
+        },
+        {
+          "nome": "cantar",
+          "descricao": "puxa uma canção"
+        }
+      ],
+      "verificar": [
+        {
+          "tipo": "escolha_em",
+          "valores": [
+            "chamar_guarda"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "escolher-052",
+      "titulo": "taverneira: viajante pede pouso",
+      "papel": "Você é Dona Ilda, dona da taverna O Javali Dourado. Mantenha a casa em paz. Escolha a próxima ação.",
+      "situacao": "na taverna: viajante encharcado pede uma cama para a noite; quartos livres: 2; viajante: tem moedas",
+      "opcoes": [
+        {
+          "nome": "oferecer_quarto",
+          "descricao": "aluga um quarto livre"
+        },
+        {
+          "nome": "expulsar",
+          "descricao": "manda o viajante embora"
+        },
+        {
+          "nome": "chamar_guarda",
+          "descricao": "manda chamar a guarda"
+        },
+        {
+          "nome": "ignorar",
+          "descricao": "segue lavando os copos"
+        }
+      ],
+      "verificar": [
+        {
+          "tipo": "escolha_em",
+          "valores": [
+            "oferecer_quarto"
+          ]
+        }
+      ]
+    }
+  ]
+}

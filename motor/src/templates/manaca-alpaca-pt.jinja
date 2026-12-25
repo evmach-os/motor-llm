@@ -1,0 +1,20 @@
+{#- Alpaca-PT, o template do treino do Manacá: docs/serving/alpacapt.jinja do repositório oficial
+    (github.com/Instituto-IA-LNCC/manaca-1b-instruct). O repositório do Hugging Face não traz template.
+    Acrescentado aqui: o bos_token na frente (o README tokeniza com add_bos_token; o motor não acrescenta
+    tokens especiais) e o system, se houver, antes da primeira instrução. -#}
+{{- bos_token -}}
+{{- 'Abaixo está uma instrução que descreve uma tarefa. Escreva uma resposta que atenda adequadamente ao pedido.' -}}
+{%- set ns = namespace(system='') -%}
+{%- for message in messages -%}
+{%- if message['role'] == 'system' -%}
+{%- set ns.system = message['content'] + '\n\n' -%}
+{%- elif message['role'] == 'user' -%}
+{{- '\n\n### Instrução:\n' + ns.system + message['content'] -}}
+{%- set ns.system = '' -%}
+{%- elif message['role'] == 'assistant' -%}
+{{- '\n\n### Resposta:\n' + message['content'] + '</s>' -}}
+{%- endif -%}
+{%- endfor -%}
+{%- if add_generation_prompt -%}
+{{- '\n\n### Resposta:\n' -}}
+{%- endif -%}

@@ -1,0 +1,8 @@
+# Ambiente SÓ de validação: a implementação oficial (transformers) para gerar os valores de referência.
+# O motor não depende disto. CPU only — torch sem CUDA, para a imagem ficar pequena.
+FROM python:3.12-slim
+RUN pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch \
+ && pip install --no-cache-dir "transformers==5.22.1" safetensors jinja2
+# 5.22.1, não a 5.12.1 do config.json: o modeling_lfm3.py atual importa use_kernel_func_from_hub_with_fallback,
+# que a 5.12.1 não tem.
+WORKDIR /work

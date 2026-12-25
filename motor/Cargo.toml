@@ -1,0 +1,72 @@
+[package]
+name = "motor"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Motor de inferência próprio (LFM3, Qwen3.5, Gemma 4), em Rust; GPU nativa (CUDA pelo driver) ou cutile-rs (Linux)."
+
+[dependencies]
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+safetensors = "0.6"
+memmap2 = "0.9"
+half = "2"
+rayon = "1"
+tokenizers = { version = "0.23", default-features = false, features = ["fancy-regex"] }
+minijinja = { version = "2", features = ["json", "loop_controls", "preserve_order"] }
+minijinja-contrib = { version = "2", features = ["pycompat"] }
+# GPU pelo cutile-rs: só Linux (histórico do estudo; o Windows usa a feature `cuda`)
+cutile = { version = "0.4", optional = true }
+# GPU nativa: a API do driver CUDA, carregada em tempo de execução (nvcuda.dll vem com o driver NVIDIA)
+cudarc = { version = "0.19", default-features = false, features = ["std", "driver", "cuda-13040", "dynamic-loading"], optional = true }
+libloading = { version = "0.9", optional = true }
+meshopt = "0.7.0"
+libm = "0.2.16"
+
+[dev-dependencies]
+# pula em tempo de execução, com o motivo, os testes que dependem de um modelo baixado (tests/comum/pular.rs)
+libtest-mimic = "0.8.2"
+image = { version = "0.25", default-features = false, features = ["png"] }
+
+[features]
+default = ["cuda"]
+# GPU nativa (Windows e Linux): kernels de `kernels/motor.cu` num fatbin + driver CUDA. Sem driver, a CPU.
+cuda = ["dep:cudarc", "dep:libloading"]
+# GPU pelo cutile-rs (Linux, CUDA Toolkit 13.2+). Não compila no Windows.
+cutile = ["dep:cutile"]
+
+[[test]]
+name = "cuda_modelo"
+harness = false
+required-features = ["cuda"]
+
+[[test]]
+name = "referencia"
+harness = false
+
+[[test]]
+name = "visao"
+harness = false
+
+[[test]]
+name = "gpu"
+required-features = ["cutile"]
+
+[[test]]
+name = "residente"
+required-features = ["cutile"]
+
+[[test]]
+name = "residente_modelo"
+required-features = ["cutile"]
+
+[[example]]
+name = "perfil"
+required-features = ["cutile"]
+
+[[example]]
+name = "gemv_bancada"
+required-features = ["cutile"]

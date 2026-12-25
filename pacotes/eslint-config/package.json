@@ -1,0 +1,30 @@
+{
+  "name": "@evmach/eslint-config",
+  "version": "0.1.0",
+  "description": "Flat ESLint config compartilhada (React + TS) da plataforma EvMach.",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js"
+  },
+  "files": [
+    "index.js"
+  ],
+  "dependencies": {
+    "@eslint/js": "catalog:",
+    "eslint-plugin-react-hooks": "catalog:",
+    "eslint-plugin-react-refresh": "catalog:",
+    "globals": "catalog:",
+    "typescript-eslint": "catalog:"
+  },
+  "peerDependencies": {
+    "eslint": ">=9"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/evmach-os/motor-llm.git",
+    "directory": "pacotes/eslint-config"
+  },
+  "private": true
+}

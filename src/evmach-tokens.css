@@ -1,0 +1,102 @@
+/*
+ * EvMach — camada SEMÂNTICA de tokens.
+ * Os primitivos (--evmach-*) vêm da paleta única `@evmach/ui/styles/tokens.css`,
+ * importada antes deste arquivo no globals.css. Aqui ficam só os tokens --color-*,
+ * gradientes, transições e layout.
+ */
+:root {
+  /* === Tokens semânticos de fundos === */
+  --color-bg: var(--evmach-white);
+  --color-bg-subtle: var(--evmach-slate-50);
+  --color-bg-surface: var(--evmach-white);
+  --color-bg-header: var(--evmach-dark);
+
+  /* === Tokens semânticos de texto === */
+  --color-text: var(--evmach-text-dark);
+  --color-text-muted: var(--evmach-slate-500);
+  --color-text-inverse: var(--evmach-white);
+  --color-text-accent: var(--evmach-cyan-500);
+
+  /* === Tokens de ações === */
+  --color-action: var(--evmach-blue-800);
+  --color-action-hover: var(--evmach-blue-700);
+  --color-action-text: var(--evmach-white);
+  --color-action-secondary: transparent;
+  --color-action-secondary-border: var(--evmach-blue-800);
+  --color-action-secondary-text: var(--evmach-blue-800);
+  --color-action-secondary-hover-bg: var(--evmach-slate-50);
+
+  /* === Tokens de accent === */
+  --color-accent: var(--evmach-cyan-500);
+  --color-accent-subtle: var(--evmach-cyan-400);
+  --color-accent-text: var(--evmach-white);
+
+  /* === Tokens de bordas e inputs === */
+  --color-border: var(--evmach-slate-200);
+  --color-border-strong: var(--evmach-slate-500);
+  --color-input-bg: var(--evmach-white);
+  --color-input-border: var(--evmach-slate-200);
+  --color-input-border-focus: var(--evmach-cyan-500);
+  --color-input-placeholder: var(--evmach-slate-500);
+  --color-ring: var(--evmach-cyan-500);
+
+  /* === Badges e status === */
+  --color-badge-primary-bg: var(--evmach-blue-800);
+  --color-badge-primary-text: var(--evmach-white);
+  --color-badge-muted-bg: var(--evmach-slate-50);
+  --color-badge-muted-text: var(--evmach-slate-500);
+
+  /* === Feedback === */
+  --color-error: var(--evmach-destructive);
+  --color-error-text: var(--evmach-white);
+  --color-success: #10B981;
+
+  /* === Gradientes === */
+  --gradient-hero: linear-gradient(to bottom, #0B1522, #002952);
+  --gradient-accent: linear-gradient(135deg, #05ACD6, #30C3E8);
+  --gradient-overlay: linear-gradient(to bottom, rgba(11,21,34,0.6), rgba(11,21,34,0.9));
+
+  /* === Transições === */
+  --transition-color: 150ms ease;
+  --transition-color-slow: 250ms ease;
+  --transition-shadow: 150ms ease;
+
+  /* === Layout === */
+  --layout-gutter: 0.75rem;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --layout-gutter: 1rem;
+  }
+}
+
+.dark {
+  --color-bg: var(--evmach-dark);
+  --color-bg-subtle: var(--evmach-dark-muted);
+  --color-bg-surface: var(--evmach-dark-card);
+
+  --color-text: var(--evmach-text-light);
+  --color-text-muted: var(--evmach-slate-400);
+  --color-text-inverse: var(--evmach-dark);
+  --color-text-accent: #47CAEB;
+
+  --color-action: var(--evmach-blue-600);
+  --color-action-hover: var(--evmach-blue-500);
+  --color-action-secondary-border: var(--evmach-slate-400);
+  --color-action-secondary-text: var(--evmach-text-light);
+  --color-action-secondary-hover-bg: var(--evmach-dark-muted);
+
+  --color-accent: #47CAEB;
+  --color-accent-subtle: #67CBE4;
+  --color-accent-text: var(--evmach-dark);
+
+  --color-border: var(--evmach-dark-border);
+  --color-border-strong: var(--evmach-slate-400);
+  --color-input-bg: var(--evmach-dark-muted);
+  --color-input-border: var(--evmach-dark-border);
+  --color-input-border-focus: #47CAEB;
+  --color-input-text: var(--evmach-text-light);
+  --color-input-placeholder: var(--evmach-slate-400);
+  --color-ring: var(--evmach-cyan-400);
+}

@@ -1,0 +1,24 @@
+{
+  "name": "@evmach/tsconfig",
+  "version": "0.1.0",
+  "description": "Bases de tsconfig compartilhadas da plataforma EvMach.",
+  "license": "AGPL-3.0-only",
+  "files": [
+    "base.json",
+    "react-app.json",
+    "lib.json",
+    "lib-react.json"
+  ],
+  "exports": {
+    "./base.json": "./base.json",
+    "./react-app.json": "./react-app.json",
+    "./lib.json": "./lib.json",
+    "./lib-react.json": "./lib-react.json"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/evmach-os/motor-llm.git",
+    "directory": "pacotes/tsconfig"
+  },
+  "private": true
+}

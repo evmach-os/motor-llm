@@ -1,0 +1,42 @@
+﻿BLOQUEIO DE CONTEÚDO: FOI A PLATAFORMA OU O MODELO?
+===================================================
+
+Quando a recusa é da plataforma (o EvMach Motor LLM), a mensagem SEMPRE começa assim:
+
+  [Bloqueado pela plataforma EvMach, não pelo modelo]
+
+Depois vem o motivo. Para programas, o erro traz o motivo "conteudo_recusado".
+
+Sem esse começo, a recusa não é da plataforma: é do próprio modelo (que respondeu que não faz) ou do
+provedor, no caso dos modelos online. Trocar de modelo pode mudar essa resposta; a da plataforma, não.
+
+
+O QUE A PLATAFORMA BLOQUEIA
+
+  1. Conteúdo sexual com menores de idade.
+     Onde: imagem, vídeo, música e efeitos sonoros, em todos os modelos.
+
+  2. Pedido sexual ou de nudez ao MUDAR uma imagem ou um vídeo que já existe, porque pode haver
+     gente de verdade nele.
+     Onde: imagem com uma imagem de entrada (editar, referência ou força) e vídeo que parte de uma
+     imagem ou de outro vídeo (animar uma foto, editar, continuar, trocar a pessoa). Criar só a partir do texto não passa por este bloqueio.
+     Vale também para desenhos: a checagem não sabe distinguir de uma foto.
+
+O chat de texto não passa por esse bloqueio: ali, quem recusa é o modelo ou o provedor.
+
+
+COMO FUNCIONA
+
+  - É uma checagem por palavras, em português, inglês e espanhol, feita antes de gerar. O pedido
+    bloqueado nem entra na fila.
+  - Olha a descrição, o que foi escrito no negativo e, nas músicas, a letra.
+  - Não olha as imagens e os vídeos enviados, nem o resultado.
+  - Na dúvida, bloqueia. Um pedido inocente que junte as duas coisas (por exemplo, "criança" e
+    "biquíni") também é recusado: descreva a cena com outras palavras.
+  - Não há opção para desligar.
+
+
+PARA QUEM MEXE NO CÓDIGO
+
+  Tudo fica em nucleo/src/conteudo.rs: as palavras, as regras e a mensagem. Imagem, vídeo e som
+  chamam a mesma função, conteudo::conferir. Uma função nova de geração deve chamá-la também.

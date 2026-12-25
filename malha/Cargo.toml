@@ -1,0 +1,19 @@
+[package]
+name = "malha"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Otimizar um modelo 3D para jogo: menos triângulos, o detalhe na textura e a semelhança medida. Só CPU."
+
+[dependencies]
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp"] }
+meshopt = "0.7.0"
+mikktspace = { version = "0.3", default-features = false, features = ["glam"] }
+rayon = "1"
+serde.workspace = true
+serde_json.workspace = true
+
+[build-dependencies]
+cc = { version = "1", features = ["parallel"] }

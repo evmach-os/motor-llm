@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "display": "@evmach/tsconfig — lib-react (lib do browser com JSX + DOM, emite .js + .d.ts)",
+  "extends": "./lib.json",
+  "compilerOptions": {
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "jsx": "react-jsx"
+  }
+}

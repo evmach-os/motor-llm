@@ -1,0 +1,8 @@
+[alias]
+# `cargo xtask <comando>` — ferramentas do projeto (baixar modelo, converter para GGUF…)
+xtask = "run --release -q -p xtask --"
+
+# Runtime do C estático: o .exe não depende do vcruntime140.dll (Visual C++ Redistributable), que um Windows
+# recém-instalado não traz. Sem isto, a pasta portable abre só em máquina que já tem o Visual C++ instalado.
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]

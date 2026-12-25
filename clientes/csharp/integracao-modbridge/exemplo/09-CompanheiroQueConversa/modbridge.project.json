@@ -1,0 +1,8 @@
+{
+  "formatVersion": 1,
+  "name": "Companheiro que conversa",
+  "description": "A Lia segue o jogador e conversa de verdade pelo motor-llm (opcional: sem o motor, ela responde frases prontas).",
+  "sdkVersion": "0.1",
+  "tickMs": 50,
+  "session": ""
+}

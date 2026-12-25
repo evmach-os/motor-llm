@@ -1,0 +1,13 @@
+<Project>
+  <!-- As mesmas propriedades do host do modbridge (host\Directory.Build.props): a biblioteca entra lá sem ajuste. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- CS1591: membro público sem comentário XML (inclui o código gerado pelo Grpc.Tools). -->
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+</Project>

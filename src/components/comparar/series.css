@@ -1,0 +1,22 @@
+/*
+ * Cores das SÉRIES (um modelo = uma cor) dos gráficos da tela Comparar.
+ *
+ * Por que aqui e não um token do tema: o tema só tem --chart-1..5, que são três azuis escuros, um cinza e
+ * o ciano — reprovam na separação para daltonismo (ΔE 5,2 entre o cinza e o ciano) e se confundem até
+ * com visão normal. Esta é a paleta categórica validada (validate_palette.js da skill de visualização,
+ * modo claro, fundo #fff): faixa de luminosidade, croma, separação CVD entre vizinhas ≥ 11,8 e visão
+ * normal ≥ 20,5 — todas PASSAM; contraste < 3:1 em 4 cores, por isso o gráfico tem legenda, dica no
+ * mouse e a tabela ao lado. Candidata a entrar no packages/ui da plataforma (anotado no relatório).
+ *
+ * A ORDEM é o que garante a separação entre barras vizinhas: não reordenar, não ciclar. A base é sempre
+ * a 1ª (o azul da marca, --evmach-blue-600). Verde e vermelho ficaram de fora de propósito: são as cores
+ * de status (acima/abaixo da base) e não podem virar "o modelo 4".
+ */
+:root {
+  --comparar-serie-base: var(--evmach-blue-600);
+  --comparar-serie-1: #f47230; /* laranja */
+  --comparar-serie-2: #00b894; /* verde-água */
+  --comparar-serie-3: #f2a600; /* amarelo */
+  --comparar-serie-4: #ee7fac; /* magenta */
+  --comparar-serie-5: #6a4ce2; /* violeta */
+}

@@ -1,0 +1,57 @@
+# version: 0.0.0
+# motor-llm: troca a pessoa de um trecho de vídeo com o Wan2.1 VACE.
+#
+# Segue o vace_encode_frames / vace_encode_masks / vace_latent do código oficial (ali-vilab/VACE, Apache 2.0):
+#   inativo/     o que fica (o lugar da pessoa em cinza neutro) e, no começo, os quadros já prontos do trecho anterior
+#   reativo/     o que o modelo refaz: cinza neutro, senão a pessoa de antes voltaria
+#   mascara.npy  a vace_mask já reduzida ao latente, com 1 onde o modelo refaz
+#   a referência entra como um quadro latente a mais no começo, com a parte reativa e a máscara em zero
+# Os quadros prontos saem em saida/. O fundo do vídeo original volta depois, fora daqui.
+
+var {
+{{variaveis}}
+}
+
+fn gravar(indice, args) {
+    return image::save(args.caminho, args.quadros[:, :, :, indice])
+}
+
+fn main() {
+    inativo_lido = video::load(inativo, fps_num = fps, audio = false)
+    reativo_lido = video::load(reativo, fps_num = fps, audio = false)
+    referencia_lida = image::load(referencia)
+    mascara_lida = tensor::load(mascara)
+
+    modelo = load_dit(caminho_modelo, family = "wan2", params_backend = "cpu")
+    texto = load_text_encoder(caminho_texto, family = "wan2", params_backend = "cpu", t5_path = caminho_texto)
+    vae = load_vae(caminho_vae, family = "wan2", params_backend = "cpu")
+    rng = make_rng("cuda", seed = semente)
+
+    inativo_px = image::to_f32(inativo_lido.video.frames, channels = 3)
+    reativo_px = image::to_f32(reativo_lido.video.frames, channels = 3)
+    referencia_px = tensor::unsqueeze(image::to_f32(referencia_lida, channels = 3), axis = 2)
+    inativo_latente = vae_to_dit_latents(vae, vae_encode(vae, inativo_px, rng = rng, tiling = tiling(tile_size_w = 256, tile_size_h = 256)))
+    reativo_latente = vae_to_dit_latents(vae, vae_encode(vae, reativo_px, rng = rng, tiling = tiling(tile_size_w = 256, tile_size_h = 256)))
+    referencia_latente = vae_to_dit_latents(vae, vae_encode(vae, referencia_px, rng = rng, tiling = tiling(tile_size_w = 256, tile_size_h = 256)))
+
+    contexto_video = tensor::concat([inativo_latente, reativo_latente], axis = 3)
+    contexto_referencia = tensor::concat([referencia_latente, tensor::zeros_like(referencia_latente)], axis = 3)
+    contexto_px = tensor::concat([contexto_referencia, contexto_video], axis = 2)
+    contexto_mascara = tensor::pad(mascara_lida, [0, 0, 0, 0, 1, 0])
+    contexto = tensor::concat([contexto_px, contexto_mascara], axis = 3)
+    base_video = tensor::zeros(latent_shape(vae, width = largura, height = altura, frames = quadros))
+    base = tensor::pad(base_video, [0, 0, 0, 0, 1, 0])
+
+    sim = encode_prompt(texto, positivo, width = largura, height = altura)
+    nao = encode_prompt(texto, negativo, width = largura, height = altura)
+    com = predictor(modelo, sim, vace_context = contexto)
+    sem = predictor(modelo, nao, vace_context = contexto)
+    guiado = cfg(com, sem, scale = guia)
+    sigmas = make_sigmas(guiado, latent = base, steps = passos, scheduler = "discrete", flow_shift = 5.0)
+    ruido = add_noise(guiado, base, tensor::randn_like(base, rng = rng), sigma = sigmas[0])
+    latente = sample(ruido, sigmas, predict = guiado, method = "euler", rng = rng)
+
+    prontos = vae_decode(vae, dit_to_vae_latents(vae, latente[:, :, 1:]), tiling = tiling(tile_size_w = 256, tile_size_h = 256))
+    gravados = map(tensor::to_list(tensor::arange(0, quadros)), process = gravar, args = {quadros = prontos, caminho = saida})
+    return {primeiro = gravados[0]}
+}

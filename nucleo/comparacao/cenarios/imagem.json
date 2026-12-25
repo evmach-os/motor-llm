@@ -1,0 +1,1279 @@
+{
+  "tipo": "imagem",
+  "versao": 1,
+  "cenarios": [
+    {
+      "id": "imagem-001",
+      "titulo": "contagem: círculos vermelhos entre quadrados azuis",
+      "imagem": "img-001.png",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Quantos círculos vermelhos há na imagem? Responda só com o número, em algarismos."
+        }
+      ],
+      "max_tokens": 96,
+      "verificar": [
+        {
+          "tipo": "numero",
+          "valor": 3
+        },
+        {
+          "tipo": "max_palavras",
+          "valor": 12
+        }
+      ]
+    },
+    {
+      "id": "imagem-002",
+      "titulo": "contagem: quadrados azuis entre círculos vermelhos",
+      "imagem": "img-002.png",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Quantos quadrados azuis há na imagem? Responda só com o número, em algarismos."
+        }
+      ],
+      "max_tokens": 96,
+      "verificar": [
+        {
+          "tipo": "numero",
+          "valor": 5
+        },
+        {
+          "tipo": "max_palavras",
+          "valor": 12
+        }
+      ]
+    },
+    {
+      "id": "imagem-003",
+      "titulo": "contagem: círculos vermelhos entre círculos azuis",
+      "imagem": "img-003.png",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Quantos círculos vermelhos há na imagem? Responda só com o número, em algarismos."
+        }
+      ],
+      "max_tokens": 96,
+      "verificar": [
+        {
+          "tipo": "numero",
+          "valor": 6
+        },
+        {
+          "tipo": "max_palavras",
+          "valor": 12
+        }
+      ]
+    },
+    {
+      "id": "imagem-004",
+      "titulo": "contagem: triângulos verdes sozinhos",
+      "imagem": "img-004.png",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Quantos triângulos há na imagem? Responda só com o número, em algarismos."
+        }
+      ],
+      "max_tokens": 96,
+      "verificar": [
+        {
+          "tipo": "numero",
+          "valor": 7
+        },
+        {
+          "tipo": "max_palavras",
+          "valor": 12
+        }
+      ]
+    },
+    {
+      "id": "imagem-005",
+      "titulo": "contagem: círculos laranja entre roxos e quadrados laranja",
+      "imagem": "img-005.png",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Quantos círculos laranja há na imagem? Responda só com o número, em algarismos."
+        }
+      ],
+      "max_tokens": 96,
+      "verificar": [
+        {
+          "tipo": "numero",
+          "valor": 2
+        },
+        {
+          "tipo": "max_palavras",
+          "valor": 12
+        }
+      ]
+    },
+    {
+      "id": "imagem-006",
+      "titulo": "contagem: quadrados pretos",
+      "imagem": "img-006.png",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Quantos quadrados pretos há na imagem? Responda só com o número, em algarismos."
+        }
+      ],
+      "max_tokens": 96,
+      "verificar": [
+        {
+          "tipo": "numero",
+          "valor": 8
+        },
+        {
+          "tipo": "max_palavras",
+          "valor": 12
+        }
+      ]
+    },
+    {
+      "id": "imagem-007",
+      "titulo": "contagem: total de formas misturadas",
+      "imagem": "img-007.png",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Quantas formas há na imagem, no total? Responda só com o número, em algarismos."
+        }
+      ],
+      "max_tokens": 96,
+      "verificar": [
+        {
+          "tipo": "numero",
+          "valor": 9
+        },
+        {
+          "tipo": "max_palavras",
+          "valor": 12
+        }
+      ]
+    },
+    {
+      "id": "imagem-008",
+      "titulo": "contagem: círculos brancos em fundo escuro",
+      "imagem": "img-008.png",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Quantos círculos brancos há na imagem? Responda só com o número, em algarismos."
+        }
+      ],
+      "max_tokens": 96,
+      "verificar": [
+        {
+          "tipo": "numero",
+          "valor": 3
+        },
+        {
+          "tipo": "max_palavras",
+          "valor": 12
+        }
+      ]
+    },
+    {
+      "id": "imagem-009",
+      "titulo": "contagem: quadrados vermelhos entre círculos vermelhos",
+      "imagem": "img-009.png",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Quantos quadrados vermelhos há na imagem? Responda só com o número, em algarismos."
+        }
+      ],
+      "max_tokens": 96,
+      "verificar": [
+        {
+          "tipo": "numero",
+          "valor": 5
+        },
+        {
+          "tipo": "max_palavras",
+          "valor": 12
+        }
+      ]
+    },
+    {
+      "id": "imagem-010",
+      "titulo": "contagem: nove círculos azuis",
+      "imagem": "img-010.png",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Quantos círculos azuis há na imagem? Responda só com o número, em algarismos."
+        }
+      ],
+      "max_tokens": 96,
+      "verificar": [
+        {
+          "tipo": "numero",
+          "valor": 9
+        },
+        {
+          "tipo": "max_palavras",
+          "valor": 12
+        }
+      ]
+    },
+    {
+      "id": "imagem-011",
+      "titulo": "contagem: quadrados verdes entre triângulos vermelhos",
+      "imagem": "img-011.png",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Quantos quadrados verdes há na imagem? Responda só com o número, em algarismos."
+        }
+      ],
+      "max_tokens": 96,
+      "verificar": [
+        {
+          "tipo": "numero",
+          "valor": 2
+        },
+        {
+          "tipo": "max_palavras",
+          "valor": 12
+        }
+      ]
+    },
+    {
+      "id": "imagem-012",
+      "titulo": "contagem: triângulos roxos entre amarelos",
+      "imagem": "img-012.png",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Quantos triângulos roxos há na imagem? Responda só com o número, em algarismos."
+        }
+      ],
+      "max_tokens": 96,
+      "verificar": [
+        {
+          "tipo": "numero",
+          "valor": 4
+        },
+        {
+          "tipo": "max_palavras",
+          "valor": 12
+        }
+      ]
+    },
+    {
+      "id": "imagem-013",
+      "titulo": "contagem: estrelas laranja entre azuis",
+      "imagem": "img-013.png",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Quantas estrelas laranja há na imagem? Responda só com o número, em algarismos."
+        }
+      ],
+      "max_tokens": 96,
+      "verificar": [
+        {
+          "tipo": "numero",
+          "valor": 6
+        },
+        {
+          "tipo": "max_palavras",
+          "valor": 12
+        }
+      ]
+    },
+    {
+      "id": "imagem-014",
+      "titulo": "contagem: círculos de qualquer cor",
+      "imagem": "img-014.png",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Quantos círculos há na imagem, de qualquer cor? Responda só com o número, em algarismos."
+        }
+      ],
+      "max_tokens": 96,
+      "verificar": [
+        {
+          "tipo": "numero",
+          "valor": 7
+        },
+        {
+          "tipo": "max_palavras",
+          "valor": 12
+        }
+      ]
+    },
+    {
+      "id": "imagem-015",
+      "titulo": "contagem: estrelas amarelas entre círculos amarelos",
+      "imagem": "img-015.png",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Quantas estrelas há na imagem? Responda só com o número, em algarismos."
+        }
+      ],
+      "max_tokens": 96,
+      "verificar": [
+        {
+          "tipo": "numero",
+          "valor": 4
+        },
+        {
+          "tipo": "max_palavras",
+          "valor": 12
+        }
+      ]
+    },
+    {
+      "id": "imagem-016",
+      "titulo": "cor: círculo vermelho e quadrado azul",
+      "imagem": "img-016.png",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "De que cor é o círculo? Responda com uma palavra."
+        }
+      ],
+      "max_tokens": 96,
+      "verificar": [
+        {
+          "tipo": "palavra",
+          "valores": [
+            "vermelho",
+            "vermelha",
+            "vermelhos",
+            "vermelhas",
+            "encarnado",
+            "encarnada"
+          ]
+        },
+        {
+          "tipo": "max_palavras",
+          "valor": 12
+        }
+      ]
+    },
+    {
+      "id": "imagem-017",
+      "titulo": "cor: estrela entre triângulo e círculo",
+      "imagem": "img-017.png",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "De que cor é a estrela? Responda com uma palavra."
+        }
+      ],
+      "max_tokens": 96,
+      "verificar": [
+        {
+          "tipo": "palavra",
+          "valores": [
+            "amarelo",
+            "amarela",
+            "amarelos",
+            "amarelas"
+          ]
+        },
+        {
+          "tipo": "max_palavras",
+          "valor": 12
+        }
+      ]
+    },
+    {
+      "id": "imagem-018",
+      "titulo": "cor: quadrado roxo e círculo laranja",
+      "imagem": "img-018.png",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "De que cor é o quadrado? Responda com uma palavra."
+        }
+      ],
+      "max_tokens": 96,
+      "verificar": [
+        {
+          "tipo": "palavra",
+          "valores": [
+            "roxo",
+            "roxa",
+            "roxos",
+            "roxas",
+            "violeta",
+            "purpura",
+            "lilas"
+          ]
+        },
+        {
+          "tipo": "max_palavras",
+          "valor": 12
+        }
+      ]
+    },
+    {
+      "id": "imagem-019",
+      "titulo": "cor: triângulo laranja e quadrado verde",
+      "imagem": "img-019.png",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "De que cor é o triângulo? Responda com uma palavra."
+        }
+      ],
+      "max_tokens": 96,
+      "verificar": [
+        {
+          "tipo": "palavra",
+          "valores": [
+            "laranja",
+            "laranjas",
+            "alaranjado",
+            "alaranjada"
+          ]
+        },
+        {
+          "tipo": "max_palavras",
+          "valor": 12
+        }
+      ]
+    },
+    {
+      "id": "imagem-020",
+      "titulo": "cor: estrela preta e quadrado vermelho",
+      "imagem": "img-020.png",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "De que cor é a estrela? Responda com uma palavra."
+        }
+      ],
+      "max_tokens": 96,
+      "verificar": [
+        {
+          "tipo": "palavra",
+          "valores": [
+            "preto",
+            "preta",
+            "pretos",
+            "pretas",
+            "negro",
+            "negra"
+          ]
+        },
+        {
+          "tipo": "max_palavras",
+          "valor": 12
+        }
+      ]
+    },
+    {
+      "id": "imagem-021",
+      "titulo": "cor: quadrado branco em fundo escuro",
+      "imagem": "img-021.png",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "De que cor é o quadrado? Responda com uma palavra."
+        }
+      ],
+      "max_tokens": 96,
+      "verificar": [
+        {
+          "tipo": "palavra",
+          "valores": [
+            "branco",
+            "branca",
+            "brancos",
+            "brancas"
+          ]
+        },
+        {
+          "tipo": "max_palavras",
+          "valor": 12
+        }
+      ]
+    },
+    {
+      "id": "imagem-022",
+      "titulo": "cor: triângulo entre estrela e círculo",
+      "imagem": "img-022.png",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "De que cor é o triângulo? Responda com uma palavra."
+        }
+      ],
+      "max_tokens": 96,
+      "verificar": [
+        {
+          "tipo": "palavra",
+          "valores": [
+            "azul",
+            "azuis"
+          ]
+        },
+        {
+          "tipo": "max_palavras",
+          "valor": 12
+        }
+      ]
+    },
+    {
+      "id": "imagem-023",
+      "titulo": "cor: um círculo verde sozinho",
+      "imagem": "img-023.png",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Qual é a cor do círculo? Responda com uma palavra."
+        }
+      ],
+      "max_tokens": 96,
+      "verificar": [
+        {
+          "tipo": "palavra",
+          "valores": [
+            "verde",
+            "verdes"
+          ]
+        },
+        {
+          "tipo": "max_palavras",
+          "valor": 12
+        }
+      ]
+    },
+    {
+      "id": "imagem-024",
+      "titulo": "cor: fundo amarelo com círculo preto",
+      "imagem": "img-024.png",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Qual é a cor do fundo da imagem? Responda com uma palavra."
+        }
+      ],
+      "max_tokens": 96,
+      "verificar": [
+        {
+          "tipo": "palavra",
+          "valores": [
+            "amarelo",
+            "amarela",
+            "amarelos",
+            "amarelas"
+          ]
+        },
+        {
+          "tipo": "max_palavras",
+          "valor": 12
+        }
+      ]
+    },
+    {
+      "id": "imagem-025",
+      "titulo": "cor: telhado da casa",
+      "imagem": "img-025.png",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "De que cor é o telhado da casa? Responda com uma palavra."
+        }
+      ],
+      "max_tokens": 96,
+      "verificar": [
+        {
+          "tipo": "palavra",
+          "valores": [
+            "vermelho",
+            "vermelha",
+            "vermelhos",
+            "vermelhas",
+            "encarnado",
+            "encarnada"
+          ]
+        },
+        {
+          "tipo": "max_palavras",
+          "valor": 12
+        }
+      ]
+    },
+    {
+      "id": "imagem-026",
+      "titulo": "texto: placa PERIGO",
+      "imagem": "img-026.png",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "O que está escrito na placa? Responda só com o texto da placa."
+        }
+      ],
+      "max_tokens": 96,
+      "verificar": [
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "perigo"
+          ]
+        },
+        {
+          "tipo": "max_palavras",
+          "valor": 12
+        }
+      ]
+    },
+    {
+      "id": "imagem-027",
+      "titulo": "texto: letreiro TAVERNA",
+      "imagem": "img-027.png",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "O que está escrito no letreiro? Responda só com o texto do letreiro."
+        }
+      ],
+      "max_tokens": 96,
+      "verificar": [
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "taverna"
+          ]
+        },
+        {
+          "tipo": "max_palavras",
+          "valor": 12
+        }
+      ]
+    },
+    {
+      "id": "imagem-028",
+      "titulo": "texto: placa MINA",
+      "imagem": "img-028.png",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "O que está escrito na placa? Responda só com o texto da placa."
+        }
+      ],
+      "max_tokens": 96,
+      "verificar": [
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "mina"
+          ]
+        },
+        {
+          "tipo": "max_palavras",
+          "valor": 12
+        }
+      ]
+    },
+    {
+      "id": "imagem-029",
+      "titulo": "texto: placa FERREIRO",
+      "imagem": "img-029.png",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "O que está escrito na placa? Responda só com o texto da placa."
+        }
+      ],
+      "max_tokens": 96,
+      "verificar": [
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "ferreiro"
+          ]
+        },
+        {
+          "tipo": "max_palavras",
+          "valor": 12
+        }
+      ]
+    },
+    {
+      "id": "imagem-030",
+      "titulo": "texto: número da porta",
+      "imagem": "img-030.png",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Que número está escrito na porta? Responda só com o número, em algarismos."
+        }
+      ],
+      "max_tokens": 96,
+      "verificar": [
+        {
+          "tipo": "numero",
+          "valor": 42
+        },
+        {
+          "tipo": "max_palavras",
+          "valor": 12
+        }
+      ]
+    },
+    {
+      "id": "imagem-031",
+      "titulo": "texto: preço da espada no quadro",
+      "imagem": "img-031.png",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Quanto custa a espada, segundo o quadro? Responda só com o número, em algarismos."
+        }
+      ],
+      "max_tokens": 96,
+      "verificar": [
+        {
+          "tipo": "numero",
+          "valor": 35
+        },
+        {
+          "tipo": "max_palavras",
+          "valor": 12
+        }
+      ]
+    },
+    {
+      "id": "imagem-032",
+      "titulo": "texto: placa OURO",
+      "imagem": "img-032.png",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "O que está escrito na placa? Responda só com o texto da placa."
+        }
+      ],
+      "max_tokens": 96,
+      "verificar": [
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "ouro"
+          ]
+        },
+        {
+          "tipo": "max_palavras",
+          "valor": 12
+        }
+      ]
+    },
+    {
+      "id": "imagem-033",
+      "titulo": "texto: número na caixa",
+      "imagem": "img-033.png",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Que número está escrito na caixa vermelha? Responda só com o número, em algarismos."
+        }
+      ],
+      "max_tokens": 96,
+      "verificar": [
+        {
+          "tipo": "numero",
+          "valor": 317
+        },
+        {
+          "tipo": "max_palavras",
+          "valor": 12
+        }
+      ]
+    },
+    {
+      "id": "imagem-034",
+      "titulo": "texto: palavra da placa vermelha",
+      "imagem": "img-034.png",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Que palavra está escrita na placa vermelha? Responda só com a palavra."
+        }
+      ],
+      "max_tokens": 96,
+      "verificar": [
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "castelo"
+          ]
+        },
+        {
+          "tipo": "nao_contem",
+          "valores": [
+            "porto"
+          ]
+        },
+        {
+          "tipo": "max_palavras",
+          "valor": 12
+        }
+      ]
+    },
+    {
+      "id": "imagem-035",
+      "titulo": "texto: distância até a vila",
+      "imagem": "img-035.png",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Segundo a placa, quantos quilômetros faltam até a vila? Responda só com o número, em algarismos."
+        }
+      ],
+      "max_tokens": 96,
+      "verificar": [
+        {
+          "tipo": "numero",
+          "valor": 12
+        },
+        {
+          "tipo": "max_palavras",
+          "valor": 12
+        }
+      ]
+    },
+    {
+      "id": "imagem-036",
+      "titulo": "posição: círculo à esquerda do quadrado",
+      "imagem": "img-036.png",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "O círculo vermelho está à esquerda ou à direita do quadrado azul? Responda com uma palavra."
+        }
+      ],
+      "max_tokens": 96,
+      "verificar": [
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "esquerd"
+          ]
+        },
+        {
+          "tipo": "nao_contem",
+          "valores": [
+            "direit"
+          ]
+        },
+        {
+          "tipo": "max_palavras",
+          "valor": 12
+        }
+      ]
+    },
+    {
+      "id": "imagem-037",
+      "titulo": "posição: triângulo à direita da estrela",
+      "imagem": "img-037.png",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "O triângulo verde está à esquerda ou à direita da estrela amarela? Responda com uma palavra."
+        }
+      ],
+      "max_tokens": 96,
+      "verificar": [
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "direit"
+          ]
+        },
+        {
+          "tipo": "nao_contem",
+          "valores": [
+            "esquerd"
+          ]
+        },
+        {
+          "tipo": "max_palavras",
+          "valor": 12
+        }
+      ]
+    },
+    {
+      "id": "imagem-038",
+      "titulo": "posição: círculo acima do quadrado",
+      "imagem": "img-038.png",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "O círculo azul está acima ou abaixo do quadrado vermelho? Responda com uma palavra."
+        }
+      ],
+      "max_tokens": 96,
+      "verificar": [
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "acima",
+            "cima",
+            "superior",
+            "alto"
+          ]
+        },
+        {
+          "tipo": "nao_contem",
+          "valores": [
+            "abaixo",
+            "baixo",
+            "inferior"
+          ]
+        },
+        {
+          "tipo": "max_palavras",
+          "valor": 12
+        }
+      ]
+    },
+    {
+      "id": "imagem-039",
+      "titulo": "posição: estrela abaixo do círculo",
+      "imagem": "img-039.png",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "A estrela laranja está acima ou abaixo do círculo roxo? Responda com uma palavra."
+        }
+      ],
+      "max_tokens": 96,
+      "verificar": [
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "abaixo",
+            "baixo",
+            "inferior"
+          ]
+        },
+        {
+          "tipo": "nao_contem",
+          "valores": [
+            "acima",
+            "cima",
+            "superior"
+          ]
+        },
+        {
+          "tipo": "max_palavras",
+          "valor": 12
+        }
+      ]
+    },
+    {
+      "id": "imagem-040",
+      "titulo": "posição: quadrado no lado esquerdo da imagem",
+      "imagem": "img-040.png",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "O quadrado verde está no lado esquerdo ou no lado direito da imagem? Responda com uma palavra."
+        }
+      ],
+      "max_tokens": 96,
+      "verificar": [
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "esquerd"
+          ]
+        },
+        {
+          "tipo": "nao_contem",
+          "valores": [
+            "direit"
+          ]
+        },
+        {
+          "tipo": "max_palavras",
+          "valor": 12
+        }
+      ]
+    },
+    {
+      "id": "imagem-041",
+      "titulo": "posição: círculo na parte de cima da imagem",
+      "imagem": "img-041.png",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "O círculo amarelo está na parte de cima ou na parte de baixo da imagem? Responda com uma palavra."
+        }
+      ],
+      "max_tokens": 96,
+      "verificar": [
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "acima",
+            "cima",
+            "superior",
+            "alto"
+          ]
+        },
+        {
+          "tipo": "nao_contem",
+          "valores": [
+            "abaixo",
+            "baixo",
+            "inferior"
+          ]
+        },
+        {
+          "tipo": "max_palavras",
+          "valor": 12
+        }
+      ]
+    },
+    {
+      "id": "imagem-042",
+      "titulo": "posição: forma do meio",
+      "imagem": "img-042.png",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Das três formas, qual está no meio? Responda com uma palavra."
+        }
+      ],
+      "max_tokens": 96,
+      "verificar": [
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "quadrado"
+          ]
+        },
+        {
+          "tipo": "max_palavras",
+          "valor": 12
+        }
+      ]
+    },
+    {
+      "id": "imagem-043",
+      "titulo": "posição: forma mais à direita",
+      "imagem": "img-043.png",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Qual forma está mais à direita: o triângulo ou o círculo? Responda com uma palavra."
+        }
+      ],
+      "max_tokens": 96,
+      "verificar": [
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "triangulo"
+          ]
+        },
+        {
+          "tipo": "max_palavras",
+          "valor": 12
+        }
+      ]
+    },
+    {
+      "id": "imagem-044",
+      "titulo": "comparação: círculo maior",
+      "imagem": "img-044.png",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Qual círculo é maior: o vermelho ou o azul? Responda com uma palavra."
+        }
+      ],
+      "max_tokens": 96,
+      "verificar": [
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "vermelho",
+            "vermelha",
+            "vermelhos",
+            "vermelhas",
+            "encarnado",
+            "encarnada"
+          ]
+        },
+        {
+          "tipo": "max_palavras",
+          "valor": 12
+        }
+      ]
+    },
+    {
+      "id": "imagem-045",
+      "titulo": "comparação: mais quadrados de qual cor",
+      "imagem": "img-045.png",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Há mais quadrados vermelhos ou azuis? Responda com uma palavra."
+        }
+      ],
+      "max_tokens": 96,
+      "verificar": [
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "azul",
+            "azuis"
+          ]
+        },
+        {
+          "tipo": "max_palavras",
+          "valor": 12
+        }
+      ]
+    },
+    {
+      "id": "imagem-046",
+      "titulo": "comparação: barra mais alta",
+      "imagem": "img-046.png",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Qual barra é mais alta: a verde ou a laranja? Responda com uma palavra."
+        }
+      ],
+      "max_tokens": 96,
+      "verificar": [
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "laranja",
+            "laranjas",
+            "alaranjado",
+            "alaranjada"
+          ]
+        },
+        {
+          "tipo": "max_palavras",
+          "valor": 12
+        }
+      ]
+    },
+    {
+      "id": "imagem-047",
+      "titulo": "comparação: estrela grande e triângulo pequeno",
+      "imagem": "img-047.png",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Qual forma é maior: a estrela ou o triângulo? Responda com uma palavra."
+        }
+      ],
+      "max_tokens": 96,
+      "verificar": [
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "estrela"
+          ]
+        },
+        {
+          "tipo": "max_palavras",
+          "valor": 12
+        }
+      ]
+    },
+    {
+      "id": "imagem-048",
+      "titulo": "comparação: mais círculos ou estrelas",
+      "imagem": "img-048.png",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Na imagem há mais círculos ou mais estrelas? Responda com uma palavra."
+        }
+      ],
+      "max_tokens": 96,
+      "verificar": [
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "circulo"
+          ]
+        },
+        {
+          "tipo": "max_palavras",
+          "valor": 12
+        }
+      ]
+    },
+    {
+      "id": "imagem-049",
+      "titulo": "comparação: quadrado menor",
+      "imagem": "img-049.png",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Qual quadrado é menor: o roxo ou o verde? Responda com uma palavra."
+        }
+      ],
+      "max_tokens": 96,
+      "verificar": [
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "roxo",
+            "roxa",
+            "roxos",
+            "roxas",
+            "violeta",
+            "purpura",
+            "lilas"
+          ]
+        },
+        {
+          "tipo": "max_palavras",
+          "valor": 12
+        }
+      ]
+    },
+    {
+      "id": "imagem-050",
+      "titulo": "comparação: linha mais comprida",
+      "imagem": "img-050.png",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Qual linha é mais comprida: a vermelha ou a azul? Responda com uma palavra."
+        }
+      ],
+      "max_tokens": 96,
+      "verificar": [
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "vermelho",
+            "vermelha",
+            "vermelhos",
+            "vermelhas",
+            "encarnado",
+            "encarnada"
+          ]
+        },
+        {
+          "tipo": "max_palavras",
+          "valor": 12
+        }
+      ]
+    }
+  ]
+}

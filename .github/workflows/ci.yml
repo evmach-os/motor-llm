@@ -1,0 +1,45 @@
+# CI do motor-llm: telas (build e lint) e motor (clippy e os testes que não precisam de modelos nem de placa de vídeo).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  motor:
+    name: Telas e motor
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Telas
+        shell: bash
+        run: |
+          npm install --global --force corepack@latest # o runner já traz o yarn
+          corepack pnpm install --frozen-lockfile
+          corepack pnpm --filter './pacotes/**' build
+          corepack pnpm run build
+          corepack pnpm run lint
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+      - name: Clippy
+        run: cargo clippy --release --locked -p nucleo -p protocolo -p motor-llm-app --all-targets -- -D warnings
+      - name: Testes
+        run: cargo test --release --locked -p nucleo --lib --test contrato --test voz --test online

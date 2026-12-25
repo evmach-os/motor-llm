@@ -1,0 +1,1561 @@
+// Contrato EXTERNO do motor-llm (`motorllm.v1`): é por aqui que outros programas da máquina — o modbridge,
+// primeiro — conversam com o motor.
+//
+// O motor é o SERVIDOR (o mestre): sabe quais modelos estão carregados, onde, a fila e as sessões. O cliente
+// se conecta, pede e escuta. Endereços (só locais, sem chave):
+//   named pipe  \\.\pipe\motor-llm        (preferido)
+//   TCP         127.0.0.1:47950
+// Ordem de resolução nos clientes: endereço explícito → variável MOTORLLM_ENDERECO (pipe://nome ou
+// tcp://host:porta) → pipe → TCP.
+//
+// Regras de evolução: o contrato só CRESCE. Campo novo ganha número novo; nada é renumerado, reaproveitado
+// ou muda de tipo. `BemVindo.versao_protocolo` diz qual versão o motor fala.
+//
+// Mensagens grandes: até 64 MB por mensagem (um quadro 1280×720 BGRA cru tem 3,7 MB).
+syntax = "proto3";
+package motorllm.v1;
+
+option csharp_namespace = "MotorLlm.Protocolo.V1";
+
+service Motor {
+  // O caminho principal: UM canal por cliente, aberto o tempo todo (o jogo inteiro). Por ele o cliente abre
+  // sessões, manda conteúdo, pede gerações e cancela; o motor devolve os tokens à medida que saem e EMPURRA
+  // as mudanças de estado dos modelos (carregando, pronto, descarregado) sem o cliente perguntar.
+  // Fechar o canal cancela as gerações que ele pediu.
+  rpc Canal(stream DoCliente) returns (stream DoMotor);
+
+  // Pergunta avulsa, sem sessão nem canal: a resposta vem em streaming e a chamada termina no `Fim`.
+  // Cancelar a chamada (deadline, token de cancelamento) cancela a geração.
+  rpc Gerar(PedidoGerar) returns (stream EventoGeracao);
+
+  // Os modelos que o motor conhece: onde estão, em que dispositivo, o que aceitam.
+  rpc Modelos(Vazio) returns (ListaModelos);
+
+  // Carrega (ou move) um modelo; o progresso vem em streaming até ficar pronto.
+  rpc Carregar(PedidoCarregar) returns (stream ProgressoCarga);
+
+  // Tira um modelo da memória (as sessões dele são fechadas).
+  rpc Descarregar(PedidoDescarregar) returns (Vazio);
+
+  // Retrato do motor: versão, modelos, clientes, sessões, fila, memória e placas.
+  rpc Saude(Vazio) returns (EstadoMotor);
+
+  // As ferramentas INTERNAS que o próprio motor executa (calculadora, calendário, busca na web): o modo
+  // configurado e, de cada uma, a descrição, os parâmetros e se está ligada.
+  rpc Ferramentas(Vazio) returns (ListaFerramentas);
+
+  // Versão 2 — o aprendizado do nível "Escolher" (o Escolher e o Resultado vão pelo Canal). Por (modelo, tarefa):
+  // a lista, o detalhe (curva e últimas decisões com o retorno do cliente), zerar, exportar/importar e
+  // reprocessar com recompensas novas.
+  rpc Tarefas(Vazio) returns (ListaTarefas);
+  rpc Tarefa(PedidoTarefa) returns (DetalheTarefa);
+  rpc ZerarTarefa(PedidoTarefa) returns (Vazio);
+  rpc ExportarTarefa(PedidoTarefa) returns (ArquivoTarefa);
+  rpc ImportarTarefa(ArquivoTarefa) returns (Vazio);
+  rpc Reprocessar(PedidoReprocessar) returns (Vazio);
+
+  // Versão 3 — modelos ONLINE (APIs externas: Anthropic, OpenAI, xAI, NVIDIA, Google, DeepSeek, MiniMax, Z.ai,
+  // OpenRouter). O motor é a única fonte da verdade do consentimento: enquanto ele não foi aceito, os modelos
+  // online não aparecem em Modelos e todo pedido a um deles falha com FAILED_PRECONDITION (no Canal: Erro com
+  // codigo CONSENTIMENTO_ONLINE e motivo "consentimento_online"). As chaves dos provedores NUNCA passam por aqui:
+  // são configuradas só na tela do motor e o contrato diz apenas se existem.
+  rpc Online(Vazio) returns (EstadoOnline);
+  // Aceita (aceitar = true, com a versao_texto que o usuário leu) ou revoga o consentimento. Responde o estado novo.
+  rpc DecidirConsentimento(PedidoConsentimento) returns (EstadoOnline);
+
+  // Versão 4 — desempenho e depuração. Desempenho: o histórico de medidas de cada pedido, dos modelos locais e dos
+  // online. ChamadasOnline: as chamadas aos provedores com a linha do tempo, as tentativas e os cabeçalhos (os de
+  // autorização sempre mascarados). O CONTEÚDO (prompts, respostas, eventos) não passa por aqui: só na tela do motor.
+  rpc Desempenho(PedidoDesempenho) returns (ListaDesempenho);
+  rpc ChamadasOnline(PedidoChamadasOnline) returns (ListaChamadasOnline);
+
+  // Versão 4 — modelos 3D (texto → 3D, imagem → 3D, texturização), por API ou no processo local. Vale o MESMO
+  // consentimento dos modelos online para tudo o que usa API (prompt, imagem e malha saem do computador): sem ele,
+  // FAILED_PRECONDITION com motivo "consentimento_online". O modelo local não precisa.
+  rpc Modelos3d(Vazio) returns (Estado3d);
+  // Quanto deve custar, antes de gerar (não envia prompt, imagem nem malha: os campos são ignorados).
+  rpc Estimar3d(Pedido3d) returns (Custo3d);
+  // Cria a tarefa e acompanha: a primeira mensagem já traz o id; a última, o estado final. É uma tarefa longa e, nas
+  // APIs, PAGA: fechar o fluxo NÃO a cancela (use Cancelar3d); dá para voltar a acompanhar por Tarefas3d.
+  rpc Gerar3d(Pedido3d) returns (stream Tarefa3d);
+  // Refaz a superfície e a textura de uma peça pronta (Tarefa3d.pode_aperfeicoar) no TRELLIS.2 1024 deste computador, com
+  // as mesmas fotos. É uma tarefa nova, acompanhada como em Gerar3d; a original fica como está. Nada sai do computador.
+  rpc Aperfeicoar3d(PedidoTarefas3d) returns (stream Tarefa3d);
+  // v9: faz a versão leve de um modelo, para jogo: bem menos triângulos, com o detalhe gravado nas texturas, e a nota de
+  // quanto ficou igual (Tarefa3d.otimizacao). Sem IA, no processador; nada sai do computador. É uma tarefa nova,
+  // acompanhada como em Gerar3d; a original fica como está.
+  rpc Otimizar3d(PedidoOtimizar3d) returns (stream Tarefa3d);
+  rpc Tarefas3d(PedidoTarefas3d) returns (ListaTarefas3d);
+  // Pede o cancelamento. O que acontece com a cobrança depende do provedor e vem em Tarefa3d.erro.
+  rpc Cancelar3d(PedidoTarefas3d) returns (Vazio);
+  // Um arquivo da tarefa (modelo.glb, previa.png, textura-*.png), em pedaços na ordem.
+  rpc Arquivo3d(PedidoArquivo3d) returns (stream PedacoArquivo);
+
+  // Versão 5 — fala → texto, sempre NESTE computador e na CPU (Whisper): nenhum áudio sai para a internet e nenhuma
+  // VRAM é usada. Quem chama já separou o trecho com fala. Nem o áudio nem o texto são guardados pelo motor.
+  rpc Fala(Vazio) returns (EstadoFala);
+  // Um trecho de até 29 s. Sem o modelo no disco: UNAVAILABLE com motivo "modelo_ausente" (nunca baixa sozinho).
+  // Cancelar a chamada interrompe a transcrição.
+  rpc Transcrever(PedidoTranscrever) returns (Transcricao);
+  // Começa a baixar o modelo (só quando a pessoa pedir) e responde na hora; acompanhe por Fala.
+  rpc BaixarFala(PedidoFala) returns (EstadoFala);
+  // Tira o modelo de fala da memória. Ele também sai sozinho depois de 5 minutos sem pedidos.
+  rpc DescarregarFala(Vazio) returns (EstadoFala);
+
+  // Versão 6 — texto → voz e o modelo padrão POR FUNÇÃO. Cada função (texto, transcrição, voz, 3D) tem o seu padrão e a
+  // sua reserva; mudar um não mexe nos outros. Vozes são criadas e escolhidas só na tela do motor.
+  rpc Padroes(Vazio) returns (ListaPadroes);
+  rpc Voz(Vazio) returns (EstadoVoz);
+  // Uma fala. O primeiro pedaço traz o formato; o último, `fim`. Fechar o fluxo cancela a geração. Voz online envia o
+  // texto para fora: sem o aceite, FAILED_PRECONDITION com motivo "consentimento_online". Sem voz ou modelo pronto:
+  // UNAVAILABLE com motivo "voz_indisponivel" (nunca baixa sozinho).
+  rpc Falar(PedidoFalar) returns (stream PedacoVoz);
+
+  // Versão 7 — imagens, sempre NESTE computador: nem o texto nem as imagens saem daqui. Baixar um modelo (e aceitar a
+  // licença dele) é só na tela do motor.
+  rpc ModelosImagem(Vazio) returns (ListaModelosImagem);
+  // Cria a tarefa e acompanha: a primeira mensagem já traz o id; a última, o estado final. Uma tarefa por vez, as outras
+  // esperam. Fechar o fluxo NÃO a cancela (use CancelarImagem). Sem o modelo no disco: UNAVAILABLE com motivo
+  // "modelo_ausente"; pedido sexual com menores: INVALID_ARGUMENT com motivo "conteudo_recusado".
+  rpc GerarImagem(PedidoImagem) returns (stream TarefaImagem);
+  rpc TarefasImagem(PedidoTarefasImagem) returns (ListaTarefasImagem);
+  rpc CancelarImagem(PedidoTarefasImagem) returns (Vazio);
+  // Uma imagem da tarefa (TarefaImagem.imagens), PNG, em pedaços na ordem.
+  rpc ArquivoImagem(PedidoArquivoImagem) returns (stream PedacoArquivo);
+
+  // Versão 8 — baixar modelos de qualquer função pelo contrato. O motor continua dono da licença: sem
+  // `licenca_aceita` igual à `versao_licenca` de agora, FAILED_PRECONDITION com motivo "licenca_nao_aceita". Quem chama só
+  // manda o aceite depois de MOSTRAR a licença a uma pessoa; um agente de IA não pode aceitar por ela.
+  rpc Baixaveis(PedidoBaixaveis) returns (ListaBaixaveis);
+  // Começa (ou continua) e acompanha: a primeira mensagem é o estado atual; a última, o final. Fechar o fluxo NÃO
+  // cancela. Sem espaço no disco: RESOURCE_EXHAUSTED com motivo "sem_disco".
+  rpc Baixar(PedidoBaixar) returns (stream Baixavel);
+  // Para o download; o que já veio fica guardado para continuar depois.
+  rpc CancelarBaixar(PedidoBaixavel) returns (Vazio);
+
+  // Versão 8 — reserva de memória para um jogo ou programa. Vale enquanto o fluxo estiver aberto (fechar, cair ou
+  // encerrar o programa solta na hora). O motor não ocupa o que foi reservado: espera, usa outra placa ou a RAM, e tira
+  // da placa o que estiver parado. Um modelo em uso termina o pedido antes de sair.
+  rpc Reservar(PedidoReserva) returns (stream EstadoReserva);
+
+  // Versão 8 — música e efeitos sonoros, sempre NESTE computador. Mesmas regras das tarefas de imagem: uma por vez, fechar
+  // o fluxo NÃO cancela, modelo que falta = UNAVAILABLE com motivo "modelo_ausente".
+  rpc ModelosSom(Vazio) returns (ListaModelosSom);
+  rpc GerarSom(PedidoSom) returns (stream TarefaSom);
+  rpc TarefasSom(PedidoTarefasSom) returns (ListaTarefasSom);
+  rpc CancelarSom(PedidoTarefasSom) returns (Vazio);
+  // Um arquivo da tarefa (TarefaSom.arquivos), em pedaços na ordem.
+  rpc ArquivoSom(PedidoArquivoSom) returns (stream PedacoArquivo);
+
+  // Versão 9 — vídeo (gerar, editar, trocar a pessoa), sempre NESTE computador. Mesmas regras das tarefas de imagem: uma por
+  // vez, fechar o fluxo NÃO cancela, modelo que falta = UNAVAILABLE com motivo "modelo_ausente". Trocar uma pessoa exige
+  // `autorizado`: sem ele, FAILED_PRECONDITION com motivo "sem_autorizacao". Todo vídeo sai marcado como feito por IA.
+  rpc ModelosVideo(Vazio) returns (ListaModelosVideo);
+  rpc GerarVideo(PedidoVideo) returns (stream TarefaVideo);
+  rpc TarefasVideo(PedidoTarefasVideo) returns (ListaTarefasVideo);
+  rpc CancelarVideo(PedidoTarefasVideo) returns (Vazio);
+  // Um arquivo da tarefa (TarefaVideo.arquivos), em pedaços na ordem.
+  rpc ArquivoVideo(PedidoArquivoVideo) returns (stream PedacoArquivo);
+
+  // Versão 9 — vídeo → animação de esqueleto, sempre NESTE computador. Mesmas regras. O resultado é um esqueleto animado
+  // (GLB e BVH); passá-lo para o esqueleto de um personagem é no Blender.
+  rpc ModelosMovimento(Vazio) returns (ListaModelosMovimento);
+  rpc ExtrairMovimento(PedidoMovimento) returns (stream TarefaMovimento);
+  rpc TarefasMovimento(PedidoTarefasMovimento) returns (ListaTarefasMovimento);
+  rpc CancelarMovimento(PedidoTarefasMovimento) returns (Vazio);
+  rpc ArquivoMovimento(PedidoArquivoMovimento) returns (stream PedacoArquivo);
+}
+
+message Vazio {}
+
+// ─── canal ─────────────────────────────────────────────────────────────────────────────────────
+
+message DoCliente {
+  oneof conteudo {
+    Ola ola = 1;                  // primeira mensagem (opcional, mas recomendada)
+    AbrirSessao abrir_sessao = 2;
+    Adicionar adicionar = 3;
+    Gerar gerar = 4;
+    Cancelar cancelar = 5;
+    FecharSessao fechar_sessao = 6;
+    Ping ping = 7;
+    Escolher escolher = 8;        // v2: escolhe uma opção da lista, sem gerar texto (responde Escolha)
+    Resultado resultado = 9;      // v2: a recompensa de uma Escolha (não tem resposta)
+  }
+}
+
+message DoMotor {
+  oneof conteudo {
+    BemVindo bem_vindo = 1;           // resposta ao Ola (e logo ao abrir o canal)
+    SessaoAberta sessao_aberta = 2;
+    Adicionado adicionado = 3;
+    Delta delta = 4;                  // um pedaço da resposta (um token, já em texto)
+    Fim fim = 5;
+    Erro erro = 6;
+    EstadoModelo estado_modelo = 7;   // empurrado a todos os canais quando um modelo muda
+    PosicaoFila posicao_fila = 8;     // o pedido entrou na fila atrás de outros
+    ChamadaFerramenta chamada_ferramenta = 9;
+    Pong pong = 10;
+    UsoFerramenta uso_ferramenta = 11; // o motor usou uma ferramenta interna (a resposta continua sozinha)
+    Escolha escolha = 12;             // v2: a resposta a um Escolher
+  }
+}
+
+message Ola {
+  string cliente = 1;           // nome do programa (aparece na tela Conexões), ex.: "modbridge-host"
+  uint32 versao_protocolo = 2;  // a versão que o cliente conhece (1 a 8)
+}
+
+message BemVindo {
+  uint32 versao_protocolo = 1;  // a versão que o motor fala (hoje 8; clientes das anteriores seguem iguais)
+  string versao_motor = 2;
+  repeated Modelo modelos = 3;
+  string modelo_padrao = 4;
+  string conexao_id = 5;
+  bool online_aceito = 6;           // v3: o consentimento dos modelos online está aceito (ver rpc Online)
+}
+
+// Abre (ou reabre) uma sessão: system + histórico + mídia + KV vivo no motor. Depois disso o cliente só manda
+// o que é NOVO (Adicionar) e pede Gerar — nunca reenvia a conversa.
+message AbrirSessao {
+  string pedido_id = 1;             // correlaciona a resposta (SessaoAberta ou Erro)
+  string sessao_id = 2;             // nome escolhido pelo cliente, ex.: "companheiro"; vazio = o motor gera
+  string modelo = 3;                // vazio = o modelo padrão
+  string system = 4;                // processado já na abertura: o 1º Gerar paga só a mensagem nova
+  bool reaproveitar = 5;            // já existe uma sessão com esse id? reabre com o histórico e o KV
+  Parametros parametros = 6;        // padrão da sessão (cada Gerar pode sobrescrever campo a campo)
+  repeated Ferramenta ferramentas = 7;
+  AoVivo ao_vivo = 8;               // presente = sessão ao vivo (quadros empurrados continuamente)
+  FerramentasInternas ferramentas_internas = 9; // padrão da sessão (cada Gerar pode trocar); ver FerramentasInternas
+}
+
+// Sessão ao vivo: cada quadro adicionado (Adicionar com partes QuadroVideo) passa pela visão assim que chega
+// e entra no contexto com o instante, no formato de vídeo do modelo (Gemma 4: "mm:ss" + tokens do quadro).
+// Quadros seguidos entram na mesma fala do usuário. Cada quadro responde Adicionado (tokens_no_contexto, ms).
+message AoVivo {
+  uint32 max_quadros = 1;           // passou disso, os mais antigos saem do contexto (0 = 8; máx. 64) — em bloco
+                                    // de ⌈max/3⌉ (a janela fica entre max − ⌈max/3⌉ + 1 e max): tirar o mais
+                                    // antigo reprocessa a janela, e em bloco isso não acontece a cada quadro
+  uint32 tokens_por_quadro = 2;     // orçamento de cada quadro sem orçamento próprio: 70 | 140 | 280 (0 = 70)
+  uint32 gerar_a_cada_ms = 3;       // > 0 (mín. 250): o motor gera sozinho nesse intervalo, com `pergunta`, mas
+                                    // só quando chegou quadro novo e a sessão está livre. A geração é EFÊMERA
+                                    // (pergunta e resposta não ficam no histórico) e sai pelo canal que abriu a
+                                    // sessão, com pedido_id "<sessao_id>-auto-<n>"
+  string pergunta = 4;              // a pergunta da geração automática (obrigatória com gerar_a_cada_ms)
+  bool descartar_se_ocupado = 5;    // quadro que chega com a sessão ocupada (gerando ou processando outro
+                                    // quadro): descarta na hora — Adicionado com descartado = true — ou espera
+}
+
+message SessaoAberta {
+  string pedido_id = 1;
+  string sessao_id = 2;
+  string modelo = 3;
+  bool reaproveitada = 4;
+  uint32 tokens_no_contexto = 5;
+  double ms = 6;
+}
+
+message Adicionar {
+  string pedido_id = 1;
+  string sessao_id = 2;
+  string papel = 3;                 // user (padrão) | assistant | tool
+  repeated Parte partes = 4;
+  bool processar_agora = 5;         // já passa pelo modelo (o próximo Gerar começa mais rápido)
+}
+
+message Adicionado {
+  string pedido_id = 1;
+  string sessao_id = 2;
+  uint32 tokens_no_contexto = 3;
+  double ms = 4;
+  bool descartado = 5;              // sessão ao vivo ocupada e `descartar_se_ocupado`
+}
+
+message Gerar {
+  string pedido_id = 1;
+  string sessao_id = 2;             // vazio = pergunta avulsa com `partes` (e `modelo`/`system`)
+  repeated Parte partes = 3;        // atalho: entram como mensagem do usuário antes de gerar
+  Parametros parametros = 4;
+  int32 prioridade = 5;             // maior sai antes; mesma prioridade = ordem de chegada
+  string modelo = 6;                // só na pergunta avulsa
+  string system = 7;                // só na pergunta avulsa
+  bool substituir = 8;              // cancela a geração em curso (ou na fila) desta sessão
+  FerramentasInternas ferramentas_internas = 9; // só neste pedido (vence o da sessão); ver FerramentasInternas
+}
+
+message Cancelar {
+  string pedido_id = 1;
+}
+
+message FecharSessao {
+  string sessao_id = 1;
+}
+
+message Ping {
+  uint64 t = 1;
+}
+
+message Pong {
+  uint64 t = 1;
+}
+
+// ─── conteúdo ──────────────────────────────────────────────────────────────────────────────────
+
+message Parte {
+  oneof tipo {
+    string texto = 1;
+    Imagem imagem = 2;
+    Audio audio = 3;                // reservado: responde SEM_SUPORTE_A_MIDIA (para texto, use o rpc Transcrever)
+    QuadroVideo quadro = 4;         // um quadro de vídeo/tela (sessão ao vivo ou clipe)
+    ResultadoFerramenta resultado_ferramenta = 5;
+    ChamadaFerramenta chamada_ferramenta = 6; // v8: a chamada que o assistente fez, para refazer o histórico
+  }
+}
+
+enum FormatoPixel {
+  FORMATO_PIXEL_DESCONHECIDO = 0;
+  FORMATO_PIXEL_RGBA8 = 1;
+  FORMATO_PIXEL_BGRA8 = 2;          // o formato da memória compartilhada do modbridge
+  FORMATO_PIXEL_RGB8 = 3;
+}
+
+// Pixels crus (sem codificação): o motor converte e redimensiona.
+message Pixels {
+  uint32 largura = 1;
+  uint32 altura = 2;
+  uint32 passo = 3;                 // bytes por linha (0 = largura × bytes por pixel)
+  FormatoPixel formato = 4;
+  bytes dados = 5;
+}
+
+message Imagem {
+  oneof dados {
+    bytes codificada = 1;           // PNG, JPEG, WebP, BMP ou GIF (1º quadro)
+    Pixels pixels = 2;
+  }
+  uint32 orcamento_tokens = 3;      // 70 | 140 | 280 | 560 | 1120 — mais tokens = mais detalhe e mais tempo; 0 = 280
+}
+
+enum FormatoAmostra {
+  FORMATO_AMOSTRA_DESCONHECIDO = 0;
+  FORMATO_AMOSTRA_F32LE = 1;
+  FORMATO_AMOSTRA_S16LE = 2;
+}
+
+message Pcm {
+  uint32 taxa = 1;                  // amostras por segundo (qualquer: o motor reamostra)
+  uint32 canais = 2;                // intercalados
+  FormatoAmostra formato = 3;
+  bytes dados = 4;
+}
+
+message Audio {
+  oneof dados {
+    bytes wav = 1;
+    Pcm pcm = 2;
+  }
+}
+
+message QuadroVideo {
+  Imagem imagem = 1;
+  double t_ms = 2;                  // instante do quadro (ms desde o início da captura); entra no contexto como mm:ss
+}
+
+// ─── geração ───────────────────────────────────────────────────────────────────────────────────
+
+enum Detalhe {
+  DETALHE_NENHUM = 0;               // o mais rápido: só os deltas e o fim
+  DETALHE_BASICO = 1;               // + etapas (template, tokens, tempos) no painel do motor
+  DETALHE_DEPURACAO = 2;            // + camada a camada e candidatos de cada token (mais lento)
+}
+
+// Todos opcionais: o que não vier usa o padrão da sessão, e depois o do motor.
+message Parametros {
+  optional uint32 max_tokens = 1;   // teto de tokens gerados (padrão 256)
+  optional float temperatura = 2;   // 0 = guloso, sempre o mesmo resultado (padrão 0)
+  optional uint32 top_k = 3;        // 0 = sem corte
+  optional float top_p = 4;         // 0 ou 1 = sem corte
+  optional uint64 semente = 5;
+  optional bool pensar = 6;         // liga o raciocínio do modelo (<think>), quando ele tem
+  repeated string parar_em = 7;     // textos que encerram a geração (não entram na resposta)
+  optional Detalhe detalhe = 8;
+  string esquema_json = 9;          // JSON Schema: a resposta SÓ pode ser JSON válido nele; vazio = texto livre
+  optional uint32 candidatos = 10;  // DETALHE_DEPURACAO: quantos candidatos guardar por token
+}
+
+message Ferramenta {
+  string nome = 1;
+  string descricao = 2;
+  string parametros_json = 3;       // JSON Schema dos argumentos
+}
+
+// O modelo pediu uma ferramenta (o Fim do mesmo pedido vem com motivo "ferramenta"). O cliente executa e
+// devolve o resultado num Gerar com partes ResultadoFerramenta (o modelo continua a resposta com ele) — ou
+// Adicionar(papel "tool", ResultadoFerramenta) e depois Gerar sem partes.
+message ChamadaFerramenta {
+  string pedido_id = 1;
+  string sessao_id = 2;
+  string chamada_id = 3;
+  string nome = 4;
+  string argumentos_json = 5;
+}
+
+message ResultadoFerramenta {
+  string chamada_id = 1;
+  string nome = 2;
+  string conteudo = 3;              // texto ou JSON
+}
+
+message Delta {
+  string pedido_id = 1;
+  string sessao_id = 2;
+  string texto = 3;                 // nunca corta um caractere no meio
+  bool pensamento = 4;              // dentro do raciocínio (<think>…</think>)
+  uint32 indice = 5;                // nº do token gerado
+}
+
+message Metricas {
+  uint32 tokens_prompt = 1;         // tokens no contexto ao começar a gerar
+  uint32 tokens_reusados = 2;       // já estavam no KV (não foram reprocessados)
+  uint32 tokens_processados = 3;    // passaram pelo modelo neste pedido (prefill)
+  uint32 tokens_gerados = 4;
+  double espera_fila_ms = 5;
+  double ttft_ms = 6;               // do pedido ao 1º token (inclui a fila)
+  double prefill_ms = 7;
+  double decode_ms = 8;
+  double prefill_tok_s = 9;
+  double decode_tok_s = 10;
+  string dispositivo = 11;
+  double total_ms = 12;             // do pedido à resposta completa (inclui a fila; com ferramentas internas,
+                                    // todas as rodadas e a execução delas)
+  string provedor = 13;             // v3: modelo online — o provedor (anthropic, openai…); vazio = local
+  double custo_usd = 14;            // v3: custo estimado em US$ (o que o provedor informou ou a tabela de preço);
+                                    // 0 = desconhecido ou local
+  MedidasOnline online = 15;        // v4: modelo online — só o que o provedor INFORMOU (ausente = local). Quando ele
+                                    // não informa a contagem, tokens_prompt e tokens_gerados acima são ESTIMATIVA
+                                    // (4 caracteres por token): confie em online.tokens_* e no que falta neles
+}
+
+// v4: o que se mediu e o que o provedor informou de um pedido online. Campo `optional` ausente = "não informado":
+// nunca zero no lugar de desconhecido.
+message MedidasOnline {
+  optional uint32 tokens_entrada = 1;
+  optional uint32 tokens_saida = 2;
+  optional uint32 tokens_cache = 3;         // lidos do cache de prompt do provedor (dentro da entrada)
+  optional uint32 tokens_cache_escrita = 4;
+  optional uint32 tokens_raciocinio = 5;    // dentro da saída
+  optional double ttft_ms = 6;              // do envio ao 1º token (sem a fila do motor)
+  double total_ms = 7;                      // do envio ao fim da resposta (com as repetições)
+  optional double tokens_por_segundo = 8;
+  optional double custo_usd = 9;
+  string custo_origem = 10;                 // informado (pelo provedor) | estimado (tabela de preço) | "" (sem custo)
+  uint32 repeticoes = 11;                   // novas tentativas além da primeira
+  optional uint32 status_http = 12;         // da última tentativa
+  string modelo_pedido = 13;
+  optional string modelo_respondeu = 14;
+  optional string id_no_provedor = 15;
+  repeated Limite limites = 16;             // limites restantes, como vieram nos cabeçalhos
+  uint32 chamadas = 17;                     // chamadas HTTP somadas aqui (> 1 com ferramentas internas)
+}
+
+message Limite {
+  string nome = 1;                          // ex.: "x-ratelimit-remaining-requests"
+  string valor = 2;
+}
+
+message Fim {
+  string pedido_id = 1;
+  string sessao_id = 2;
+  string motivo = 3;                // fim | limite | cancelado | parada | ferramenta
+  string texto = 4;                 // a resposta inteira (sem o raciocínio)
+  string pensamento = 5;
+  repeated ChamadaFerramenta chamadas = 6;
+  Metricas metricas = 7;
+  repeated UsoFerramenta usos = 8;  // as ferramentas internas que o motor usou para chegar à resposta
+}
+
+// Quais ferramentas INTERNAS (executadas pelo próprio motor) o pedido pode usar. O que vale:
+// - ferramentas internas desativadas na configuração: nenhuma, sempre (o campo é ignorado);
+// - campo AUSENTE: o padrão da configuração — "sob demanda" = nenhuma; "ativado por padrão" = todas as ligadas;
+// - campo PRESENTE: exatamente as listadas (só as ligadas na configuração); lista VAZIA = nenhuma.
+// Nome desconhecido é erro (PEDIDO_INVALIDO), para o cliente notar o erro de digitação.
+message FerramentasInternas {
+  repeated string nomes = 1;        // calculadora | calendario | busca_web
+}
+
+// O motor executou uma ferramenta interna no meio da resposta. Vem no fluxo (na hora) e no Fim (todas).
+message UsoFerramenta {
+  string pedido_id = 1;
+  string sessao_id = 2;
+  string nome = 3;
+  string argumentos_json = 4;
+  string resultado = 5;             // o que o modelo recebeu (JSON)
+  bool erro = 6;                    // a ferramenta falhou (o resultado diz por quê; o modelo segue sem ela)
+  double ms = 7;
+}
+
+message FerramentaInterna {
+  string nome = 1;                  // o que vai em FerramentasInternas.nomes
+  string titulo = 2;
+  string descricao = 3;             // o que o modelo lê
+  string parametros_json = 4;       // JSON Schema dos argumentos
+  bool ligada = 5;                  // ligada na configuração do motor
+}
+
+message ListaFerramentas {
+  string modo = 1;                  // desativado | sob_demanda | padrao
+  repeated FerramentaInterna ferramentas = 2;
+}
+
+enum CodigoErro {
+  CODIGO_ERRO_DESCONHECIDO = 0;
+  CODIGO_ERRO_PEDIDO_INVALIDO = 1;
+  CODIGO_ERRO_MODELO_INEXISTENTE = 2;
+  CODIGO_ERRO_MODELO_INDISPONIVEL = 3;  // existe, mas não carregou (memória, arquivo, placa)
+  CODIGO_ERRO_SEM_SUPORTE_A_MIDIA = 4;  // o modelo não aceita esse tipo de mídia
+  CODIGO_ERRO_SEM_MEMORIA = 5;
+  CODIGO_ERRO_CONTEXTO_EXCEDIDO = 6;
+  CODIGO_ERRO_SESSAO_INEXISTENTE = 7;
+  CODIGO_ERRO_CANCELADO = 8;
+  CODIGO_ERRO_ESQUEMA_INVALIDO = 9;
+  CODIGO_ERRO_MIDIA_INVALIDA = 10;      // imagem que não abre, pixels com tamanho errado…
+  CODIGO_ERRO_INTERNO = 11;
+  CODIGO_ERRO_CONSENTIMENTO_ONLINE = 12; // v3: modelo online sem o consentimento aceito (gRPC: FAILED_PRECONDITION)
+  CODIGO_ERRO_PROVEDOR_ONLINE = 13;      // v3: o provedor online recusou ou falhou (o `motivo` diz qual: chave, cota…)
+}
+
+message Erro {
+  string pedido_id = 1;
+  string sessao_id = 2;
+  CodigoErro codigo = 3;
+  string mensagem = 4;              // frase que o usuário entende
+  string motivo = 5;                // v3, legível por programa (vazio = sem detalhe): consentimento_online |
+                                    // sem_chave | chave_invalida | cota | limite_taxa | modelo_inexistente |
+                                    // tempo_esgotado | provedor_fora | recusado | pedido_recusado | rede | provedor
+}
+
+message PosicaoFila {
+  string pedido_id = 1;
+  uint32 posicao = 2;               // 1 = o próximo
+}
+
+// ─── modelos e estado ──────────────────────────────────────────────────────────────────────────
+
+enum Situacao {
+  SITUACAO_DESCONHECIDA = 0;
+  SITUACAO_AUSENTE = 1;             // conhecido, mas não baixado
+  SITUACAO_NO_DISCO = 2;            // baixado, fora da memória
+  SITUACAO_CARREGANDO = 3;
+  SITUACAO_NA_RAM = 4;              // pesos na RAM (CPU pronta; GPU sobe no 1º pedido)
+  SITUACAO_NA_VRAM = 5;             // pesos na placa, aquecido: responde na hora
+  SITUACAO_ERRO = 6;
+  SITUACAO_ONLINE = 7;              // v3: modelo online pronto (roda no provedor; nada fica na memória daqui)
+}
+
+enum Residencia {
+  RESIDENCIA_PADRAO = 0;            // a configurada no motor para esse modelo
+  RESIDENCIA_DISCO = 1;
+  RESIDENCIA_RAM = 2;
+  RESIDENCIA_VRAM = 3;
+}
+
+message Capacidades {
+  bool texto = 1;
+  bool imagem = 2;
+  bool audio = 3;
+  bool video = 4;                   // quadros com instante (sessão ao vivo)
+  bool pensamento = 5;
+  bool ferramentas = 6;
+  bool json = 7;
+  bool escolher = 8;                // v2: aceita Escolher (probabilidade de cada opção numa leitura só)
+  bool aprendizado = 9;             // v2: a camada aprendida por tarefa (Resultado, Tarefas…)
+}
+
+// O pico de memória de um modelo local em uso e o nível que sai dele. Todo nível é um limite para os DOIS picos, em GB de
+// 1024³: baixo < 2,5; medio < 5; alto < 16.
+message UsoLocal {
+  string nivel = 1;                 // baixo | medio | alto; vazio = passa do alto
+  uint64 bytes_vram = 2;            // 0 = não usa a placa
+  uint64 bytes_ram = 3;
+  bool medido = 4;                  // false = estimado
+  // agora | se_liberar (cabe, mas não com a memória livre de agora) | nao. Já desconta a margem e, com o jogo fechado, a
+  // reserva dele
+  string cabe = 5;
+}
+
+message Modelo {
+  string nome = 1;                  // ex.: "gemma-4-E2B-it" (a pasta)
+  string repositorio = 2;           // ex.: "google/gemma-4-E2B-it"
+  string arquitetura = 3;           // gemma4 | qwen3_5 | lfm3
+  Situacao situacao = 4;
+  string dispositivo = 5;           // cpu | gpu:0 | gpu:1
+  float progresso = 6;              // 0..1 enquanto carrega
+  Capacidades capacidades = 7;
+  uint64 bytes_ram = 8;
+  uint64 bytes_vram = 9;
+  bool padrao = 10;
+  string erro = 11;
+  uint32 contexto_max = 12;
+  uint64 bytes_disco = 13;
+  string precisao = 14;             // formato dos pesos na memória: q8 | original
+  bool online = 15;                 // v3: roda num provedor externo (os dados saem do computador); nome = provedor:modelo
+  string provedor = 16;             // v3: anthropic | openai | xai | nvidia | google | deepseek | minimax | zai | openrouter
+  UsoLocal uso = 17;                // v6: só nos locais. É o pico; bytes_ram e bytes_vram são o que ocupa agora
+  // v8: preço em US$ por milhão de tokens; ausente = o motor não sabe (quem controla gasto deve limitar por tokens)
+  optional double usd_milhao_entrada = 18;
+  optional double usd_milhao_saida = 19;
+}
+
+// Empurrado a todos os canais abertos quando um modelo muda de situação (ou de progresso de carga).
+message EstadoModelo {
+  Modelo modelo = 1;
+}
+
+message ListaModelos {
+  repeated Modelo modelos = 1;
+  string padrao = 2;
+}
+
+message PedidoCarregar {
+  string modelo = 1;
+  string dispositivo = 2;           // vazio = o configurado; cpu | gpu:0 | gpu:1
+  Residencia residencia = 3;
+}
+
+message ProgressoCarga {
+  Modelo modelo = 1;
+  string etapa = 2;                 // lendo pesos | subindo para a placa | aquecendo | pronto
+  float progresso = 3;
+}
+
+message PedidoDescarregar {
+  string modelo = 1;
+}
+
+message Placa {
+  uint32 indice = 1;
+  string nome = 2;
+  uint64 vram_total = 3;
+  uint64 vram_livre = 4;
+  string arquitetura = 5;           // ex.: sm_86
+}
+
+message EstadoMotor {
+  string versao_motor = 1;
+  uint32 versao_protocolo = 2;
+  repeated Modelo modelos = 3;
+  uint32 clientes = 4;
+  uint32 sessoes = 5;
+  uint32 na_fila = 6;
+  uint64 ram_total = 7;
+  uint64 ram_livre = 8;
+  repeated Placa placas = 9;
+}
+
+// Pergunta avulsa (rpc Gerar).
+message Mensagem {
+  string papel = 1;                 // user | assistant | tool
+  repeated Parte partes = 2;
+}
+
+message PedidoGerar {
+  string modelo = 1;
+  string system = 2;
+  repeated Mensagem mensagens = 3;  // a conversa; a última é do usuário
+  Parametros parametros = 4;
+  int32 prioridade = 5;
+  repeated Ferramenta ferramentas = 6;
+  FerramentasInternas ferramentas_internas = 7; // ver FerramentasInternas
+}
+
+message EventoGeracao {
+  oneof tipo {
+    Delta delta = 1;
+    Fim fim = 2;
+    Erro erro = 3;
+    PosicaoFila posicao_fila = 4;
+    ChamadaFerramenta chamada_ferramenta = 5;
+    UsoFerramenta uso_ferramenta = 6;
+  }
+}
+
+// ─── v2: o nível "Escolher" e o aprendizado ─────────────────────────────────────────────────────────
+//
+// Escolher: o motor lê a situação (aproveitando o contexto da sessão indicada) e devolve a probabilidade de
+// cada opção numa leitura só — nada é escrito. Por cima do palpite do modelo, uma camada aprendida por
+// (modelo, tarefa) corrige com o que deu certo em situações parecidas, a partir dos Resultado que o cliente
+// manda. O modelo de linguagem nunca é alterado.
+
+enum Exploracao {
+  EXPLORACAO_AUTO = 0;              // explora pouco, só entre as plausíveis (palpite do modelo >= 10%)
+  EXPLORACAO_DESLIGADA = 1;         // perigo crítico: sempre a melhor
+  EXPLORACAO_TREINO = 2;            // explora mais, entre TODAS as opções recebidas (o cliente só manda as válidas
+                                    // e só pede treino fora de perigo)
+}
+
+message OpcaoEscolha {
+  string nome = 1;                  // ex.: "recuar" — a camada aprende por este nome
+  string descricao = 2;             // ex.: "afasta-se 3 blocos da ameaça" (vai para o modelo junto com o nome)
+}
+
+message Escolher {
+  string pedido_id = 1;
+  string tarefa = 2;                // ex.: "minecraft/parceiro/combate"; o aprendizado é por (modelo, tarefa)
+  string sessao_id = 3;             // opcional: usa o system (a ficha) dessa sessão; o motor lê numa cópia, sem
+                                    // mexer na conversa nem esperar uma resposta dela em andamento
+  string modelo = 4;                // vazio = o da sessão, senão o padrão
+  string situacao = 5;              // frase canônica da situação (manter o formato estável: o "parecido" depende dele)
+  repeated OpcaoEscolha opcoes = 6; // já filtradas: só as válidas agora (2 ou mais, nomes distintos)
+  Exploracao exploracao = 7;
+  uint32 prazo_ms = 8;              // 0 = sem prazo; venceu esperando → Escolha com atrasada = true, sem calcular
+  string papel = 9;                 // opcional: instrução curta ("Você é o parceiro do jogador...")
+  repeated Imagem imagens = 10;     // reservado (visão): ainda recusado
+}
+
+message ProbOpcao {
+  string nome = 1;
+  float p = 2;
+}
+
+message Escolha {
+  string pedido_id = 1;
+  string decisao_id = 2;            // vai no Resultado ("" quando atrasada)
+  string escolhida = 3;
+  bool explorou = 4;                // a escolhida não é a melhor: foi para aprender (exploração)
+  repeated ProbOpcao probabilidades = 5;      // final (modelo + camada aprendida), da maior para a menor
+  repeated ProbOpcao probabilidades_llm = 6;  // só o modelo, na mesma ordem
+  uint32 experiencias = 7;          // quantas experiências parecidas pesaram (efetivas, arredondadas)
+  uint32 ms_fila = 8;
+  uint32 ms_calculo = 9;
+  bool atrasada = 10;               // o prazo venceu na fila: nada foi calculado
+  string modelo = 11;               // o modelo que escolheu (o aprendizado é dele)
+  bool ajuste_manual = 12;          // v4: a pessoa ajustou à mão alguma das opções desta decisão (tela do motor)
+}
+
+message ParteRecompensa {
+  string impacto = 1;               // ex.: "matou_hostil"
+  float valor = 2;                  // ex.: 3.0 (já com a fração de crédito desta decisão)
+  string detalhe = 3;               // ex.: "creeper #77"
+}
+
+// A recompensa de uma decisão. Parciais (final = false) só aparecem no menu, como prévia; o FINAL traz o total
+// da decisão (recompensa e partes completas), aprende e fecha. Decisão sem final em 10 min é descartada.
+message Resultado {
+  string decisao_id = 1;
+  float recompensa = 2;             // parcial: a prévia até agora; final: o TOTAL da decisão
+  bool final = 3;                   // fecha e aprende
+  bool executada = 4;               // false = a escolha foi ignorada (atrasou, foi cancelada): fecha sem aprender
+  repeated ParteRecompensa partes = 5;
+  string nota = 6;
+}
+// Resultado não tem resposta; decisao_id desconhecida (ou já fechada) → Erro com pedido_id vazio (só registro).
+
+message PedidoTarefa {
+  string modelo = 1;                // vazio = o modelo padrão
+  string tarefa = 2;
+}
+
+message ResumoTarefa {
+  string modelo = 1;
+  string tarefa = 2;
+  uint64 experiencias = 3;          // decisões aprendidas (com final e executadas)
+  float recompensa_media_recente = 4; // das últimas 100 experiências
+  float exploracao_recente = 5;     // fração das últimas 100 decisões que exploraram
+  int64 ultima_atividade_unix_ms = 6;
+  uint64 decisoes = 7;              // todas as decisões registradas (inclui ignoradas e expiradas)
+  uint32 abertas = 8;               // esperando o final
+}
+
+message ListaTarefas {
+  repeated ResumoTarefa tarefas = 1;
+}
+
+message PontoCurva {
+  int64 instante_unix_ms = 1;       // começo do minuto
+  float recompensa_media = 2;
+  uint32 decisoes = 3;
+}
+
+message DecisaoRegistrada {
+  string decisao_id = 1;
+  int64 instante_unix_ms = 2;
+  string situacao = 3;
+  repeated ProbOpcao probabilidades = 4;      // final
+  repeated ProbOpcao probabilidades_llm = 5;
+  string escolhida = 6;
+  bool explorou = 7;
+  bool executada = 8;
+  float recompensa = 9;
+  repeated ParteRecompensa partes = 10;
+  string nota = 11;
+  string estado = 12;               // aberta | aprendida | ignorada | expirada
+  uint32 experiencias = 13;
+  uint32 ms_calculo = 14;
+  // v4: o porquê. `detalhe_registrado` = false: decisão de antes de o motor gravar isto (trate como "não registrado").
+  bool detalhe_registrado = 15;
+  repeated ValorOpcao valores = 16;           // na ordem do pedido
+  repeated ExperienciaParecida parecidas = 17; // as que mais pesaram, da maior para a menor (até 12)
+  uint32 parecidas_total = 18;
+  optional float valor_antes = 19;  // o valor aprendido da escolhida nesta situação, antes deste resultado
+  optional float valor_depois = 20;
+  repeated string ajustes = 21;     // os ajustes manuais que valeram, ex.: "atacar: proibida"
+}
+
+// v4: o que a tarefa aprendeu de uma opção na situação da decisão. Não é um peso treinado: é 2 × a recompensa média das
+// experiências parecidas ÷ o desvio-padrão da tarefa, limitado a ±6 (zero = neutro).
+message ValorOpcao {
+  string nome = 1;
+  optional float valor = 2;         // ausente = nenhuma experiência parecida com esta opção
+  float amostras = 3;               // Σ dos pesos das parecidas em que ela foi a escolhida
+}
+
+message ExperienciaParecida {
+  string decisao_id = 1;
+  float semelhanca = 2;             // cosseno entre as duas situações (0 a 1)
+  float peso = 3;                   // semelhança à quarta: quanto ela pesou
+  string escolhida = 4;
+  float recompensa = 5;             // positiva puxa a favor da escolhida dela; negativa, contra
+  string situacao = 6;
+}
+
+message DetalheTarefa {
+  ResumoTarefa resumo = 1;
+  repeated PontoCurva curva = 2;
+  repeated DecisaoRegistrada ultimas = 3;     // da mais nova para a mais antiga (até 200)
+}
+
+message ArquivoTarefa {
+  string modelo = 1;
+  string tarefa = 2;
+  bytes conteudo = 3;               // formato próprio do motor (só para ExportarTarefa → ImportarTarefa)
+}
+
+message NovaRecompensa {
+  string decisao_id = 1;
+  float recompensa = 2;
+  repeated ParteRecompensa partes = 3;
+}
+
+message PedidoReprocessar {
+  string modelo = 1;
+  string tarefa = 2;
+  repeated NovaRecompensa recompensas = 3;    // decisões não listadas mantêm a recompensa que tinham
+}
+
+// ─── v3: modelos online ─────────────────────────────────────────────────────────────────────────────
+//
+// Um modelo online tem o nome "provedor:modelo" (ex.: "anthropic:claude-sonnet-5-5", "openrouter:dono/modelo") e
+// vale em todo lugar onde vai um modelo (AbrirSessao, Gerar, Escolher não: o nível Escolher precisa de um modelo
+// local). "Carregar" um modelo online confere a chave e o modelo no provedor.
+
+message Consentimento {
+  bool aceito = 1;                  // aceito na versão atual do texto
+  int64 aceito_em_unix_ms = 2;      // quando (0 = nunca)
+  uint32 versao_texto = 3;          // a versão do texto que vale agora (mande-a no PedidoConsentimento)
+  string titulo = 4;
+  string texto = 5;                 // o texto do aceite, para o cliente mostrar igual (parágrafos separados por \n\n)
+  string aceito_por = 6;            // de onde veio o aceite: "painel" ou "grpc:<cliente>"
+  int64 revogado_em_unix_ms = 7;    // a última revogação (0 = nunca)
+}
+
+message ProvedorOnline {
+  string id = 1;                    // anthropic | openai | xai | nvidia | google | deepseek | minimax | zai | openrouter
+  string nome = 2;                  // ex.: "Anthropic (Claude)"
+  bool chave_configurada = 3;       // a chave em si nunca sai do motor
+  repeated string recomendados = 4; // nomes completos (provedor:modelo)
+}
+
+message EstadoOnline {
+  Consentimento consentimento = 1;
+  repeated ProvedorOnline provedores = 2;
+}
+
+message PedidoConsentimento {
+  bool aceitar = 1;                 // false = revogar
+  uint32 versao_texto = 2;          // ao aceitar: a versão do texto que o usuário leu (outra → PEDIDO_INVALIDO)
+  string origem = 3;                // quem mostrou o diálogo, ex.: "modbridge-studio" (vai para o registro)
+}
+
+// ─── v4: desempenho e depuração ─────────────────────────────────────────────────────────────────────
+
+message PedidoDesempenho {
+  int64 desde_unix_ms = 1;          // 0 = tudo o que há guardado
+  uint32 max = 2;                   // 0 = 1000 (as mais novas)
+}
+
+message MedidaPedido {
+  int64 inicio_unix_ms = 1;
+  string pedido_id = 2;
+  string origem = 3;                // painel | grpc:<cliente> | comparacao…
+  string modelo = 4;
+  string dispositivo = 5;           // cpu | gpu:0 | online
+  string provedor = 6;              // vazio = local
+  string resultado = 7;             // ok | erro | cancelada | tempo_esgotado | limite_provedor | sem_aceite
+  string motivo = 8;                // o motivo do erro (ver Erro.motivo); vazio = deu certo
+  string fim = 9;                   // fim | limite | parada | ferramenta…
+  Metricas metricas = 10;           // ausente quando o pedido falhou antes de medir
+}
+
+message ListaDesempenho {
+  repeated MedidaPedido medidas = 1; // da mais nova para a mais antiga
+}
+
+message PedidoChamadasOnline {
+  string id = 1;                    // uma só; vazio = a lista
+  string pedido_id = 2;             // só as deste pedido
+  uint32 max = 3;                   // 0 = 100
+}
+
+message TentativaOnline {
+  uint32 numero = 1;                // 1 = a primeira
+  double inicio_ms = 2;             // os instantes são ms desde o começo da chamada
+  optional double dns_ms = 3;       // duração (ausente = não houve: conexão reaproveitada)
+  optional double tcp_ms = 4;
+  optional double tls_ms = 5;
+  bool conexao_reaproveitada = 6;
+  optional double enviado_ms = 7;
+  optional double resposta_ms = 8;  // os cabeçalhos da resposta chegaram
+  double fim_ms = 9;
+  optional uint32 status_http = 10;
+  repeated Limite cabecalhos = 11;  // os da resposta, com os secretos mascarados
+  string motivo = 12;
+  string mensagem = 13;
+  optional double espera_ms = 14;   // quanto esperou antes de tentar de novo
+}
+
+message MarcoTempo {
+  string nome = 1;
+  double ms = 2;
+}
+
+message ChamadaOnline {
+  string id = 1;
+  string pedido_id = 2;
+  string sessao_id = 3;
+  string origem = 4;
+  string tipo = 5;                  // conversa | 3d | voz
+  string provedor = 6;
+  int64 inicio_unix_ms = 7;
+  string url = 8;
+  string resultado = 9;             // como em MedidaPedido
+  string motivo = 10;
+  string erro = 11;
+  MedidasOnline medidas = 12;
+  repeated TentativaOnline tentativas = 13;
+  repeated MarcoTempo linha_do_tempo = 14;
+  repeated Limite cabecalhos_pedido = 15; // os secretos vêm como "***"
+}
+
+message ListaChamadasOnline {
+  repeated ChamadaOnline chamadas = 1; // da mais nova para a mais antiga
+}
+
+// ─── v4: modelos 3D ─────────────────────────────────────────────────────────────────────────────────
+
+enum Tipo3d {
+  TIPO3D_DESCONHECIDO = 0;
+  TIPO3D_TEXTO = 1;                 // prompt → modelo
+  TIPO3D_IMAGEM = 2;                // imagem → modelo
+  TIPO3D_TEXTURA = 3;               // malha + (prompt ou imagem) → a mesma malha com textura
+  TIPO3D_OTIMIZAR = 4;              // v9: só em Tarefa3d; para pedir, use Otimizar3d
+  TIPO3D_CABELO = 5;                // só em Tarefa3d: cabelo em tiras, pedido na tela do motor
+}
+
+message Pedido3d {
+  Tipo3d tipo = 1;
+  string provedor = 2;              // tripo | meshy | fal | local
+  string modelo = 3;                // vazio = o padrão do provedor
+  string prompt = 4;
+  bytes imagem = 5;                 // PNG, JPEG ou WebP; vai recodificada, sem os metadados
+  bytes malha = 6;                  // .glb (até 60 MB por aqui, pelo limite da mensagem)
+  bool textura = 7;                 // gera textura (na texturização, sempre)
+  bool pbr = 8;                     // mapas de metal, rugosidade e normal
+  bool alta = 9;                    // qualidade melhor, mais cara
+  optional uint32 faces = 10;       // triângulos, aproximado
+  optional uint32 semente = 11;
+  repeated Vista3d vistas = 12;     // v8: várias fotos do mesmo objeto; com elas, `imagem` é ignorada
+  int32 prioridade = 13;            // v8: maior sai antes na fila deste computador
+}
+
+// v8: uma foto do objeto.
+message Vista3d {
+  bytes imagem = 1;                 // PNG, JPEG ou WebP; recodificada, sem os metadados
+  string lado = 2;                  // frente | costas | esquerda | direita; vazio = não informado
+}
+
+message Custo3d {
+  optional double creditos = 1;     // ausente = não informado
+  optional double usd = 2;
+  string origem = 3;                // tabela | estimado pelo provedor… | reservado | informado; vazio = sem custo (local)
+}
+
+message Tarefa3d {
+  string id = 1;
+  Tipo3d tipo = 2;
+  string provedor = 3;
+  string modelo = 4;
+  string prompt = 5;
+  string origem = 6;
+  string estado = 7;                // na_fila | enviando | gerando | baixando | pronta | erro | cancelada | interrompida
+  optional float progresso = 8;     // 0..1; ausente = o provedor não informa
+  string etapa = 9;
+  string erro = 10;                 // também conta o que o cancelamento fez com a cobrança
+  string motivo = 11;               // como em Erro.motivo
+  int64 criada_unix_ms = 12;
+  int64 fim_unix_ms = 13;
+  Custo3d estimativa = 14;
+  Custo3d custo = 15;               // o que o provedor disse que cobrou; ausente = não informado
+  repeated string arquivos = 16;    // os nomes para Arquivo3d
+  uint64 bytes = 17;                // tamanho do modelo.glb
+  uint64 triangulos = 18;
+  uint64 vertices = 19;
+  bool pode_aperfeicoar = 20;       // vale para Aperfeicoar3d (que precisa do TRELLIS.2 1024 instalado)
+  bool aperfeicoada = 21;           // veio de Aperfeicoar3d; o tipo continua TIPO3D_TEXTURA, para quem não conhece
+  bool pode_otimizar = 22;          // v9: vale para Otimizar3d; na versão leve, `modelo` diz quem fez a original
+  Otimizacao3d otimizacao = 23;     // v9: ausente = não é uma versão leve, ou ainda não terminou
+}
+
+// v9: o modelo vem de uma tarefa pronta (id) ou do arquivo (malha). Só modelos parados e opacos: com esqueleto,
+// animação ou transparência, a tarefa termina em erro dizendo o motivo.
+message PedidoOtimizar3d {
+  string id = 1;
+  bytes malha = 2;                  // .glb; ignorado quando há id
+  string nome = 3;                  // aparece na lista do motor; só com malha
+  string uso = 4;                   // perto (na mão) | normal | longe (ao fundo); vazio = normal
+  optional float semelhanca = 5;    // 0,9 a 0,9999; ausente = 0,995
+}
+
+message Otimizacao3d {
+  string uso = 1;
+  float semelhanca = 2;             // a pedida
+  bool alcancou = 3;                // false = não chegou na pedida nem no máximo (60 mil triângulos, ou 3/4 da original)
+  float imagem = 4;                 // 0..1: a conseguida, por fotos dos mesmos ângulos com a mesma luz
+  float contorno = 5;               // 0..1: a silhueta
+  float desvio = 6;                 // o ponto que mais saiu do lugar, em fração do maior lado do objeto
+  uint64 antes_triangulos = 7;
+  uint64 antes_bytes = 8;
+  uint32 antes_textura = 9;         // lado, em pixels
+  uint32 textura = 10;
+}
+
+message PedidoTarefas3d {
+  string id = 1;                    // vazio = todas (no Cancelar3d é obrigatório)
+}
+
+message ListaTarefas3d {
+  repeated Tarefa3d tarefas = 1;    // da mais nova para a mais antiga
+}
+
+message PedidoArquivo3d {
+  string id = 1;
+  string nome = 2;
+}
+
+message PedacoArquivo {
+  bytes dados = 1;
+  uint64 total = 2;                 // o tamanho do arquivo inteiro
+}
+
+message Modelo3d {
+  string id = 1;
+  string descricao = 2;
+  bool texto = 3;
+  bool imagem = 4;
+  bool textura = 5;
+}
+
+message Provedor3d {
+  string id = 1;
+  string nome = 2;
+  bool pronto = 3;                  // há chave configurada (nas APIs) ou o modelo está instalado (no local)
+  string aviso = 4;                 // termos e cancelamento, para mostrar à pessoa
+  repeated Modelo3d modelos = 5;
+}
+
+message Estado3d {
+  bool consentimento_aceito = 1;    // o dos modelos online (ver rpc Online)
+  repeated Provedor3d provedores = 2; // o "local" também está aqui
+}
+
+// ─── fala → texto (v5) ─────────────────────────────────────────────────────────────────────────
+
+message ModeloFala {
+  string nome = 1;                  // whisper-small | whisper-base | whisper-large-v3-turbo
+  string descricao = 2;
+  uint64 bytes = 3;                 // tamanho do download
+  bool baixado = 4;
+  bool baixando = 5;
+  uint64 bytes_baixados = 6;
+  string erro = 7;                  // o último download falhou
+  bool carregado = 8;               // está na RAM agora
+  bool recomendado = 9;
+  UsoLocal uso = 10;                // v6
+}
+
+message EstadoFala {
+  bool disponivel = 1;              // esta CPU roda (precisa de AVX2)
+  repeated ModeloFala modelos = 2;
+}
+
+message PedidoFala {
+  string modelo = 1;                // vazio = o recomendado
+}
+
+message PedidoTranscrever {
+  Audio audio = 1;
+  string modelo = 2;                // vazio = o recomendado
+  string idioma = 3;                // pt, en… | auto (detecta; mais lento e erra em trecho curto); vazio = pt
+  string vocabulario = 4;           // nomes e palavras prováveis ("Nova, baú, poção"): ajuda a escrevê-los certo
+}
+
+message Transcricao {
+  string texto = 1;
+  float confianca = 2;              // 0 a 1
+  float sem_fala = 3;               // probabilidade de o trecho não ter fala, 0 a 1
+  string idioma = 4;
+  // Por que o texto não deve ser usado (vazio = usar): vazia | sem_fala | inventada | confianca_baixa
+  string descartada = 5;
+  uint32 duracao_ms = 6;            // do áudio
+  double ms = 7;                    // que a transcrição levou (com a carga do modelo, na primeira)
+  string modelo = 8;
+}
+
+// ─── versão 6: padrões por função e voz ────────────────────────────────────────────────────────
+
+message PadraoFuncao {
+  string funcao = 1;                // texto | transcricao | voz | 3d | imagem, musica, efeito (v8) | video, movimento (v9)
+  // um modelo, ou um nível de modelo local: @automatico (o maior que cabe agora) | @baixo | @medio | @alto (em_uso diz
+  // qual foi o escolhido); vazio = nenhum
+  string modelo = 2;
+  string reserva = 3;               // usado quando o principal não está disponível; vazio = nenhuma
+  bool online = 4;                  // o principal roda num provedor externo
+  string em_uso = 5;                // o que vale agora (principal ou reserva); vazio = nenhum disponível
+}
+
+message ListaPadroes {
+  repeated PadraoFuncao padroes = 1;
+}
+
+message ModeloVoz {
+  string nome = 1;                  // local, ou provedor:modelo
+  bool online = 2;
+  bool pronto = 3;                  // baixado (local) ou com chave e aceite (online)
+  string motivo = 4;                // por que não está pronto
+  bool emocoes = 5;                 // interpreta emoções; false = a emoção é ignorada
+  UsoLocal uso = 6;                 // só nos locais
+}
+
+message VozSalva {
+  string id = 1;
+  string nome = 2;                  // ex.: "Lucy"
+  string idioma = 3;                // ex.: "pt-BR"
+  string modelo = 4;                // o modelo para o qual foi criada
+  repeated string emocoes = 5;      // as que têm referência própria
+  bool padrao = 6;
+  string genero = 7;                // masculino | feminino | outros; vazio = não informado
+  string faixa = 8;                 // adolescente | jovem | adulto | idoso; vazio = não informada
+  // v8: a procedência das gravações, como a pessoa a escreveu na tela do motor. Só leitura. Gravações com origens (ou licenças)
+  // diferentes vêm todas, sem repetir, uma por linha: o crédito e as restrições de cada uma valem ao mesmo tempo.
+  string origem = 9;                // quem gravou, ou o endereço; vazio = a voz não tem gravação
+  string licenca = 10;
+  bool autorizada = 11;             // a pessoa declarou, em TODAS as gravações, que a voz é inventada ou autorizada
+  optional bool sintetica = 12;     // true: voz sintética ou inventada; false: de alguém real; ausente = a pessoa não disse
+}
+
+message EstadoVoz {
+  repeated ModeloVoz modelos = 1;
+  repeated VozSalva vozes = 2;
+  bool disponivel = 3;              // um Falar sem escolher nada funcionaria agora
+  string motivo = 4;                // por que não
+}
+
+message PedidoFalar {
+  string texto = 1;                 // até 600 caracteres
+  string voz = 2;                   // id de VozSalva; vazio = a padrão
+  string emocao = 3;                // neutra | alegre | sussurro | raiva | medo | triste | surpresa; vazio = neutra
+  float intensidade = 4;            // 0..1; 0 = o padrão, contido (0,4)
+  string modelo = 5;                // vazio = o padrão da função voz; aceita um nível (@automatico…)
+}
+
+message PedacoVoz {
+  uint32 taxa_hz = 1;               // só no primeiro
+  bytes pcm = 2;                    // PCM 16 bits, mono, little-endian
+  bool fim = 3;
+  string modelo = 4;                // no primeiro: o que falou de fato (pode ser a reserva)
+  bool do_cache = 5;                // no primeiro: repetição guardada na memória
+  uint32 duracao_ms = 6;            // no último
+}
+
+// ─── v7: imagens ──────────────────────────────────────────────────────────────────────────────────
+
+message ModeloImagem {
+  string id = 1;
+  string nome = 2;
+  string descricao = 3;
+  bool pronto = 4;                  // baixado
+  bool texto = 5;                   // gera só de texto
+  bool forca = 6;                   // parte de uma imagem (modo "imagem")
+  uint32 referencias = 7;           // quantas imagens aceita no modo "referencia"; 0 = nenhuma
+  bool negativo = 8;                // usa prompt negativo
+  uint32 passos = 9;                // o padrão
+  float guia = 10;                  // o padrão
+  uint32 largura = 11;              // o padrão
+  uint32 altura = 12;
+  uint32 multiplo = 13;             // largura e altura são arredondadas para um múltiplo disto
+  string positivo_sugerido = 14;    // para pôr antes do texto (Pony); o motor NÃO põe sozinho
+  string negativo_sugerido = 15;
+  string licenca = 16;              // em uma linha, para mostrar
+  UsoLocal uso = 17;
+}
+
+message ListaModelosImagem {
+  repeated ModeloImagem modelos = 1;
+}
+
+message PedidoImagem {
+  string modelo = 1;                // vazio = o primeiro baixado que faz o que se pede
+  // texto | imagem (img2img, com força) | referencia (edição) | recorte (v8: tira o fundo da única imagem de `imagens` e
+  // devolve PNG com transparência; os outros campos são ignorados); vazio = texto
+  string modo = 2;
+  string positivo = 3;
+  string negativo = 4;              // recusado nos modelos que não usam
+  repeated bytes imagens = 5;       // PNG, JPEG ou WebP; recodificadas, sem os metadados
+  uint32 largura = 6;               // 0 = o padrão do modelo, aqui e nos campos abaixo
+  uint32 altura = 7;
+  uint32 passos = 8;
+  float guia = 9;
+  float forca = 10;                 // 0..1, só no modo "imagem": perto de 0 quase não muda; 0 = a do modelo
+  optional uint32 semente = 11;     // ausente = sorteada (e devolvida na tarefa)
+  uint32 quantidade = 12;           // 1 a 8; a imagem N usa semente + N - 1
+  int32 prioridade = 13;            // v8: maior sai antes na fila
+}
+
+message TarefaImagem {
+  string id = 1;
+  string modelo = 2;
+  string modo = 3;
+  string positivo = 4;
+  string negativo = 5;
+  uint32 largura = 6;
+  uint32 altura = 7;
+  uint32 passos = 8;
+  float guia = 9;
+  float forca = 10;
+  uint32 semente = 11;
+  uint32 quantidade = 12;
+  string origem = 13;
+  string estado = 14;               // na_fila | gerando | pronta | erro | cancelada | interrompida
+  float progresso = 15;             // 0..1
+  string etapa = 16;
+  string erro = 17;
+  string motivo = 18;               // como em Erro.motivo
+  int64 criada_unix_ms = 19;
+  int64 fim_unix_ms = 20;
+  repeated string imagens = 21;     // os nomes para ArquivoImagem
+}
+
+message PedidoTarefasImagem {
+  string id = 1;                    // vazio = todas (no CancelarImagem é obrigatório)
+}
+
+message ListaTarefasImagem {
+  repeated TarefaImagem tarefas = 1; // da mais nova para a mais antiga
+}
+
+message PedidoArquivoImagem {
+  string id = 1;
+  string nome = 2;
+}
+
+// ─── v8: baixar modelos ───────────────────────────────────────────────────────────────────────────
+
+message PedidoBaixaveis {
+  string funcao = 1;                // texto | transcricao | voz | 3d | imagem | musica | efeito | video, movimento (v9); vazio = todas
+}
+
+message PedidoBaixavel {
+  string funcao = 1;
+  string id = 2;
+}
+
+message PedidoBaixar {
+  string funcao = 1;
+  string id = 2;                    // Baixavel.id
+  string licenca_aceita = 3;        // a versao_licenca que a pessoa leu e aceitou; vazio = não aceitou
+  string origem = 4;                // quem mostrou a licença, ex.: "evengia-editor" (vai para o registro)
+}
+
+message Baixavel {
+  string funcao = 1;
+  string id = 2;
+  string nome = 3;
+  string descricao = 4;
+  uint64 bytes = 5;                 // tamanho do download
+  string estado = 6;                // ausente | na_fila | baixando | conferindo | pronto | erro | cancelado
+  uint64 bytes_baixados = 7;
+  string erro = 8;
+  string motivo = 9;                // como em Erro.motivo
+  string licenca = 10;              // em uma linha
+  string licenca_url = 11;
+  string versao_licenca = 12;       // muda quando o texto muda; vazio = não pede aceite
+  bool licenca_ja_aceita = 13;
+  string uso_comercial = 14;        // livre | com_limite | proibido | desconhecido
+  string restricao = 15;            // o limite, em uma frase; vazio = nenhum
+  UsoLocal uso = 16;
+  bool recomendado = 17;
+  // v9: o que o modelo faz, uma ou mais: texto | visao | audicao | imagem | voz | musica | efeito | 3d | video |
+  // video_edicao | video_troca | movimento. `funcao` continua sendo a principal
+  repeated string habilidades = 18;
+  string origem = 19;               // v9: catalogo | huggingface | local (apontado, os arquivos são da pessoa)
+  string formato = 20;              // v9: o formato em uso, ex.: "bf16", "q8", "q6"
+  repeated string formatos = 21;    // v9: os que dá para escolher
+}
+
+message ListaBaixaveis {
+  repeated Baixavel modelos = 1;
+  uint64 disco_livre = 2;           // no disco onde os modelos ficam
+}
+
+// ─── v8: reserva de memória ───────────────────────────────────────────────────────────────────────
+
+message PedidoReserva {
+  string cliente = 1;               // nome do programa, ex.: "evengia-runtime"
+  string placa = 2;                 // nome da placa, como em Placa.nome; vazio = a que o motor usaria primeiro
+  uint64 bytes_vram = 3;
+  uint64 bytes_ram = 4;
+}
+
+message EstadoReserva {
+  bool atendida = 1;                // a memória pedida já está livre
+  uint64 vram_livre = 2;
+  uint64 ram_livre = 3;
+  string esperando = 4;             // o que falta liberar; vazio = nada
+}
+
+// ─── v8: música e efeitos ─────────────────────────────────────────────────────────────────────────
+
+message ModeloSom {
+  string id = 1;
+  string nome = 2;
+  string descricao = 3;
+  bool pronto = 4;                  // baixado
+  bool musica = 5;
+  bool efeito = 6;
+  bool letra = 7;                   // canta a letra dada
+  bool repetir = 8;                 // faz trechos que emendam o fim no começo
+  float segundos_max = 9;
+  string licenca = 10;              // em uma linha, para mostrar
+  UsoLocal uso = 11;
+}
+
+message ListaModelosSom {
+  repeated ModeloSom modelos = 1;
+}
+
+message PedidoSom {
+  string modelo = 1;                // vazio = o padrão da função
+  string tipo = 2;                  // musica | efeito
+  string prompt = 3;                // estilo, instrumentos, clima; ou o som pedido
+  string letra = 4;                 // só musica; vazio = instrumental
+  float segundos = 5;               // 0 = o padrão do modelo
+  uint32 bpm = 6;                   // só musica; 0 = livre
+  string tom = 7;                   // só musica, ex.: "Am"; vazio = livre
+  bool repetir = 8;                 // emenda o fim no começo
+  optional uint32 semente = 9;      // ausente = sorteada (e devolvida na tarefa)
+  uint32 quantidade = 10;           // 1 a 8; o som N usa semente + N - 1
+  int32 prioridade = 11;
+}
+
+message TarefaSom {
+  string id = 1;
+  string modelo = 2;
+  string tipo = 3;
+  string prompt = 4;
+  float segundos = 5;
+  uint32 semente = 6;
+  string origem = 7;
+  string estado = 8;                // na_fila | gerando | pronta | erro | cancelada | interrompida
+  float progresso = 9;              // 0..1
+  string etapa = 10;
+  string erro = 11;
+  string motivo = 12;               // como em Erro.motivo
+  int64 criada_unix_ms = 13;
+  int64 fim_unix_ms = 14;
+  repeated string arquivos = 15;    // os nomes para ArquivoSom: WAV PCM 16 bits
+  uint32 taxa_hz = 16;
+  uint32 canais = 17;
+}
+
+message PedidoTarefasSom {
+  string id = 1;                    // vazio = todas (no CancelarSom é obrigatório)
+}
+
+message ListaTarefasSom {
+  repeated TarefaSom tarefas = 1;   // da mais nova para a mais antiga
+}
+
+message PedidoArquivoSom {
+  string id = 1;
+  string nome = 2;
+}
+
+// ─── v9: vídeo ────────────────────────────────────────────────────────────────────────────────────
+
+message ModeloVideo {
+  string id = 1;
+  string nome = 2;
+  string descricao = 3;
+  bool pronto = 4;                  // baixado
+  repeated string modos = 5;        // os de PedidoVideo.modo que ele faz
+  bool negativo = 6;
+  uint32 passos = 7;                // o padrão
+  float guia = 8;                   // o padrão
+  uint32 largura = 9;               // o padrão
+  uint32 altura = 10;
+  uint32 multiplo = 11;             // largura e altura são arredondadas para um múltiplo disto
+  uint32 quadros = 12;              // o padrão
+  uint32 quadros_max = 13;          // por trecho; vídeo de entrada maior é feito em trechos
+  uint32 fps = 14;
+  bool som = 15;                    // gera som junto
+  string licenca = 16;              // em uma linha, para mostrar
+  UsoLocal uso = 17;
+}
+
+message ListaModelosVideo {
+  repeated ModeloVideo modelos = 1;
+}
+
+message PedidoVideo {
+  string modelo = 1;                // vazio = o padrão da função
+  // texto | imagem (parte da imagem 1; com a 2, ela é o último quadro) | editar (muda o vídeo pelo texto) |
+  // trocar_pessoa (a pessoa do vídeo vira a da imagem 1; o resto do vídeo fica) | continuar (o vídeo e mais `mais_s`
+  // segundos a partir do último quadro) | aumentar_quadros (o mesmo vídeo com `fps` quadros por segundo, sem texto);
+  // vazio = texto
+  string modo = 2;
+  string positivo = 3;
+  string negativo = 4;
+  repeated bytes imagens = 5;       // PNG, JPEG ou WebP; recodificadas, sem os metadados
+  bytes video = 6;                  // MP4 ou WebM, até 60 MB
+  string video_caminho = 7;         // ou o arquivo neste computador, sem esse limite
+  float inicio_s = 8;               // o trecho do vídeo de entrada
+  float duracao_s = 9;              // 0 = até o fim, ou o padrão do modelo quando não há vídeo
+  uint32 largura = 10;              // 0 = o padrão do modelo, aqui e nos campos abaixo
+  uint32 altura = 11;
+  uint32 fps = 12;
+  uint32 passos = 13;
+  float guia = 14;
+  float forca = 15;                 // só em "editar": 0..1, quanto se afasta do original; 0 = a do modelo
+  optional uint32 semente = 16;     // ausente = sorteada (e devolvida na tarefa)
+  Ponto2 pessoa = 17;               // só em "trocar_pessoa": um ponto sobre quem trocar, no início do trecho; ausente = a maior
+  bool manter_som = 18;             // copia o som do vídeo de entrada
+  // A pessoa declarou que quem aparece no vídeo e na imagem é personagem inventado ou autorizou. Obrigatório em
+  // "trocar_pessoa". Quem chama só manda depois de PERGUNTAR a uma pessoa; um agente de IA não pode declarar por ela.
+  bool autorizado = 19;
+  int32 prioridade = 20;
+  float mais_s = 21;                // só em "continuar": quantos segundos acrescentar, até 60; 0 = o padrão do modelo
+}
+
+message Ponto2 {
+  float x = 1;                      // 0..1, da esquerda para a direita
+  float y = 2;                      // 0..1, de cima para baixo
+}
+
+message TarefaVideo {
+  string id = 1;
+  string modelo = 2;
+  string modo = 3;
+  string positivo = 4;
+  string negativo = 5;
+  uint32 largura = 6;
+  uint32 altura = 7;
+  uint32 fps = 8;
+  float duracao_s = 9;
+  uint32 semente = 10;
+  string origem = 11;
+  string estado = 12;               // na_fila | gerando | pronta | erro | cancelada | interrompida
+  float progresso = 13;             // 0..1
+  string etapa = 14;
+  string erro = 15;
+  string motivo = 16;               // como em Erro.motivo
+  int64 criada_unix_ms = 17;
+  int64 fim_unix_ms = 18;
+  repeated string arquivos = 19;    // os nomes para ArquivoVideo: "video.mp4" e "capa.jpg"
+}
+
+message PedidoTarefasVideo {
+  string id = 1;                    // vazio = todas (no CancelarVideo é obrigatório)
+}
+
+message ListaTarefasVideo {
+  repeated TarefaVideo tarefas = 1; // da mais nova para a mais antiga
+}
+
+message PedidoArquivoVideo {
+  string id = 1;
+  string nome = 2;
+}
+
+// ─── v9: movimento ────────────────────────────────────────────────────────────────────────────────
+
+message ModeloMovimento {
+  string id = 1;
+  string nome = 2;
+  string descricao = 3;
+  bool pronto = 4;                  // baixado
+  bool maos = 5;                    // acompanha os dedos
+  bool varias_pessoas = 6;
+  float segundos_max = 7;           // por trecho contínuo
+  string licenca = 8;               // em uma linha, para mostrar
+  UsoLocal uso = 9;
+}
+
+message ListaModelosMovimento {
+  repeated ModeloMovimento modelos = 1;
+}
+
+message PedidoMovimento {
+  string modelo = 1;                // vazio = o padrão da função
+  bytes video = 2;                  // MP4 ou WebM, até 60 MB
+  string video_caminho = 3;         // ou o arquivo neste computador, sem esse limite
+  float inicio_s = 4;
+  float duracao_s = 5;              // 0 = até o fim
+  uint32 fps = 6;                   // da animação; 0 = 30
+  Ponto2 pessoa = 7;                // um ponto sobre quem seguir, no início do trecho; ausente = a maior
+  bool no_lugar = 8;                // tira o deslocamento: o personagem anda sem sair do lugar
+  bool pes_no_chao = 9;             // corrige pé que escorrega ou afunda
+  float suavizar = 10;              // 0..1
+  bool repetir = 11;                // emenda o fim no começo
+  string nome = 12;                 // da animação no Blender; vazio = o nome do arquivo
+  int32 prioridade = 13;
+}
+
+message TarefaMovimento {
+  string id = 1;
+  string modelo = 2;
+  string nome = 3;
+  uint32 fps = 4;
+  uint32 quadros = 5;
+  string origem = 6;
+  string estado = 7;                // na_fila | gerando | pronta | erro | cancelada | interrompida
+  float progresso = 8;              // 0..1
+  string etapa = 9;
+  string erro = 10;
+  string motivo = 11;               // como em Erro.motivo
+  int64 criada_unix_ms = 12;
+  int64 fim_unix_ms = 13;
+  float confianca = 14;             // 0..1, média; baixa = pessoa cortada, longe ou escondida
+  repeated string arquivos = 15;    // os nomes para ArquivoMovimento: "movimento.glb", "movimento.bvh" e "capa.jpg"
+}
+
+message PedidoTarefasMovimento {
+  string id = 1;                    // vazio = todas (no CancelarMovimento é obrigatório)
+}
+
+message ListaTarefasMovimento {
+  repeated TarefaMovimento tarefas = 1; // da mais nova para a mais antiga
+}
+
+message PedidoArquivoMovimento {
+  string id = 1;
+  string nome = 2;
+}

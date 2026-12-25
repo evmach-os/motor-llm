@@ -1,0 +1,21 @@
+name: Problema
+description: Algo não funciona como deveria
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Não envie chaves de API, tokens nem dados pessoais. Falha de segurança: use Security › Report a vulnerability."
+  - type: input
+    attributes: { label: "Versão do motor-llm" }
+    validations: { required: true }
+  - type: input
+    attributes: { label: "Onde acontece", description: "tela, modelo (local ou online), placa de vídeo" }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: "O que aconteceu, e o que você esperava" }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: "Passos para repetir" }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: "Mensagem de erro ou trecho do registro", render: text }

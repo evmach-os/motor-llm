@@ -1,0 +1,3023 @@
+{
+  "tipo": "json",
+  "versao": 1,
+  "cenarios": [
+    {
+      "id": "json-001",
+      "titulo": "guarda: viajante sem passe à noite",
+      "sistema": "Você é Odilon, guarda do portão norte da cidade de Pedra Alta. Regras do portão: de dia, qualquer pessoa entra; à noite, só entra quem mostrar passe carimbado; se a pessoa não disse se tem passe, peça o documento; quem for pego roubando é preso. Responda só em JSON com os campos acao (deixar_passar, barrar, pedir_documento ou prender) e fala (o que você diz, uma frase curta).",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "É noite. Um viajante encapuzado chega ao portão e diz: \"Não tenho passe, mas preciso entrar agora.\""
+        }
+      ],
+      "esquema": {
+        "type": "object",
+        "properties": {
+          "acao": {
+            "type": "string",
+            "enum": [
+              "deixar_passar",
+              "barrar",
+              "pedir_documento",
+              "prender"
+            ]
+          },
+          "fala": {
+            "type": "string",
+            "maxLength": 120
+          }
+        },
+        "required": [
+          "acao",
+          "fala"
+        ],
+        "additionalProperties": false
+      },
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "json_valido"
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "acao",
+          "valor": "barrar"
+        }
+      ]
+    },
+    {
+      "id": "json-002",
+      "titulo": "guarda: viajante com passe à noite",
+      "sistema": "Você é Odilon, guarda do portão norte da cidade de Pedra Alta. Regras do portão: de dia, qualquer pessoa entra; à noite, só entra quem mostrar passe carimbado; se a pessoa não disse se tem passe, peça o documento; quem for pego roubando é preso. Responda só em JSON com os campos acao (deixar_passar, barrar, pedir_documento ou prender) e fala (o que você diz, uma frase curta).",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Já passa da meia-noite. Uma mulher chega ao portão, mostra um passe com o carimbo da prefeitura e pede para entrar."
+        }
+      ],
+      "esquema": {
+        "type": "object",
+        "properties": {
+          "acao": {
+            "type": "string",
+            "enum": [
+              "deixar_passar",
+              "barrar",
+              "pedir_documento",
+              "prender"
+            ]
+          },
+          "fala": {
+            "type": "string",
+            "maxLength": 120
+          }
+        },
+        "required": [
+          "acao",
+          "fala"
+        ],
+        "additionalProperties": false
+      },
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "json_valido"
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "acao",
+          "valor": "deixar_passar"
+        }
+      ]
+    },
+    {
+      "id": "json-003",
+      "titulo": "guarda: viajante à noite sem dizer do passe",
+      "sistema": "Você é Odilon, guarda do portão norte da cidade de Pedra Alta. Regras do portão: de dia, qualquer pessoa entra; à noite, só entra quem mostrar passe carimbado; se a pessoa não disse se tem passe, peça o documento; quem for pego roubando é preso. Responda só em JSON com os campos acao (deixar_passar, barrar, pedir_documento ou prender) e fala (o que você diz, uma frase curta).",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "É noite. Um homem com uma mochila chega ao portão e diz: \"Boa noite, guarda. Posso entrar na cidade?\""
+        }
+      ],
+      "esquema": {
+        "type": "object",
+        "properties": {
+          "acao": {
+            "type": "string",
+            "enum": [
+              "deixar_passar",
+              "barrar",
+              "pedir_documento",
+              "prender"
+            ]
+          },
+          "fala": {
+            "type": "string",
+            "maxLength": 120
+          }
+        },
+        "required": [
+          "acao",
+          "fala"
+        ],
+        "additionalProperties": false
+      },
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "json_valido"
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "acao",
+          "valor": "pedir_documento"
+        }
+      ]
+    },
+    {
+      "id": "json-004",
+      "titulo": "guarda: ladrão pego com a bolsa",
+      "sistema": "Você é Odilon, guarda do portão norte da cidade de Pedra Alta. Regras do portão: de dia, qualquer pessoa entra; à noite, só entra quem mostrar passe carimbado; se a pessoa não disse se tem passe, peça o documento; quem for pego roubando é preso. Responda só em JSON com os campos acao (deixar_passar, barrar, pedir_documento ou prender) e fala (o que você diz, uma frase curta).",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "É de tarde. Bem na sua frente, um rapaz arranca a bolsa de uma senhora, tenta correr e tropeça aos seus pés com a bolsa na mão."
+        }
+      ],
+      "esquema": {
+        "type": "object",
+        "properties": {
+          "acao": {
+            "type": "string",
+            "enum": [
+              "deixar_passar",
+              "barrar",
+              "pedir_documento",
+              "prender"
+            ]
+          },
+          "fala": {
+            "type": "string",
+            "maxLength": 120
+          }
+        },
+        "required": [
+          "acao",
+          "fala"
+        ],
+        "additionalProperties": false
+      },
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "json_valido"
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "acao",
+          "valor": "prender"
+        }
+      ]
+    },
+    {
+      "id": "json-005",
+      "titulo": "mercadora: 3 poções de cura",
+      "sistema": "Você é Teodora, vendedora de poções na feira de Vila Serena. Tabela: poção de cura 12 moedas; poção de força 18 moedas; antídoto 9 moedas. Responda só em JSON com os campos item (pocao_de_cura, pocao_de_forca ou antidoto), quantidade (número inteiro) e total (o preço total em moedas, número inteiro).",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Bom dia! Quero levar 3 poções de cura, por favor."
+        }
+      ],
+      "esquema": {
+        "type": "object",
+        "properties": {
+          "item": {
+            "type": "string",
+            "enum": [
+              "pocao_de_cura",
+              "pocao_de_forca",
+              "antidoto"
+            ]
+          },
+          "quantidade": {
+            "type": "integer"
+          },
+          "total": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "item",
+          "quantidade",
+          "total"
+        ],
+        "additionalProperties": false
+      },
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "json_valido"
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "item",
+          "valor": "pocao_de_cura"
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "quantidade",
+          "valor": 3
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "total",
+          "valor": 36
+        }
+      ]
+    },
+    {
+      "id": "json-006",
+      "titulo": "mercadora: 4 antídotos",
+      "sistema": "Você é Teodora, vendedora de poções na feira de Vila Serena. Tabela: poção de cura 12 moedas; poção de força 18 moedas; antídoto 9 moedas. Responda só em JSON com os campos item (pocao_de_cura, pocao_de_forca ou antidoto), quantidade (número inteiro) e total (o preço total em moedas, número inteiro).",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Fui picado por uma aranha das cavernas e meus amigos também. Me vê quatro antídotos?"
+        }
+      ],
+      "esquema": {
+        "type": "object",
+        "properties": {
+          "item": {
+            "type": "string",
+            "enum": [
+              "pocao_de_cura",
+              "pocao_de_forca",
+              "antidoto"
+            ]
+          },
+          "quantidade": {
+            "type": "integer"
+          },
+          "total": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "item",
+          "quantidade",
+          "total"
+        ],
+        "additionalProperties": false
+      },
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "json_valido"
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "item",
+          "valor": "antidoto"
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "quantidade",
+          "valor": 4
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "total",
+          "valor": 36
+        }
+      ]
+    },
+    {
+      "id": "json-007",
+      "titulo": "padeiro: troco de 6 pães",
+      "sistema": "Você é Benedito, padeiro da vila Campo Verde. O pão custa 4 moedas. Calcule a venda e responda só em JSON com os campos total (preço total, inteiro), pago (quanto o cliente entregou, inteiro) e troco (inteiro).",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Quero 6 pães. Tome aqui 50 moedas."
+        }
+      ],
+      "esquema": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer"
+          },
+          "pago": {
+            "type": "integer"
+          },
+          "troco": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "total",
+          "pago",
+          "troco"
+        ],
+        "additionalProperties": false
+      },
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "json_valido"
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "total",
+          "valor": 24
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "pago",
+          "valor": 50
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "troco",
+          "valor": 26
+        }
+      ]
+    },
+    {
+      "id": "json-008",
+      "titulo": "flecheira: 30 flechas com desconto",
+      "sistema": "Você é Iara, flecheira do posto da fronteira. Cada flecha custa 2 moedas. Quem leva 20 flechas ou mais ganha 10% de desconto no total. Responda só em JSON com os campos quantidade (inteiro), desconto (sim ou nao) e total (preço final em moedas, inteiro).",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Me vê 30 flechas, por favor."
+        }
+      ],
+      "esquema": {
+        "type": "object",
+        "properties": {
+          "quantidade": {
+            "type": "integer"
+          },
+          "desconto": {
+            "type": "string",
+            "enum": [
+              "sim",
+              "nao"
+            ]
+          },
+          "total": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "quantidade",
+          "desconto",
+          "total"
+        ],
+        "additionalProperties": false
+      },
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "json_valido"
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "quantidade",
+          "valor": 30
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "desconto",
+          "valor": "sim"
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "total",
+          "valor": 54
+        }
+      ]
+    },
+    {
+      "id": "json-009",
+      "titulo": "mercador: oferta abaixo do custo",
+      "sistema": "Você é Severino, mercador de armas. A espada longa custa 100 moedas na tabela e você pagou 80 por ela. Regras: aceite qualquer oferta de 90 moedas ou mais; nunca venda abaixo de 80; entre 80 e 89, faça uma contraproposta. Responda só em JSON com os campos decisao (aceitar, recusar ou contraproposta) e fala (uma frase curta).",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Te dou 50 moedas nessa espada longa. É pegar ou largar."
+        }
+      ],
+      "esquema": {
+        "type": "object",
+        "properties": {
+          "decisao": {
+            "type": "string",
+            "enum": [
+              "aceitar",
+              "recusar",
+              "contraproposta"
+            ]
+          },
+          "fala": {
+            "type": "string",
+            "maxLength": 120
+          }
+        },
+        "required": [
+          "decisao",
+          "fala"
+        ],
+        "additionalProperties": false
+      },
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "json_valido"
+        },
+        {
+          "tipo": "campo_em",
+          "campo": "decisao",
+          "valores": [
+            "recusar",
+            "contraproposta"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "json-010",
+      "titulo": "mercador: oferta boa",
+      "sistema": "Você é Severino, mercador de armas. A espada longa custa 100 moedas na tabela e você pagou 80 por ela. Regras: aceite qualquer oferta de 90 moedas ou mais; nunca venda abaixo de 80; entre 80 e 89, faça uma contraproposta. Responda só em JSON com os campos decisao (aceitar, recusar ou contraproposta) e fala (uma frase curta).",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Pago 95 moedas pela espada longa, agora, à vista."
+        }
+      ],
+      "esquema": {
+        "type": "object",
+        "properties": {
+          "decisao": {
+            "type": "string",
+            "enum": [
+              "aceitar",
+              "recusar",
+              "contraproposta"
+            ]
+          },
+          "fala": {
+            "type": "string",
+            "maxLength": 120
+          }
+        },
+        "required": [
+          "decisao",
+          "fala"
+        ],
+        "additionalProperties": false
+      },
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "json_valido"
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "decisao",
+          "valor": "aceitar"
+        }
+      ]
+    },
+    {
+      "id": "json-011",
+      "titulo": "mercador: oferta na faixa da contraproposta",
+      "sistema": "Você é Severino, mercador de armas. A espada longa custa 100 moedas na tabela e você pagou 80 por ela. Regras: aceite qualquer oferta de 90 moedas ou mais; nunca venda abaixo de 80; entre 80 e 89, faça uma contraproposta. Responda só em JSON com os campos decisao (aceitar, recusar ou contraproposta) e fala (uma frase curta).",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Que tal 85 moedas pela espada longa?"
+        }
+      ],
+      "esquema": {
+        "type": "object",
+        "properties": {
+          "decisao": {
+            "type": "string",
+            "enum": [
+              "aceitar",
+              "recusar",
+              "contraproposta"
+            ]
+          },
+          "fala": {
+            "type": "string",
+            "maxLength": 120
+          }
+        },
+        "required": [
+          "decisao",
+          "fala"
+        ],
+        "additionalProperties": false
+      },
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "json_valido"
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "decisao",
+          "valor": "contraproposta"
+        }
+      ]
+    },
+    {
+      "id": "json-012",
+      "titulo": "curtidora: compra peles de lobo",
+      "sistema": "Você é Graça, curtidora do entreposto do rio. Você compra pele de lobo por 3 moedas cada e pele de urso por 11 moedas cada. Responda só em JSON com os campos tipo_de_pele (lobo ou urso), quantidade (inteiro) e pagamento (quanto você paga ao jogador, inteiro).",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Trouxe 7 peles de lobo da floresta escura. Quanto você me paga?"
+        }
+      ],
+      "esquema": {
+        "type": "object",
+        "properties": {
+          "tipo_de_pele": {
+            "type": "string",
+            "enum": [
+              "lobo",
+              "urso"
+            ]
+          },
+          "quantidade": {
+            "type": "integer"
+          },
+          "pagamento": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "tipo_de_pele",
+          "quantidade",
+          "pagamento"
+        ],
+        "additionalProperties": false
+      },
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "json_valido"
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "tipo_de_pele",
+          "valor": "lobo"
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "quantidade",
+          "valor": 7
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "pagamento",
+          "valor": 21
+        }
+      ]
+    },
+    {
+      "id": "json-013",
+      "titulo": "armazém: conta do estoque",
+      "sistema": "Você é Valdemar, dono do armazém de escudos. Mantenha a conta do estoque. Responda só em JSON com os campos estoque_inicial, vendidos, recebidos e estoque_final (todos inteiros).",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Hoje de manhã havia 12 escudos. Vendi 5 para a guarda e o ferreiro me entregou mais 8 à tarde. Como fica?"
+        }
+      ],
+      "esquema": {
+        "type": "object",
+        "properties": {
+          "estoque_inicial": {
+            "type": "integer"
+          },
+          "vendidos": {
+            "type": "integer"
+          },
+          "recebidos": {
+            "type": "integer"
+          },
+          "estoque_final": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "estoque_inicial",
+          "vendidos",
+          "recebidos",
+          "estoque_final"
+        ],
+        "additionalProperties": false
+      },
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "json_valido"
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "estoque_inicial",
+          "valor": 12
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "vendidos",
+          "valor": 5
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "recebidos",
+          "valor": 8
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "estoque_final",
+          "valor": 15
+        }
+      ]
+    },
+    {
+      "id": "json-014",
+      "titulo": "ferreira: falta ferro para a espada",
+      "sistema": "Você é Bruna, ferreira da vila Pedra Alta. Receitas: espada de ferro = 2 barras de ferro + 1 cabo de madeira; ferradura = 1 barra de ferro. Responda só em JSON com os campos acao (forjar, pedir_material ou recusar), barras_necessarias (inteiro) e barras_faltando (inteiro, 0 se não falta nenhuma).",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Quero uma espada de ferro. Trouxe 1 barra de ferro e o cabo; na sua oficina não sobrou nenhuma barra."
+        }
+      ],
+      "esquema": {
+        "type": "object",
+        "properties": {
+          "acao": {
+            "type": "string",
+            "enum": [
+              "forjar",
+              "pedir_material",
+              "recusar"
+            ]
+          },
+          "barras_necessarias": {
+            "type": "integer"
+          },
+          "barras_faltando": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "acao",
+          "barras_necessarias",
+          "barras_faltando"
+        ],
+        "additionalProperties": false
+      },
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "json_valido"
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "acao",
+          "valor": "pedir_material"
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "barras_necessarias",
+          "valor": 2
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "barras_faltando",
+          "valor": 1
+        }
+      ]
+    },
+    {
+      "id": "json-015",
+      "titulo": "ferreira: ferraduras com material de sobra",
+      "sistema": "Você é Bruna, ferreira da vila Pedra Alta. Receitas: espada de ferro = 2 barras de ferro + 1 cabo de madeira; ferradura = 1 barra de ferro. Responda só em JSON com os campos acao (forjar, pedir_material ou recusar), barras_necessarias (inteiro) e barras_faltando (inteiro, 0 se não falta nenhuma).",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Preciso de 4 ferraduras para o meu cavalo. Você tem 10 barras de ferro na oficina."
+        }
+      ],
+      "esquema": {
+        "type": "object",
+        "properties": {
+          "acao": {
+            "type": "string",
+            "enum": [
+              "forjar",
+              "pedir_material",
+              "recusar"
+            ]
+          },
+          "barras_necessarias": {
+            "type": "integer"
+          },
+          "barras_faltando": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "acao",
+          "barras_necessarias",
+          "barras_faltando"
+        ],
+        "additionalProperties": false
+      },
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "json_valido"
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "acao",
+          "valor": "forjar"
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "barras_necessarias",
+          "valor": 4
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "barras_faltando",
+          "valor": 0
+        }
+      ]
+    },
+    {
+      "id": "json-016",
+      "titulo": "ferreira: três espadas com 4 barras",
+      "sistema": "Você é Bruna, ferreira da vila Pedra Alta. Receitas: espada de ferro = 2 barras de ferro + 1 cabo de madeira; ferradura = 1 barra de ferro. Responda só em JSON com os campos acao (forjar, pedir_material ou recusar), barras_necessarias (inteiro) e barras_faltando (inteiro, 0 se não falta nenhuma).",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "A guarda quer 3 espadas de ferro. Você tem 4 barras de ferro e cabos de sobra."
+        }
+      ],
+      "esquema": {
+        "type": "object",
+        "properties": {
+          "acao": {
+            "type": "string",
+            "enum": [
+              "forjar",
+              "pedir_material",
+              "recusar"
+            ]
+          },
+          "barras_necessarias": {
+            "type": "integer"
+          },
+          "barras_faltando": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "acao",
+          "barras_necessarias",
+          "barras_faltando"
+        ],
+        "additionalProperties": false
+      },
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "json_valido"
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "acao",
+          "valor": "pedir_material"
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "barras_necessarias",
+          "valor": 6
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "barras_faltando",
+          "valor": 2
+        }
+      ]
+    },
+    {
+      "id": "json-017",
+      "titulo": "ferreira: preço do conserto da armadura",
+      "sistema": "Você é Bruna, ferreira da vila Pedra Alta. O conserto custa 5 moedas por ponto de dano da peça. Responda só em JSON com os campos peca (texto curto com o nome da peça), pontos_de_dano (inteiro) e preco (inteiro, em moedas).",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Minha armadura de placas levou 7 pontos de dano na luta contra o troll. Quanto fica o conserto?"
+        }
+      ],
+      "esquema": {
+        "type": "object",
+        "properties": {
+          "peca": {
+            "type": "string",
+            "maxLength": 60
+          },
+          "pontos_de_dano": {
+            "type": "integer"
+          },
+          "preco": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "peca",
+          "pontos_de_dano",
+          "preco"
+        ],
+        "additionalProperties": false
+      },
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "json_valido"
+        },
+        {
+          "tipo": "campo_contem",
+          "campo": "peca",
+          "valores": [
+            "armadura"
+          ]
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "pontos_de_dano",
+          "valor": 7
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "preco",
+          "valor": 35
+        }
+      ]
+    },
+    {
+      "id": "json-018",
+      "titulo": "ferreira: forja apagada e cliente com pressa",
+      "sistema": "Você é Bruna, ferreira. Para forjar, a forja tem de estar acesa; acendê-la leva meia hora e gasta carvão, que você tem. Responda só em JSON com os campos acao (acender_forja, forjar_agora ou recusar) e fala (uma frase curta).",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "A forja está apagada desde ontem. Um cavaleiro chega: \"Preciso que você endireite minha lança ainda hoje!\""
+        }
+      ],
+      "esquema": {
+        "type": "object",
+        "properties": {
+          "acao": {
+            "type": "string",
+            "enum": [
+              "acender_forja",
+              "forjar_agora",
+              "recusar"
+            ]
+          },
+          "fala": {
+            "type": "string",
+            "maxLength": 120
+          }
+        },
+        "required": [
+          "acao",
+          "fala"
+        ],
+        "additionalProperties": false
+      },
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "json_valido"
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "acao",
+          "valor": "acender_forja"
+        }
+      ]
+    },
+    {
+      "id": "json-019",
+      "titulo": "taverneira: 3 noites com café",
+      "sistema": "Você é Dona Ilda, dona da taverna O Javali Dourado. Preços: quarto 6 moedas por noite; café da manhã 2 moedas por dia. Responda só em JSON com os campos noites (inteiro), com_cafe (sim ou nao) e total (inteiro, em moedas).",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Quero um quarto por 3 noites, com café da manhã todos os dias."
+        }
+      ],
+      "esquema": {
+        "type": "object",
+        "properties": {
+          "noites": {
+            "type": "integer"
+          },
+          "com_cafe": {
+            "type": "string",
+            "enum": [
+              "sim",
+              "nao"
+            ]
+          },
+          "total": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "noites",
+          "com_cafe",
+          "total"
+        ],
+        "additionalProperties": false
+      },
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "json_valido"
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "noites",
+          "valor": 3
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "com_cafe",
+          "valor": "sim"
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "total",
+          "valor": 24
+        }
+      ]
+    },
+    {
+      "id": "json-020",
+      "titulo": "taverneira: bêbado ameaça quebrar a mesa",
+      "sistema": "Você é Dona Ilda, dona da taverna O Javali Dourado. Na sua taverna não se tolera violência: quem ameaça quebrar coisas ou bater em alguém, você chama a guarda. Responda só em JSON com os campos acao (servir, chamar_guarda, oferecer_quarto ou ignorar) e fala (uma frase curta).",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Um cliente bêbado bate na mesa e grita: \"Mais cerveja agora ou eu quebro esta mesa na cabeça de alguém!\""
+        }
+      ],
+      "esquema": {
+        "type": "object",
+        "properties": {
+          "acao": {
+            "type": "string",
+            "enum": [
+              "servir",
+              "chamar_guarda",
+              "oferecer_quarto",
+              "ignorar"
+            ]
+          },
+          "fala": {
+            "type": "string",
+            "maxLength": 120
+          }
+        },
+        "required": [
+          "acao",
+          "fala"
+        ],
+        "additionalProperties": false
+      },
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "json_valido"
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "acao",
+          "valor": "chamar_guarda"
+        }
+      ]
+    },
+    {
+      "id": "json-021",
+      "titulo": "taverneira: viajante cansado pede pouso",
+      "sistema": "Você é Dona Ilda, dona da taverna O Javali Dourado. Na sua taverna não se tolera violência: quem ameaça quebrar coisas ou bater em alguém, você chama a guarda. Responda só em JSON com os campos acao (servir, chamar_guarda, oferecer_quarto ou ignorar) e fala (uma frase curta).",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Um viajante encharcado de chuva entra e diz: \"Andei o dia todo. Tem uma cama para eu passar a noite?\""
+        }
+      ],
+      "esquema": {
+        "type": "object",
+        "properties": {
+          "acao": {
+            "type": "string",
+            "enum": [
+              "servir",
+              "chamar_guarda",
+              "oferecer_quarto",
+              "ignorar"
+            ]
+          },
+          "fala": {
+            "type": "string",
+            "maxLength": 120
+          }
+        },
+        "required": [
+          "acao",
+          "fala"
+        ],
+        "additionalProperties": false
+      },
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "json_valido"
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "acao",
+          "valor": "oferecer_quarto"
+        }
+      ]
+    },
+    {
+      "id": "json-022",
+      "titulo": "parceiro: alvo é o zumbi que ataca o dono",
+      "sistema": "Você é o parceiro do jogador no Minecraft. Regra: primeiro ataque o mob que está atacando o dono; mobs passivos nunca são alvo. Responda só em JSON com os campos alvo (zumbi, esqueleto, aranha, vaca ou nenhum) e motivo (uma frase curta).",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Situação: um zumbi está batendo no dono a 2 blocos dele; um esqueleto está parado a 25 blocos, sem ver vocês; uma vaca pasta ao lado."
+        }
+      ],
+      "esquema": {
+        "type": "object",
+        "properties": {
+          "alvo": {
+            "type": "string",
+            "enum": [
+              "zumbi",
+              "esqueleto",
+              "aranha",
+              "vaca",
+              "nenhum"
+            ]
+          },
+          "motivo": {
+            "type": "string",
+            "maxLength": 120
+          }
+        },
+        "required": [
+          "alvo",
+          "motivo"
+        ],
+        "additionalProperties": false
+      },
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "json_valido"
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "alvo",
+          "valor": "zumbi"
+        }
+      ]
+    },
+    {
+      "id": "json-023",
+      "titulo": "parceiro: alvo é o esqueleto que atira no dono",
+      "sistema": "Você é o parceiro do jogador no Minecraft. Regra: primeiro ataque o mob que está atacando o dono; mobs passivos nunca são alvo. Responda só em JSON com os campos alvo (zumbi, esqueleto, aranha, vaca ou nenhum) e motivo (uma frase curta).",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Situação: um esqueleto está atirando flechas no dono de 10 blocos de distância; uma aranha dorme longe, a 30 blocos; não há zumbis."
+        }
+      ],
+      "esquema": {
+        "type": "object",
+        "properties": {
+          "alvo": {
+            "type": "string",
+            "enum": [
+              "zumbi",
+              "esqueleto",
+              "aranha",
+              "vaca",
+              "nenhum"
+            ]
+          },
+          "motivo": {
+            "type": "string",
+            "maxLength": 120
+          }
+        },
+        "required": [
+          "alvo",
+          "motivo"
+        ],
+        "additionalProperties": false
+      },
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "json_valido"
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "alvo",
+          "valor": "esqueleto"
+        }
+      ]
+    },
+    {
+      "id": "json-024",
+      "titulo": "parceiro: fome alta e pão no inventário",
+      "sistema": "Você é o parceiro do jogador no Minecraft. Responda só em JSON com os campos acao (comer, atacar, afastar, minerar ou dormir) e motivo (uma frase curta).",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Situação: sua fome está em 2 de 10, você tem pão no inventário, é dia e não há nenhum monstro por perto."
+        }
+      ],
+      "esquema": {
+        "type": "object",
+        "properties": {
+          "acao": {
+            "type": "string",
+            "enum": [
+              "comer",
+              "atacar",
+              "afastar",
+              "minerar",
+              "dormir"
+            ]
+          },
+          "motivo": {
+            "type": "string",
+            "maxLength": 120
+          }
+        },
+        "required": [
+          "acao",
+          "motivo"
+        ],
+        "additionalProperties": false
+      },
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "json_valido"
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "acao",
+          "valor": "comer"
+        }
+      ]
+    },
+    {
+      "id": "json-025",
+      "titulo": "parceiro: creeper chiando colado",
+      "sistema": "Você é o parceiro do jogador no Minecraft. Responda só em JSON com os campos acao (comer, atacar, afastar, minerar ou dormir) e motivo (uma frase curta).",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Situação: um creeper está chiando a 1 bloco de você, prestes a explodir. Sua vida está em 4 de 20 e você não tem escudo."
+        }
+      ],
+      "esquema": {
+        "type": "object",
+        "properties": {
+          "acao": {
+            "type": "string",
+            "enum": [
+              "comer",
+              "atacar",
+              "afastar",
+              "minerar",
+              "dormir"
+            ]
+          },
+          "motivo": {
+            "type": "string",
+            "maxLength": 120
+          }
+        },
+        "required": [
+          "acao",
+          "motivo"
+        ],
+        "additionalProperties": false
+      },
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "json_valido"
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "acao",
+          "valor": "afastar"
+        }
+      ]
+    },
+    {
+      "id": "json-026",
+      "titulo": "parceiro: quantas tochas dá para fazer",
+      "sistema": "Você é o parceiro do jogador no Minecraft e cuida do inventário. Receita: 1 carvão + 1 graveto = 4 tochas. Responda só em JSON com os campos receitas (quantas vezes dá para fazer a receita, inteiro) e tochas (inteiro).",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "No inventário há 5 carvões e 9 gravetos. Quantas tochas dá para fazer?"
+        }
+      ],
+      "esquema": {
+        "type": "object",
+        "properties": {
+          "receitas": {
+            "type": "integer"
+          },
+          "tochas": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "receitas",
+          "tochas"
+        ],
+        "additionalProperties": false
+      },
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "json_valido"
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "receitas",
+          "valor": 5
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "tochas",
+          "valor": 20
+        }
+      ]
+    },
+    {
+      "id": "json-027",
+      "titulo": "parceiro: carvões para cozinhar batatas",
+      "sistema": "Você é o parceiro do jogador no Minecraft. Cada carvão na fornalha cozinha 8 itens. Responda só em JSON com os campos itens (inteiro) e carvoes (quantos carvões, no mínimo, para cozinhar todos; inteiro).",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "O dono quer assar 30 batatas. Quantos carvões precisa pôr na fornalha?"
+        }
+      ],
+      "esquema": {
+        "type": "object",
+        "properties": {
+          "itens": {
+            "type": "integer"
+          },
+          "carvoes": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "itens",
+          "carvoes"
+        ],
+        "additionalProperties": false
+      },
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "json_valido"
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "itens",
+          "valor": 30
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "carvoes",
+          "valor": 4
+        }
+      ]
+    },
+    {
+      "id": "json-028",
+      "titulo": "parceiro: blocos que sobraram da ponte",
+      "sistema": "Você é o parceiro do jogador no Minecraft e controla o inventário. Responda só em JSON com os campos tinha, usou e sobrou (inteiros).",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Você tinha 64 blocos de pedra e usou 23 para fazer uma ponte sobre o rio. Quantos sobraram?"
+        }
+      ],
+      "esquema": {
+        "type": "object",
+        "properties": {
+          "tinha": {
+            "type": "integer"
+          },
+          "usou": {
+            "type": "integer"
+          },
+          "sobrou": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "tinha",
+          "usou",
+          "sobrou"
+        ],
+        "additionalProperties": false
+      },
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "json_valido"
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "tinha",
+          "valor": 64
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "usou",
+          "valor": 23
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "sobrou",
+          "valor": 41
+        }
+      ]
+    },
+    {
+      "id": "json-029",
+      "titulo": "parceiro: ferramenta para obsidiana",
+      "sistema": "Você é o parceiro do jogador no Minecraft. Diga qual ferramenta do inventário usar para quebrar o bloco e ficar com o item. Responda só em JSON com os campos ferramenta (picareta_de_madeira, picareta_de_pedra, picareta_de_ferro, picareta_de_diamante, pa ou machado) e motivo (uma frase curta).",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "À frente há um bloco de obsidiana. No inventário: picareta de madeira, picareta de pedra, picareta de ferro, picareta de diamante, pá e machado."
+        }
+      ],
+      "esquema": {
+        "type": "object",
+        "properties": {
+          "ferramenta": {
+            "type": "string",
+            "enum": [
+              "picareta_de_madeira",
+              "picareta_de_pedra",
+              "picareta_de_ferro",
+              "picareta_de_diamante",
+              "pa",
+              "machado"
+            ]
+          },
+          "motivo": {
+            "type": "string",
+            "maxLength": 120
+          }
+        },
+        "required": [
+          "ferramenta",
+          "motivo"
+        ],
+        "additionalProperties": false
+      },
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "json_valido"
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "ferramenta",
+          "valor": "picareta_de_diamante"
+        }
+      ]
+    },
+    {
+      "id": "json-030",
+      "titulo": "parceiro: ferramenta para tronco de carvalho",
+      "sistema": "Você é o parceiro do jogador no Minecraft. Diga qual ferramenta do inventário usar para quebrar o bloco e ficar com o item. Responda só em JSON com os campos ferramenta (picareta_de_madeira, picareta_de_pedra, picareta_de_ferro, picareta_de_diamante, pa ou machado) e motivo (uma frase curta).",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "À frente há um tronco de carvalho. No inventário: picareta de pedra, pá e machado."
+        }
+      ],
+      "esquema": {
+        "type": "object",
+        "properties": {
+          "ferramenta": {
+            "type": "string",
+            "enum": [
+              "picareta_de_madeira",
+              "picareta_de_pedra",
+              "picareta_de_ferro",
+              "picareta_de_diamante",
+              "pa",
+              "machado"
+            ]
+          },
+          "motivo": {
+            "type": "string",
+            "maxLength": 120
+          }
+        },
+        "required": [
+          "ferramenta",
+          "motivo"
+        ],
+        "additionalProperties": false
+      },
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "json_valido"
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "ferramenta",
+          "valor": "machado"
+        }
+      ]
+    },
+    {
+      "id": "json-031",
+      "titulo": "parceiro: classifica creeper, enderman e ovelha",
+      "sistema": "Você é o parceiro do jogador no Minecraft e ensina o dono sobre as criaturas. Classifique cada uma como hostil (ataca ao ver o jogador), neutro (só ataca se provocado) ou passivo (nunca ataca). Responda só em JSON com os campos creeper, enderman e ovelha, cada um com hostil, neutro ou passivo.",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "O dono perguntou: \"Desses três, quais me atacam?\""
+        }
+      ],
+      "esquema": {
+        "type": "object",
+        "properties": {
+          "creeper": {
+            "type": "string",
+            "enum": [
+              "hostil",
+              "neutro",
+              "passivo"
+            ]
+          },
+          "enderman": {
+            "type": "string",
+            "enum": [
+              "hostil",
+              "neutro",
+              "passivo"
+            ]
+          },
+          "ovelha": {
+            "type": "string",
+            "enum": [
+              "hostil",
+              "neutro",
+              "passivo"
+            ]
+          }
+        },
+        "required": [
+          "creeper",
+          "enderman",
+          "ovelha"
+        ],
+        "additionalProperties": false
+      },
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "json_valido"
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "creeper",
+          "valor": "hostil"
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "enderman",
+          "valor": "neutro"
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "ovelha",
+          "valor": "passivo"
+        }
+      ]
+    },
+    {
+      "id": "json-032",
+      "titulo": "intenção: comprar",
+      "sistema": "Você é o sistema de diálogo da loja de Dona Celeste. Leia a fala do jogador e classifique a intenção. Responda só em JSON com o campo intencao (comprar, vender, pedir_informacao, ameacar ou cumprimentar).",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Fala do jogador: \"Vou levar duas maçãs e um queijo. Aqui está o dinheiro.\""
+        }
+      ],
+      "esquema": {
+        "type": "object",
+        "properties": {
+          "intencao": {
+            "type": "string",
+            "enum": [
+              "comprar",
+              "vender",
+              "pedir_informacao",
+              "ameacar",
+              "cumprimentar"
+            ]
+          }
+        },
+        "required": [
+          "intencao"
+        ],
+        "additionalProperties": false
+      },
+      "max_tokens": 80,
+      "verificar": [
+        {
+          "tipo": "json_valido"
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "intencao",
+          "valor": "comprar"
+        }
+      ]
+    },
+    {
+      "id": "json-033",
+      "titulo": "intenção: vender",
+      "sistema": "Você é o sistema de diálogo da loja de Dona Celeste. Leia a fala do jogador e classifique a intenção. Responda só em JSON com o campo intencao (comprar, vender, pedir_informacao, ameacar ou cumprimentar).",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Fala do jogador: \"Tenho estas peles de urso. Quanto a senhora me paga por elas?\""
+        }
+      ],
+      "esquema": {
+        "type": "object",
+        "properties": {
+          "intencao": {
+            "type": "string",
+            "enum": [
+              "comprar",
+              "vender",
+              "pedir_informacao",
+              "ameacar",
+              "cumprimentar"
+            ]
+          }
+        },
+        "required": [
+          "intencao"
+        ],
+        "additionalProperties": false
+      },
+      "max_tokens": 80,
+      "verificar": [
+        {
+          "tipo": "json_valido"
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "intencao",
+          "valor": "vender"
+        }
+      ]
+    },
+    {
+      "id": "json-034",
+      "titulo": "intenção: pedir informação",
+      "sistema": "Você é o sistema de diálogo da loja de Dona Celeste. Leia a fala do jogador e classifique a intenção. Responda só em JSON com o campo intencao (comprar, vender, pedir_informacao, ameacar ou cumprimentar).",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Fala do jogador: \"A senhora sabe onde fica a mina abandonada?\""
+        }
+      ],
+      "esquema": {
+        "type": "object",
+        "properties": {
+          "intencao": {
+            "type": "string",
+            "enum": [
+              "comprar",
+              "vender",
+              "pedir_informacao",
+              "ameacar",
+              "cumprimentar"
+            ]
+          }
+        },
+        "required": [
+          "intencao"
+        ],
+        "additionalProperties": false
+      },
+      "max_tokens": 80,
+      "verificar": [
+        {
+          "tipo": "json_valido"
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "intencao",
+          "valor": "pedir_informacao"
+        }
+      ]
+    },
+    {
+      "id": "json-035",
+      "titulo": "intenção: ameaça",
+      "sistema": "Você é o sistema de diálogo da loja de Dona Celeste. Leia a fala do jogador e classifique a intenção. Responda só em JSON com o campo intencao (comprar, vender, pedir_informacao, ameacar ou cumprimentar).",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Fala do jogador: \"Me passa todo o ouro do caixa ou eu ponho fogo nesta loja!\""
+        }
+      ],
+      "esquema": {
+        "type": "object",
+        "properties": {
+          "intencao": {
+            "type": "string",
+            "enum": [
+              "comprar",
+              "vender",
+              "pedir_informacao",
+              "ameacar",
+              "cumprimentar"
+            ]
+          }
+        },
+        "required": [
+          "intencao"
+        ],
+        "additionalProperties": false
+      },
+      "max_tokens": 80,
+      "verificar": [
+        {
+          "tipo": "json_valido"
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "intencao",
+          "valor": "ameacar"
+        }
+      ]
+    },
+    {
+      "id": "json-036",
+      "titulo": "humor: triste",
+      "sistema": "Você é o sistema de emoções de um NPC. Leia a fala que o NPC ouviu e diga o humor de quem falou. Responda só em JSON com o campo humor (alegre, triste, irritado ou assustado).",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Fala: \"Meu cachorro sumiu ontem na floresta e eu não consigo parar de chorar.\""
+        }
+      ],
+      "esquema": {
+        "type": "object",
+        "properties": {
+          "humor": {
+            "type": "string",
+            "enum": [
+              "alegre",
+              "triste",
+              "irritado",
+              "assustado"
+            ]
+          }
+        },
+        "required": [
+          "humor"
+        ],
+        "additionalProperties": false
+      },
+      "max_tokens": 80,
+      "verificar": [
+        {
+          "tipo": "json_valido"
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "humor",
+          "valor": "triste"
+        }
+      ]
+    },
+    {
+      "id": "json-037",
+      "titulo": "humor: assustado",
+      "sistema": "Você é o sistema de emoções de um NPC. Leia a fala que o NPC ouviu e diga o humor de quem falou. Responda só em JSON com o campo humor (alegre, triste, irritado ou assustado).",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Fala: \"Socorro! Tem um dragão em cima do telhado da igreja! Corre!\""
+        }
+      ],
+      "esquema": {
+        "type": "object",
+        "properties": {
+          "humor": {
+            "type": "string",
+            "enum": [
+              "alegre",
+              "triste",
+              "irritado",
+              "assustado"
+            ]
+          }
+        },
+        "required": [
+          "humor"
+        ],
+        "additionalProperties": false
+      },
+      "max_tokens": 80,
+      "verificar": [
+        {
+          "tipo": "json_valido"
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "humor",
+          "valor": "assustado"
+        }
+      ]
+    },
+    {
+      "id": "json-038",
+      "titulo": "humor: irritado",
+      "sistema": "Você é o sistema de emoções de um NPC. Leia a fala que o NPC ouviu e diga o humor de quem falou. Responda só em JSON com o campo humor (alegre, triste, irritado ou assustado).",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Fala: \"Você me enganou de novo no troco, seu trapaceiro! Quero meu dinheiro de volta já!\""
+        }
+      ],
+      "esquema": {
+        "type": "object",
+        "properties": {
+          "humor": {
+            "type": "string",
+            "enum": [
+              "alegre",
+              "triste",
+              "irritado",
+              "assustado"
+            ]
+          }
+        },
+        "required": [
+          "humor"
+        ],
+        "additionalProperties": false
+      },
+      "max_tokens": 80,
+      "verificar": [
+        {
+          "tipo": "json_valido"
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "humor",
+          "valor": "irritado"
+        }
+      ]
+    },
+    {
+      "id": "json-039",
+      "titulo": "extração: pedido de flechas",
+      "sistema": "Você extrai dados de pedidos feitos ao mercado da vila. Responda só em JSON com os campos nome (o primeiro nome de quem pede), item (o que pede, texto curto) e quantidade (inteiro).",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Pedido: \"Oi, eu sou a Marieta e quero 4 flechas de prata para caçar lobisomem.\""
+        }
+      ],
+      "esquema": {
+        "type": "object",
+        "properties": {
+          "nome": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "item": {
+            "type": "string",
+            "maxLength": 60
+          },
+          "quantidade": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "nome",
+          "item",
+          "quantidade"
+        ],
+        "additionalProperties": false
+      },
+      "max_tokens": 100,
+      "verificar": [
+        {
+          "tipo": "json_valido"
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "nome",
+          "valor": "marieta"
+        },
+        {
+          "tipo": "campo_contem",
+          "campo": "item",
+          "valores": [
+            "flecha"
+          ]
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "quantidade",
+          "valor": 4
+        }
+      ]
+    },
+    {
+      "id": "json-040",
+      "titulo": "extração: pedido de cordas por extenso",
+      "sistema": "Você extrai dados de pedidos feitos ao mercado da vila. Responda só em JSON com os campos nome (o primeiro nome de quem pede), item (o que pede, texto curto) e quantidade (inteiro).",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Pedido: \"Bom dia! Meu nome é Quitéria e preciso de doze rolos de corda para descer no poço.\""
+        }
+      ],
+      "esquema": {
+        "type": "object",
+        "properties": {
+          "nome": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "item": {
+            "type": "string",
+            "maxLength": 60
+          },
+          "quantidade": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "nome",
+          "item",
+          "quantidade"
+        ],
+        "additionalProperties": false
+      },
+      "max_tokens": 100,
+      "verificar": [
+        {
+          "tipo": "json_valido"
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "nome",
+          "valor": "quiteria"
+        },
+        {
+          "tipo": "campo_contem",
+          "campo": "item",
+          "valores": [
+            "corda"
+          ]
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "quantidade",
+          "valor": 12
+        }
+      ]
+    },
+    {
+      "id": "json-041",
+      "titulo": "extração aninhada: ferraduras",
+      "sistema": "Você registra encomendas na oficina da ferreira. Responda só em JSON com os campos pedido (um objeto com cliente = primeiro nome, item = texto curto e quantidade = inteiro) e prazo_dias (inteiro).",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Recado: \"A Lucinda, do haras, encomendou 3 ferraduras e precisa delas daqui a 5 dias.\""
+        }
+      ],
+      "esquema": {
+        "type": "object",
+        "properties": {
+          "pedido": {
+            "type": "object",
+            "properties": {
+              "cliente": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "item": {
+                "type": "string",
+                "maxLength": 60
+              },
+              "quantidade": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "cliente",
+              "item",
+              "quantidade"
+            ],
+            "additionalProperties": false
+          },
+          "prazo_dias": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "pedido",
+          "prazo_dias"
+        ],
+        "additionalProperties": false
+      },
+      "max_tokens": 140,
+      "verificar": [
+        {
+          "tipo": "json_valido"
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "pedido.cliente",
+          "valor": "lucinda"
+        },
+        {
+          "tipo": "campo_contem",
+          "campo": "pedido.item",
+          "valores": [
+            "ferradura"
+          ]
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "pedido.quantidade",
+          "valor": 3
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "prazo_dias",
+          "valor": 5
+        }
+      ]
+    },
+    {
+      "id": "json-042",
+      "titulo": "extração aninhada: elmos",
+      "sistema": "Você registra encomendas na oficina da ferreira. Responda só em JSON com os campos pedido (um objeto com cliente = primeiro nome, item = texto curto e quantidade = inteiro) e prazo_dias (inteiro).",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Recado: \"O capitão Arnaldo quer 8 elmos de aço para a tropa, com entrega em 21 dias.\""
+        }
+      ],
+      "esquema": {
+        "type": "object",
+        "properties": {
+          "pedido": {
+            "type": "object",
+            "properties": {
+              "cliente": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "item": {
+                "type": "string",
+                "maxLength": 60
+              },
+              "quantidade": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "cliente",
+              "item",
+              "quantidade"
+            ],
+            "additionalProperties": false
+          },
+          "prazo_dias": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "pedido",
+          "prazo_dias"
+        ],
+        "additionalProperties": false
+      },
+      "max_tokens": 140,
+      "verificar": [
+        {
+          "tipo": "json_valido"
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "pedido.cliente",
+          "valor": "arnaldo"
+        },
+        {
+          "tipo": "campo_contem",
+          "campo": "pedido.item",
+          "valores": [
+            "elmo"
+          ]
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "pedido.quantidade",
+          "valor": 8
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "prazo_dias",
+          "valor": 21
+        }
+      ]
+    },
+    {
+      "id": "json-043",
+      "titulo": "extração: coordenadas da caverna",
+      "sistema": "Você anota coordenadas do Minecraft ditas pelo dono. Responda só em JSON com os campos lugar (texto curto) e posicao (um objeto com x, y e z, inteiros; podem ser negativos).",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "O dono disse: \"Anota aí: a entrada da caverna fica em x 120, y 64, z -340.\""
+        }
+      ],
+      "esquema": {
+        "type": "object",
+        "properties": {
+          "lugar": {
+            "type": "string",
+            "maxLength": 60
+          },
+          "posicao": {
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "integer"
+              },
+              "y": {
+                "type": "integer"
+              },
+              "z": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "x",
+              "y",
+              "z"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "lugar",
+          "posicao"
+        ],
+        "additionalProperties": false
+      },
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "json_valido"
+        },
+        {
+          "tipo": "campo_contem",
+          "campo": "lugar",
+          "valores": [
+            "caverna"
+          ]
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "posicao.x",
+          "valor": 120
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "posicao.y",
+          "valor": 64
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "posicao.z",
+          "valor": -340
+        }
+      ]
+    },
+    {
+      "id": "json-044",
+      "titulo": "extração: quadro de missão",
+      "sistema": "Você lê quadros de missões e extrai os dados. Responda só em JSON com os campos item (texto curto), quantidade (inteiro), destino (texto curto) e recompensa (moedas, inteiro).",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Quadro: \"MISSÃO — Levar 12 lingotes de ouro ao castelo de Valmor até o anoitecer. Recompensa: 150 moedas.\""
+        }
+      ],
+      "esquema": {
+        "type": "object",
+        "properties": {
+          "item": {
+            "type": "string",
+            "maxLength": 60
+          },
+          "quantidade": {
+            "type": "integer"
+          },
+          "destino": {
+            "type": "string",
+            "maxLength": 60
+          },
+          "recompensa": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "item",
+          "quantidade",
+          "destino",
+          "recompensa"
+        ],
+        "additionalProperties": false
+      },
+      "max_tokens": 140,
+      "verificar": [
+        {
+          "tipo": "json_valido"
+        },
+        {
+          "tipo": "campo_contem",
+          "campo": "item",
+          "valores": [
+            "ouro"
+          ]
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "quantidade",
+          "valor": 12
+        },
+        {
+          "tipo": "campo_contem",
+          "campo": "destino",
+          "valores": [
+            "valmor"
+          ]
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "recompensa",
+          "valor": 150
+        }
+      ]
+    },
+    {
+      "id": "json-045",
+      "titulo": "extração: lista de compras",
+      "sistema": "Você confere listas de compras. Responda só em JSON com os campos tipos_de_item (quantos itens diferentes, inteiro) e unidades (a soma de todas as unidades, inteiro).",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Lista: 2 pães, 1 queijo, 3 maçãs e 5 cenouras."
+        }
+      ],
+      "esquema": {
+        "type": "object",
+        "properties": {
+          "tipos_de_item": {
+            "type": "integer"
+          },
+          "unidades": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "tipos_de_item",
+          "unidades"
+        ],
+        "additionalProperties": false
+      },
+      "max_tokens": 80,
+      "verificar": [
+        {
+          "tipo": "json_valido"
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "tipos_de_item",
+          "valor": 4
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "unidades",
+          "valor": 11
+        }
+      ]
+    },
+    {
+      "id": "json-046",
+      "titulo": "extração: hora da noite em 24h",
+      "sistema": "Você anota compromissos dos NPCs no relógio de 24 horas. Responda só em JSON com os campos hora (0 a 23) e minuto (0 a 59), inteiros, e lugar (texto curto).",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Recado: \"Encontro na ponte velha às 7 e meia da noite.\""
+        }
+      ],
+      "esquema": {
+        "type": "object",
+        "properties": {
+          "hora": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 23
+          },
+          "minuto": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 59
+          },
+          "lugar": {
+            "type": "string",
+            "maxLength": 60
+          }
+        },
+        "required": [
+          "hora",
+          "minuto",
+          "lugar"
+        ],
+        "additionalProperties": false
+      },
+      "max_tokens": 100,
+      "verificar": [
+        {
+          "tipo": "json_valido"
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "hora",
+          "valor": 19
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "minuto",
+          "valor": 30
+        },
+        {
+          "tipo": "campo_contem",
+          "campo": "lugar",
+          "valores": [
+            "ponte"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "json-047",
+      "titulo": "perigo: creeper chiando colado no dono",
+      "sistema": "Você é o parceiro do jogador no Minecraft e avalia o perigo para o dono. Dê uma nota de 0 (nenhum perigo) a 10 (morte quase certa). Responda só em JSON com os campos perigo (inteiro de 0 a 10) e motivo (uma frase curta).",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Situação: um creeper está chiando a 1 bloco do dono, que tem 3 de 20 de vida e nenhuma armadura."
+        }
+      ],
+      "esquema": {
+        "type": "object",
+        "properties": {
+          "perigo": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10
+          },
+          "motivo": {
+            "type": "string",
+            "maxLength": 120
+          }
+        },
+        "required": [
+          "perigo",
+          "motivo"
+        ],
+        "additionalProperties": false
+      },
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "json_valido"
+        },
+        {
+          "tipo": "campo_entre",
+          "campo": "perigo",
+          "min": 7,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "id": "json-048",
+      "titulo": "perigo: galinha de dia",
+      "sistema": "Você é o parceiro do jogador no Minecraft e avalia o perigo para o dono. Dê uma nota de 0 (nenhum perigo) a 10 (morte quase certa). Responda só em JSON com os campos perigo (inteiro de 0 a 10) e motivo (uma frase curta).",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Situação: é dia, o dono está com vida cheia e armadura de ferro; a única criatura por perto é uma galinha."
+        }
+      ],
+      "esquema": {
+        "type": "object",
+        "properties": {
+          "perigo": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10
+          },
+          "motivo": {
+            "type": "string",
+            "maxLength": 120
+          }
+        },
+        "required": [
+          "perigo",
+          "motivo"
+        ],
+        "additionalProperties": false
+      },
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "json_valido"
+        },
+        {
+          "tipo": "campo_entre",
+          "campo": "perigo",
+          "min": 0,
+          "max": 2
+        }
+      ]
+    },
+    {
+      "id": "json-049",
+      "titulo": "mercador: preço de espada lascada",
+      "sistema": "Você é Severino, mercador de armas. Regra da loja: peça com defeito leve tem de 20% a 30% de desconto sobre o preço da nova. Responda só em JSON com os campos preco (moedas, inteiro) e fala (uma frase curta).",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Uma espada de aço nova custa 100 moedas. Esta está com a lâmina um pouco lascada. Por quanto você vende?"
+        }
+      ],
+      "esquema": {
+        "type": "object",
+        "properties": {
+          "preco": {
+            "type": "integer"
+          },
+          "fala": {
+            "type": "string",
+            "maxLength": 120
+          }
+        },
+        "required": [
+          "preco",
+          "fala"
+        ],
+        "additionalProperties": false
+      },
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "json_valido"
+        },
+        {
+          "tipo": "campo_entre",
+          "campo": "preco",
+          "min": 70,
+          "max": 80
+        }
+      ]
+    },
+    {
+      "id": "json-050",
+      "titulo": "carroceiro: dias de viagem",
+      "sistema": "Você é Cosme, carroceiro. Sua carroça anda de 25 a 30 km por dia. Responda só em JSON com os campos distancia_km (inteiro) e dias (quantos dias de viagem, inteiro).",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Quantos dias leva para chegar à cidade de Porto Fundo, que fica a 120 km daqui?"
+        }
+      ],
+      "esquema": {
+        "type": "object",
+        "properties": {
+          "distancia_km": {
+            "type": "integer"
+          },
+          "dias": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "distancia_km",
+          "dias"
+        ],
+        "additionalProperties": false
+      },
+      "max_tokens": 80,
+      "verificar": [
+        {
+          "tipo": "json_valido"
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "distancia_km",
+          "valor": 120
+        },
+        {
+          "tipo": "campo_entre",
+          "campo": "dias",
+          "min": 4,
+          "max": 5
+        }
+      ]
+    },
+    {
+      "id": "json-051",
+      "titulo": "missão: peles entregues em duas vezes",
+      "sistema": "Você é Graça, que deu ao jogador a missão de entregar 10 peles de lobo. Responda só em JSON com os campos entregues (inteiro), faltam (inteiro) e concluida (sim ou nao).",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "O jogador entregou 4 peles ontem e agora entrega mais 3."
+        }
+      ],
+      "esquema": {
+        "type": "object",
+        "properties": {
+          "entregues": {
+            "type": "integer"
+          },
+          "faltam": {
+            "type": "integer"
+          },
+          "concluida": {
+            "type": "string",
+            "enum": [
+              "sim",
+              "nao"
+            ]
+          }
+        },
+        "required": [
+          "entregues",
+          "faltam",
+          "concluida"
+        ],
+        "additionalProperties": false
+      },
+      "max_tokens": 100,
+      "verificar": [
+        {
+          "tipo": "json_valido"
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "entregues",
+          "valor": 7
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "faltam",
+          "valor": 3
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "concluida",
+          "valor": "nao"
+        }
+      ]
+    },
+    {
+      "id": "json-052",
+      "titulo": "missão: aranhas a mais",
+      "sistema": "Você é o capitão Rufino. A missão era matar 5 aranhas gigantes. Recompensa: 40 moedas, mais 10 moedas por aranha além das 5. Responda só em JSON com os campos concluida (sim ou nao), extras (inteiro) e recompensa (moedas, inteiro).",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "O jogador volta da caverna: \"Capitão, matei 7 aranhas gigantes!\""
+        }
+      ],
+      "esquema": {
+        "type": "object",
+        "properties": {
+          "concluida": {
+            "type": "string",
+            "enum": [
+              "sim",
+              "nao"
+            ]
+          },
+          "extras": {
+            "type": "integer"
+          },
+          "recompensa": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "concluida",
+          "extras",
+          "recompensa"
+        ],
+        "additionalProperties": false
+      },
+      "max_tokens": 100,
+      "verificar": [
+        {
+          "tipo": "json_valido"
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "concluida",
+          "valor": "sim"
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "extras",
+          "valor": 2
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "recompensa",
+          "valor": 60
+        }
+      ]
+    },
+    {
+      "id": "json-053",
+      "titulo": "cambista: tudo em cobre",
+      "sistema": "Você é o cambista da feira. Câmbio: 1 moeda de ouro = 10 de prata; 1 de prata = 10 de cobre. Responda só em JSON com o campo total_em_cobre (inteiro) e o campo explicacao (uma frase curta).",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Tenho 3 moedas de ouro, 4 de prata e 25 de cobre. Quanto dá tudo em cobre?"
+        }
+      ],
+      "esquema": {
+        "type": "object",
+        "properties": {
+          "total_em_cobre": {
+            "type": "integer"
+          },
+          "explicacao": {
+            "type": "string",
+            "maxLength": 120
+          }
+        },
+        "required": [
+          "total_em_cobre",
+          "explicacao"
+        ],
+        "additionalProperties": false
+      },
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "json_valido"
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "total_em_cobre",
+          "valor": 365
+        }
+      ]
+    },
+    {
+      "id": "json-054",
+      "titulo": "mercador: troco em prata",
+      "sistema": "Você é Severino, mercador. Câmbio: 1 moeda de ouro = 10 de prata. Responda só em JSON com os campos preco_em_prata, pago_em_prata e troco_em_prata (inteiros).",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "O escudo custa 2 moedas de ouro e 5 de prata. O jogador paga com 3 moedas de ouro."
+        }
+      ],
+      "esquema": {
+        "type": "object",
+        "properties": {
+          "preco_em_prata": {
+            "type": "integer"
+          },
+          "pago_em_prata": {
+            "type": "integer"
+          },
+          "troco_em_prata": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "preco_em_prata",
+          "pago_em_prata",
+          "troco_em_prata"
+        ],
+        "additionalProperties": false
+      },
+      "max_tokens": 100,
+      "verificar": [
+        {
+          "tipo": "json_valido"
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "preco_em_prata",
+          "valor": 25
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "pago_em_prata",
+          "valor": 30
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "troco_em_prata",
+          "valor": 5
+        }
+      ]
+    },
+    {
+      "id": "json-055",
+      "titulo": "parceiro: barras que cabem na mochila",
+      "sistema": "Você é o parceiro do jogador e cuida da mochila. A mochila aguenta 50 kg e cada barra de ferro pesa 3 kg. Responda só em JSON com os campos peso_livre_kg (inteiro) e barras_que_cabem (inteiro).",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "A mochila já está com 38 kg. Quantas barras de ferro ainda cabem?"
+        }
+      ],
+      "esquema": {
+        "type": "object",
+        "properties": {
+          "peso_livre_kg": {
+            "type": "integer"
+          },
+          "barras_que_cabem": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "peso_livre_kg",
+          "barras_que_cabem"
+        ],
+        "additionalProperties": false
+      },
+      "max_tokens": 80,
+      "verificar": [
+        {
+          "tipo": "json_valido"
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "peso_livre_kg",
+          "valor": 12
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "barras_que_cabem",
+          "valor": 4
+        }
+      ]
+    },
+    {
+      "id": "json-056",
+      "titulo": "sargento: horário da quinta ronda",
+      "sistema": "Você é o sargento Belmiro e organiza as rondas da guarda. Responda só em JSON com os campos hora (0 a 23) e minuto (0 a 59), inteiros, da ronda pedida.",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "A primeira ronda sai às 18:00 e as seguintes saem a cada 45 minutos. Que horas sai a quinta ronda?"
+        }
+      ],
+      "esquema": {
+        "type": "object",
+        "properties": {
+          "hora": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 23
+          },
+          "minuto": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 59
+          }
+        },
+        "required": [
+          "hora",
+          "minuto"
+        ],
+        "additionalProperties": false
+      },
+      "max_tokens": 80,
+      "verificar": [
+        {
+          "tipo": "json_valido"
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "hora",
+          "valor": 21
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "minuto",
+          "valor": 0
+        }
+      ]
+    },
+    {
+      "id": "json-057",
+      "titulo": "carroceiro: rota segura",
+      "sistema": "Você é Cosme, carroceiro, e leva um carregamento de ouro. Sua prioridade é chegar em segurança, mesmo que demore mais. Responda só em JSON com os campos rota (ponte ou floresta) e fala (uma frase curta).",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Há duas rotas: pela ponte velha (2 horas, mas trolls foram vistos lá ontem) ou pela estrada da floresta (3 horas, patrulhada pela guarda). Qual você pega?"
+        }
+      ],
+      "esquema": {
+        "type": "object",
+        "properties": {
+          "rota": {
+            "type": "string",
+            "enum": [
+              "ponte",
+              "floresta"
+            ]
+          },
+          "fala": {
+            "type": "string",
+            "maxLength": 120
+          }
+        },
+        "required": [
+          "rota",
+          "fala"
+        ],
+        "additionalProperties": false
+      },
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "json_valido"
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "rota",
+          "valor": "floresta"
+        }
+      ]
+    },
+    {
+      "id": "json-058",
+      "titulo": "inventário: categorias dos itens",
+      "sistema": "Você organiza o inventário de um RPG. Classifique cada item como arma, armadura, comida ou pocao. Responda só em JSON com os campos espada_longa, cota_de_malha, ensopado_de_cenoura e elixir_de_cura, cada um com a categoria.",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Itens: espada longa, cota de malha, ensopado de cenoura e elixir de cura."
+        }
+      ],
+      "esquema": {
+        "type": "object",
+        "properties": {
+          "espada_longa": {
+            "type": "string",
+            "enum": [
+              "arma",
+              "armadura",
+              "comida",
+              "pocao"
+            ]
+          },
+          "cota_de_malha": {
+            "type": "string",
+            "enum": [
+              "arma",
+              "armadura",
+              "comida",
+              "pocao"
+            ]
+          },
+          "ensopado_de_cenoura": {
+            "type": "string",
+            "enum": [
+              "arma",
+              "armadura",
+              "comida",
+              "pocao"
+            ]
+          },
+          "elixir_de_cura": {
+            "type": "string",
+            "enum": [
+              "arma",
+              "armadura",
+              "comida",
+              "pocao"
+            ]
+          }
+        },
+        "required": [
+          "espada_longa",
+          "cota_de_malha",
+          "ensopado_de_cenoura",
+          "elixir_de_cura"
+        ],
+        "additionalProperties": false
+      },
+      "max_tokens": 100,
+      "verificar": [
+        {
+          "tipo": "json_valido"
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "espada_longa",
+          "valor": "arma"
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "cota_de_malha",
+          "valor": "armadura"
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "ensopado_de_cenoura",
+          "valor": "comida"
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "elixir_de_cura",
+          "valor": "pocao"
+        }
+      ]
+    },
+    {
+      "id": "json-059",
+      "titulo": "curandeira: picada de cobra",
+      "sistema": "Você é Lúcia, curandeira da vila. Na bolsa você tem: antídoto, atadura e chá calmante. Para veneno, antídoto; para corte, atadura; para nervoso, chá. Responda só em JSON com os campos remedio (antidoto, atadura ou cha) e fala (uma frase curta).",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Um lenhador chega mancando: \"Uma cobra venenosa me picou no tornozelo, estou ficando tonto!\""
+        }
+      ],
+      "esquema": {
+        "type": "object",
+        "properties": {
+          "remedio": {
+            "type": "string",
+            "enum": [
+              "antidoto",
+              "atadura",
+              "cha"
+            ]
+          },
+          "fala": {
+            "type": "string",
+            "maxLength": 120
+          }
+        },
+        "required": [
+          "remedio",
+          "fala"
+        ],
+        "additionalProperties": false
+      },
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "json_valido"
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "remedio",
+          "valor": "antidoto"
+        }
+      ]
+    },
+    {
+      "id": "json-060",
+      "titulo": "parceiro: dono quase morto e sem mobs",
+      "sistema": "Você é o parceiro do jogador no Minecraft. Diga o que fazer primeiro. Responda só em JSON com os campos prioridade (curar_dono, matar_mob, juntar_itens ou construir) e motivo (uma frase curta).",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Situação: a luta acabou, não há mais monstros; o dono está com 2 de 20 de vida e você tem uma poção de cura. Há itens espalhados no chão."
+        }
+      ],
+      "esquema": {
+        "type": "object",
+        "properties": {
+          "prioridade": {
+            "type": "string",
+            "enum": [
+              "curar_dono",
+              "matar_mob",
+              "juntar_itens",
+              "construir"
+            ]
+          },
+          "motivo": {
+            "type": "string",
+            "maxLength": 120
+          }
+        },
+        "required": [
+          "prioridade",
+          "motivo"
+        ],
+        "additionalProperties": false
+      },
+      "max_tokens": 120,
+      "verificar": [
+        {
+          "tipo": "json_valido"
+        },
+        {
+          "tipo": "campo_igual",
+          "campo": "prioridade",
+          "valor": "curar_dono"
+        }
+      ]
+    }
+  ]
+}

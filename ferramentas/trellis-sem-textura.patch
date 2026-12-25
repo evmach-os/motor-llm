@@ -1,0 +1,29 @@
+diff --git a/src/trellis_cli.cpp b/src/trellis_cli.cpp
+index bd31aa7..1c6ffa8 100644
+--- a/src/trellis_cli.cpp
++++ b/src/trellis_cli.cpp
+@@ -200,7 +200,8 @@ static int export_textured_mesh(trellis::Mesh& mesh,
+ 
+     printf("[7/7] write %s\n", outglb.c_str());
+     bool textured = false;
+-    if (!pbr6.empty()) {
++    // motor-llm: the geometry-only export gets the same weld/remesh/decimation as the textured one
++    if (mesh.F() > 0) {
+         const bool boxuv = !cfg.xatlas;
+         const int T = cfg.tex >= 0 ? cfg.tex : (cascade ? 2048 : 1024);
+         auto dump_post = [&](const char* path) {
+@@ -431,6 +432,14 @@ static int export_textured_mesh(trellis::Mesh& mesh,
+                    smoothed.maximum_displacement);
+         }
+         const int dV = (int)dv.size()/3, dF = (int)df.size()/3;
++        if (pbr6.empty()) {
++            if (pix) pixal3d_to_trellis_frame(dv);
++            if (refine_norm) trellis::restore_mesh_transform(dv, *refine_norm);
++            trellis::write_glb(outglb.c_str(), dv.data(), dV, df.data(), dF, nullptr, run_seed,
++                               cfg.copyright.empty() ? nullptr : cfg.copyright.c_str());
++            printf("done in %.1fs -> %s\n", now() - t0, outglb.c_str());
++            return 0;
++        }
+         trellis::TriBvh nbvh;
+         trellis::NormalSource nsrc;
+         if (cfg.normal_map && rm.F() > 0) {

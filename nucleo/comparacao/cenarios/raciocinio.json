@@ -1,0 +1,1092 @@
+{
+  "tipo": "raciocinio",
+  "versao": 1,
+  "cenarios": [
+    {
+      "id": "raciocinio-001",
+      "titulo": "maçãs do mercador",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Um mercador tinha 48 maçãs. Vendeu 17 de manhã e 9 à tarde, e depois comprou mais 25. Quantas maçãs ele tem agora? Responda só com a resposta final."
+        }
+      ],
+      "max_tokens": 200,
+      "verificar": [
+        {
+          "tipo": "numero",
+          "valor": 47
+        }
+      ]
+    },
+    {
+      "id": "raciocinio-002",
+      "titulo": "ferraduras em dois dias",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Uma ferreira faz 6 ferraduras por hora. Trabalhou 7 horas na segunda e 5 horas na terça. Quantas ferraduras fez nos dois dias? Responda só com a resposta final."
+        }
+      ],
+      "max_tokens": 200,
+      "verificar": [
+        {
+          "tipo": "numero",
+          "valor": 72
+        }
+      ]
+    },
+    {
+      "id": "raciocinio-003",
+      "titulo": "troco de espadas e escudos",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Uma espada custa 35 moedas e um escudo custa 22. Comprei 2 espadas e 3 escudos e paguei com 200 moedas. Quanto recebi de troco? Responda só com a resposta final."
+        }
+      ],
+      "max_tokens": 200,
+      "verificar": [
+        {
+          "tipo": "numero",
+          "valor": 64
+        }
+      ]
+    },
+    {
+      "id": "raciocinio-004",
+      "titulo": "espaços livres no baú",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Um baú tem 3 fileiras com 9 espaços cada. Já há 14 itens guardados, um por espaço. Quantos espaços estão livres? Responda só com a resposta final."
+        }
+      ],
+      "max_tokens": 200,
+      "verificar": [
+        {
+          "tipo": "numero",
+          "valor": 13
+        }
+      ]
+    },
+    {
+      "id": "raciocinio-005",
+      "titulo": "minutos de ronda",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Um guarda faz uma ronda de 45 minutos em cada turno e trabalha 4 turnos por dia. Quantos minutos de ronda ele faz em 6 dias? Responda só com a resposta final."
+        }
+      ],
+      "max_tokens": 200,
+      "verificar": [
+        {
+          "tipo": "numero",
+          "valor": 1080
+        }
+      ]
+    },
+    {
+      "id": "raciocinio-006",
+      "titulo": "tochas que sobraram",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Tito tem 3 pilhas completas de 64 tochas e mais 17 tochas soltas. Usou 85 tochas na mina. Quantas tochas sobraram? Responda só com a resposta final."
+        }
+      ],
+      "max_tokens": 200,
+      "verificar": [
+        {
+          "tipo": "numero",
+          "valor": 124
+        }
+      ]
+    },
+    {
+      "id": "raciocinio-007",
+      "titulo": "arrecadação da taverna",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Uma taverna vende sopa a 4 moedas e pão a 2 moedas. Numa noite vendeu 23 sopas e 41 pães. Quantas moedas arrecadou? Responda só com a resposta final."
+        }
+      ],
+      "max_tokens": 200,
+      "verificar": [
+        {
+          "tipo": "numero",
+          "valor": 174
+        }
+      ]
+    },
+    {
+      "id": "raciocinio-008",
+      "titulo": "dias de caravana",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Uma caravana anda 18 km por dia. Quantos dias completos de viagem ela precisa para percorrer pelo menos 200 km? Responda só com a resposta final."
+        }
+      ],
+      "max_tokens": 200,
+      "verificar": [
+        {
+          "tipo": "numero",
+          "valor": 12
+        }
+      ]
+    },
+    {
+      "id": "raciocinio-009",
+      "titulo": "economia nas flechas",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Uma flecha avulsa custa 3 moedas e um pacote com 12 flechas custa 30 moedas. Quantas moedas economizo comprando 36 flechas em pacotes em vez de avulsas? Responda só com a resposta final."
+        }
+      ],
+      "max_tokens": 200,
+      "verificar": [
+        {
+          "tipo": "numero",
+          "valor": 18
+        }
+      ]
+    },
+    {
+      "id": "raciocinio-010",
+      "titulo": "moedas de Ana",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Ana tem o triplo das moedas de Bruno. Juntos, eles têm 84 moedas. Quantas moedas tem Ana? Responda só com a resposta final."
+        }
+      ],
+      "max_tokens": 200,
+      "verificar": [
+        {
+          "tipo": "numero",
+          "valor": 63
+        }
+      ]
+    },
+    {
+      "id": "raciocinio-011",
+      "titulo": "soma e diferença",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "A soma de dois números é 75 e a diferença entre eles é 21. Qual é o maior dos dois? Responda só com a resposta final."
+        }
+      ],
+      "max_tokens": 200,
+      "verificar": [
+        {
+          "tipo": "numero",
+          "valor": 48
+        }
+      ]
+    },
+    {
+      "id": "raciocinio-012",
+      "titulo": "esmeraldas para batatas",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Um aldeão troca 1 esmeralda por 10 batatas, sem dar troco. Preciso de 185 batatas. Quantas esmeraldas preciso entregar, no mínimo? Responda só com a resposta final."
+        }
+      ],
+      "max_tokens": 200,
+      "verificar": [
+        {
+          "tipo": "numero",
+          "valor": 19
+        }
+      ]
+    },
+    {
+      "id": "raciocinio-013",
+      "titulo": "idade do pai e do filho",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Um pai tem 40 anos e o filho tem 12. Daqui a quantos anos o pai terá o dobro da idade do filho? Responda só com a resposta final."
+        }
+      ],
+      "max_tokens": 200,
+      "verificar": [
+        {
+          "tipo": "numero",
+          "valor": 16
+        }
+      ]
+    },
+    {
+      "id": "raciocinio-014",
+      "titulo": "velas do mesmo tamanho",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Uma vela de 75 cm queima 5 cm por hora; outra, de 39 cm, queima 2 cm por hora. As duas são acesas juntas. Depois de quantas horas terão o mesmo tamanho? Responda só com a resposta final."
+        }
+      ],
+      "max_tokens": 200,
+      "verificar": [
+        {
+          "tipo": "numero",
+          "valor": 12
+        }
+      ]
+    },
+    {
+      "id": "raciocinio-015",
+      "titulo": "aldeões que não são fazendeiros",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Numa vila de 45 aldeões, dois quintos são fazendeiros. Quantos aldeões não são fazendeiros? Responda só com a resposta final."
+        }
+      ],
+      "max_tokens": 200,
+      "verificar": [
+        {
+          "tipo": "numero",
+          "valor": 27
+        }
+      ]
+    },
+    {
+      "id": "raciocinio-016",
+      "titulo": "blocos quebrados no tempo",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Um minerador quebra 1 bloco a cada 4 segundos, sem parar. Quantos blocos ele quebra em 3 minutos e 20 segundos? Responda só com a resposta final."
+        }
+      ],
+      "max_tokens": 200,
+      "verificar": [
+        {
+          "tipo": "numero",
+          "valor": 50
+        }
+      ]
+    },
+    {
+      "id": "raciocinio-017",
+      "titulo": "ordem de idade: o mais novo",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Ana é mais velha que Bia. Caio é mais novo que Bia. Davi é mais velho que Ana. Quem é o mais novo dos quatro? Responda só com a resposta final."
+        }
+      ],
+      "max_tokens": 200,
+      "verificar": [
+        {
+          "tipo": "palavra",
+          "valores": [
+            "caio"
+          ]
+        },
+        {
+          "tipo": "max_palavras",
+          "valor": 15
+        }
+      ]
+    },
+    {
+      "id": "raciocinio-018",
+      "titulo": "ordem de chegada: o último",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Numa corrida, Lia chegou antes de Rui, e Teo chegou depois de Rui. Nina chegou antes de Lia. Quem chegou em último? Responda só com a resposta final."
+        }
+      ],
+      "max_tokens": 200,
+      "verificar": [
+        {
+          "tipo": "palavra",
+          "valores": [
+            "teo"
+          ]
+        },
+        {
+          "tipo": "max_palavras",
+          "valor": 15
+        }
+      ]
+    },
+    {
+      "id": "raciocinio-019",
+      "titulo": "torres: a segunda mais alta",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "A torre azul é mais alta que a vermelha. A verde é mais baixa que a vermelha. A amarela é mais alta que a azul. Qual torre é a segunda mais alta? Diga a cor. Responda só com a resposta final."
+        }
+      ],
+      "max_tokens": 200,
+      "verificar": [
+        {
+          "tipo": "palavra",
+          "valores": [
+            "azul"
+          ]
+        },
+        {
+          "tipo": "max_palavras",
+          "valor": 15
+        }
+      ]
+    },
+    {
+      "id": "raciocinio-020",
+      "titulo": "o mais pesado",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Otto é mais pesado que Gil. Gil é mais pesado que Hugo. Ivo é mais leve que Hugo. Quem é o mais pesado? Responda só com a resposta final."
+        }
+      ],
+      "max_tokens": 200,
+      "verificar": [
+        {
+          "tipo": "palavra",
+          "valores": [
+            "otto"
+          ]
+        },
+        {
+          "tipo": "max_palavras",
+          "valor": 15
+        }
+      ]
+    },
+    {
+      "id": "raciocinio-021",
+      "titulo": "cavaleiro do meio da fila",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Cinco cavaleiros estão numa fila. Edu está à frente de Fabi; Gael está atrás de Fabi; Hana está à frente de Edu; Ian está atrás de Gael. Quem está no meio da fila? Responda só com a resposta final."
+        }
+      ],
+      "max_tokens": 200,
+      "verificar": [
+        {
+          "tipo": "palavra",
+          "valores": [
+            "fabi"
+          ]
+        },
+        {
+          "tipo": "max_palavras",
+          "valor": 15
+        }
+      ]
+    },
+    {
+      "id": "raciocinio-022",
+      "titulo": "baú com menos moedas",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "O baú de ouro tem mais moedas que o baú de prata. O baú de bronze tem menos moedas que o de prata. Qual baú tem menos moedas? Responda só com a resposta final."
+        }
+      ],
+      "max_tokens": 200,
+      "verificar": [
+        {
+          "tipo": "palavra",
+          "valores": [
+            "bronze"
+          ]
+        },
+        {
+          "tipo": "max_palavras",
+          "valor": 15
+        }
+      ]
+    },
+    {
+      "id": "raciocinio-023",
+      "titulo": "quem acorda em terceiro",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Marta acorda antes de Nuno. Olga acorda depois de Nuno, mas antes de Paulo. Quem acorda em terceiro lugar? Responda só com a resposta final."
+        }
+      ],
+      "max_tokens": 200,
+      "verificar": [
+        {
+          "tipo": "palavra",
+          "valores": [
+            "olga"
+          ]
+        },
+        {
+          "tipo": "max_palavras",
+          "valor": 15
+        }
+      ]
+    },
+    {
+      "id": "raciocinio-024",
+      "titulo": "poção mais fraca",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Há quatro poções. A verde é mais forte que a roxa; a azul é mais fraca que a roxa; a vermelha é mais forte que a verde. Qual é a poção mais fraca? Diga a cor. Responda só com a resposta final."
+        }
+      ],
+      "max_tokens": 200,
+      "verificar": [
+        {
+          "tipo": "palavra",
+          "valores": [
+            "azul"
+          ]
+        },
+        {
+          "tipo": "max_palavras",
+          "valor": 15
+        }
+      ]
+    },
+    {
+      "id": "raciocinio-025",
+      "titulo": "sequência: vezes 3",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Qual é o próximo número da sequência 2, 6, 18, 54, …? Responda só com a resposta final."
+        }
+      ],
+      "max_tokens": 200,
+      "verificar": [
+        {
+          "tipo": "numero",
+          "valor": 162
+        }
+      ]
+    },
+    {
+      "id": "raciocinio-026",
+      "titulo": "sequência: quadrados",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Qual é o próximo número da sequência 1, 4, 9, 16, 25, …? Responda só com a resposta final."
+        }
+      ],
+      "max_tokens": 200,
+      "verificar": [
+        {
+          "tipo": "numero",
+          "valor": 36
+        }
+      ]
+    },
+    {
+      "id": "raciocinio-027",
+      "titulo": "sequência: dobro mais um",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Qual é o próximo número da sequência 3, 7, 15, 31, …? Responda só com a resposta final."
+        }
+      ],
+      "max_tokens": 200,
+      "verificar": [
+        {
+          "tipo": "numero",
+          "valor": 63
+        }
+      ]
+    },
+    {
+      "id": "raciocinio-028",
+      "titulo": "sequência: Fibonacci",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Qual é o próximo número da sequência 1, 1, 2, 3, 5, 8, 13, …? Responda só com a resposta final."
+        }
+      ],
+      "max_tokens": 200,
+      "verificar": [
+        {
+          "tipo": "numero",
+          "valor": 21
+        }
+      ]
+    },
+    {
+      "id": "raciocinio-029",
+      "titulo": "sequência: menos 7",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Qual é o próximo número da sequência 100, 93, 86, 79, …? Responda só com a resposta final."
+        }
+      ],
+      "max_tokens": 200,
+      "verificar": [
+        {
+          "tipo": "numero",
+          "valor": 72
+        }
+      ]
+    },
+    {
+      "id": "raciocinio-030",
+      "titulo": "sequência: primos",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Qual é o próximo número da sequência 2, 3, 5, 7, 11, 13, …? Responda só com a resposta final."
+        }
+      ],
+      "max_tokens": 200,
+      "verificar": [
+        {
+          "tipo": "numero",
+          "valor": 17
+        }
+      ]
+    },
+    {
+      "id": "raciocinio-031",
+      "titulo": "sequência: triangulares",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Qual é o próximo número da sequência 1, 3, 6, 10, 15, …? Responda só com a resposta final."
+        }
+      ],
+      "max_tokens": 200,
+      "verificar": [
+        {
+          "tipo": "numero",
+          "valor": 21
+        }
+      ]
+    },
+    {
+      "id": "raciocinio-032",
+      "titulo": "sequência: dobro mais um a partir de 4",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Qual é o próximo número da sequência 4, 9, 19, 39, …? Responda só com a resposta final."
+        }
+      ],
+      "max_tokens": 200,
+      "verificar": [
+        {
+          "tipo": "numero",
+          "valor": 79
+        }
+      ]
+    },
+    {
+      "id": "raciocinio-033",
+      "titulo": "quem tem o cão",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Rui, Lia e Teo têm, cada um, um bicho diferente: um gato, um cão e um peixe. Rui não tem o cão nem o peixe. Lia não tem o cão. Quem tem o cão? Responda só com a resposta final."
+        }
+      ],
+      "max_tokens": 200,
+      "verificar": [
+        {
+          "tipo": "palavra",
+          "valores": [
+            "teo"
+          ]
+        },
+        {
+          "tipo": "max_palavras",
+          "valor": 15
+        }
+      ]
+    },
+    {
+      "id": "raciocinio-034",
+      "titulo": "quem trabalha com ferro",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Bruno, Celso e Dora trabalham cada um com um metal diferente: ferro, cobre e ouro. Dora não trabalha com ferro. Celso trabalha com ouro. Quem trabalha com ferro? Responda só com a resposta final."
+        }
+      ],
+      "max_tokens": 200,
+      "verificar": [
+        {
+          "tipo": "palavra",
+          "valores": [
+            "bruno"
+          ]
+        },
+        {
+          "tipo": "max_palavras",
+          "valor": 15
+        }
+      ]
+    },
+    {
+      "id": "raciocinio-035",
+      "titulo": "quem vigia o portão norte",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Alano, Beto e Caio vigiam, cada um, um portão diferente: o norte, o sul e o leste. Beto não vigia o norte nem o leste. Alano não vigia o norte. Quem vigia o portão norte? Responda só com a resposta final."
+        }
+      ],
+      "max_tokens": 200,
+      "verificar": [
+        {
+          "tipo": "palavra",
+          "valores": [
+            "caio"
+          ]
+        },
+        {
+          "tipo": "max_palavras",
+          "valor": 15
+        }
+      ]
+    },
+    {
+      "id": "raciocinio-036",
+      "titulo": "cor que Ivo escolheu",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Gina, Hélio, Ivo e Júlia escolheram cores diferentes: vermelho, azul, verde e amarelo. Gina escolheu azul. Hélio não escolheu vermelho nem verde. Júlia não escolheu verde. Que cor Ivo escolheu? Responda só com a resposta final."
+        }
+      ],
+      "max_tokens": 200,
+      "verificar": [
+        {
+          "tipo": "palavra",
+          "valores": [
+            "verde"
+          ]
+        },
+        {
+          "tipo": "max_palavras",
+          "valor": 15
+        }
+      ]
+    },
+    {
+      "id": "raciocinio-037",
+      "titulo": "quem tem 10 anos",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Três irmãs — Clara, Diana e Elisa — têm 8, 10 e 12 anos, não nessa ordem. Clara não é a mais nova. Elisa é mais velha que Clara. Quem tem 10 anos? Responda só com a resposta final."
+        }
+      ],
+      "max_tokens": 200,
+      "verificar": [
+        {
+          "tipo": "palavra",
+          "valores": [
+            "clara"
+          ]
+        },
+        {
+          "tipo": "max_palavras",
+          "valor": 15
+        }
+      ]
+    },
+    {
+      "id": "raciocinio-038",
+      "titulo": "quem é o pescador",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Na vila há um padeiro, um ferreiro e um pescador: Abel, Bento e Ciro, não nessa ordem. O ferreiro é mais alto que Abel. Ciro é o padeiro. Bento não é o pescador. Quem é o pescador? Responda só com a resposta final."
+        }
+      ],
+      "max_tokens": 200,
+      "verificar": [
+        {
+          "tipo": "palavra",
+          "valores": [
+            "abel"
+          ]
+        },
+        {
+          "tipo": "max_palavras",
+          "valor": 15
+        }
+      ]
+    },
+    {
+      "id": "raciocinio-039",
+      "titulo": "baú com ouro",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Há três baús — verde, azul e vermelho. Um tem ouro, um tem pedras e um está vazio. O baú verde não está vazio. O baú azul tem pedras. Qual baú tem ouro? Diga a cor. Responda só com a resposta final."
+        }
+      ],
+      "max_tokens": 200,
+      "verificar": [
+        {
+          "tipo": "palavra",
+          "valores": [
+            "verde"
+          ]
+        },
+        {
+          "tipo": "max_palavras",
+          "valor": 15
+        }
+      ]
+    },
+    {
+      "id": "raciocinio-040",
+      "titulo": "fim da viagem",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Uma viagem começa às 8h50 e dura 2 horas e 45 minutos. A que horas termina? Responda só com a resposta final."
+        }
+      ],
+      "max_tokens": 200,
+      "verificar": [
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "11h35",
+            "11:35",
+            "11 h 35",
+            "11h 35",
+            "11 horas e 35"
+          ]
+        },
+        {
+          "tipo": "max_palavras",
+          "valor": 15
+        }
+      ]
+    },
+    {
+      "id": "raciocinio-041",
+      "titulo": "fechamento da feira",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "A feira abre às 7h20 e fica aberta por 9 horas e 55 minutos. A que horas fecha? Responda só com a resposta final."
+        }
+      ],
+      "max_tokens": 200,
+      "verificar": [
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "17h15",
+            "17:15",
+            "17 h 15",
+            "17h 15",
+            "17 horas e 15"
+          ]
+        },
+        {
+          "tipo": "max_palavras",
+          "valor": 15
+        }
+      ]
+    },
+    {
+      "id": "raciocinio-042",
+      "titulo": "minutos entre dois horários",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Quantos minutos se passam entre 9h47 e 13h12 do mesmo dia? Responda só com a resposta final."
+        }
+      ],
+      "max_tokens": 200,
+      "verificar": [
+        {
+          "tipo": "numero",
+          "valor": 205
+        }
+      ]
+    },
+    {
+      "id": "raciocinio-043",
+      "titulo": "dia da semana daqui a 100 dias",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Se hoje é segunda-feira, que dia da semana será daqui a 100 dias? Responda só com a resposta final."
+        }
+      ],
+      "max_tokens": 200,
+      "verificar": [
+        {
+          "tipo": "palavra",
+          "valores": [
+            "quarta",
+            "quarta-feira"
+          ]
+        },
+        {
+          "tipo": "max_palavras",
+          "valor": 15
+        }
+      ]
+    },
+    {
+      "id": "raciocinio-044",
+      "titulo": "dia da semana daqui a 3 dias",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Se ontem foi quinta-feira, que dia da semana será daqui a 3 dias? Responda só com a resposta final."
+        }
+      ],
+      "max_tokens": 200,
+      "verificar": [
+        {
+          "tipo": "palavra",
+          "valores": [
+            "segunda",
+            "segunda-feira"
+          ]
+        },
+        {
+          "tipo": "max_palavras",
+          "valor": 15
+        }
+      ]
+    },
+    {
+      "id": "raciocinio-045",
+      "titulo": "relógio adiantado",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Um relógio adianta 3 minutos por dia. Foi acertado ao meio-dia de um domingo. Quantos minutos estará adiantado ao meio-dia do domingo seguinte? Responda só com a resposta final."
+        }
+      ],
+      "max_tokens": 200,
+      "verificar": [
+        {
+          "tipo": "numero",
+          "valor": 21
+        }
+      ]
+    },
+    {
+      "id": "raciocinio-046",
+      "titulo": "fim do espetáculo",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Um espetáculo de 2 horas e 35 minutos começou às 19h50. A que horas terminou? Responda só com a resposta final."
+        }
+      ],
+      "max_tokens": 200,
+      "verificar": [
+        {
+          "tipo": "contem_algum",
+          "valores": [
+            "22h25",
+            "22:25",
+            "22 h 25",
+            "22h 25",
+            "22 horas e 25"
+          ]
+        },
+        {
+          "tipo": "max_palavras",
+          "valor": 15
+        }
+      ]
+    },
+    {
+      "id": "raciocinio-047",
+      "titulo": "espadas por ferreiro e dia",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Se 3 ferreiros fazem 12 espadas em 4 dias, quantas espadas 5 ferreiros fazem em 6 dias, no mesmo ritmo? Responda só com a resposta final."
+        }
+      ],
+      "max_tokens": 200,
+      "verificar": [
+        {
+          "tipo": "numero",
+          "valor": 30
+        }
+      ]
+    },
+    {
+      "id": "raciocinio-048",
+      "titulo": "farinha para pães",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Uma receita usa 500 g de farinha para 4 pães. Quantos gramas de farinha são precisos para 14 pães? Responda só com a resposta final."
+        }
+      ],
+      "max_tokens": 200,
+      "verificar": [
+        {
+          "tipo": "numero",
+          "valor": 1750
+        }
+      ]
+    },
+    {
+      "id": "raciocinio-049",
+      "titulo": "escala do mapa",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Num mapa, 1 cm equivale a 25 km. Duas cidades estão a 7,4 cm uma da outra no mapa. Qual é a distância real, em km? Responda só com a resposta final."
+        }
+      ],
+      "max_tokens": 200,
+      "verificar": [
+        {
+          "tipo": "numero",
+          "valor": 185
+        }
+      ]
+    },
+    {
+      "id": "raciocinio-050",
+      "titulo": "feno para cavalos",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Seis cavalos comem um fardo de feno em 10 dias. Em quantos dias 4 cavalos comem o mesmo fardo, no mesmo ritmo? Responda só com a resposta final."
+        }
+      ],
+      "max_tokens": 200,
+      "verificar": [
+        {
+          "tipo": "numero",
+          "valor": 15
+        }
+      ]
+    },
+    {
+      "id": "raciocinio-051",
+      "titulo": "duas torneiras",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Uma torneira enche um barril em 30 minutos e outra enche o mesmo barril em 20 minutos. Abertas juntas, em quantos minutos enchem o barril? Responda só com a resposta final."
+        }
+      ],
+      "max_tokens": 200,
+      "verificar": [
+        {
+          "tipo": "numero",
+          "valor": 12
+        }
+      ]
+    },
+    {
+      "id": "raciocinio-052",
+      "titulo": "múltiplos de 3 ou de 5",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Quantos números de 1 a 50 são múltiplos de 3 ou de 5? Responda só com a resposta final."
+        }
+      ],
+      "max_tokens": 200,
+      "verificar": [
+        {
+          "tipo": "numero",
+          "valor": 23
+        }
+      ]
+    },
+    {
+      "id": "raciocinio-053",
+      "titulo": "apertos de mão",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Numa reunião com 12 pessoas, cada uma aperta a mão de todas as outras uma única vez. Quantos apertos de mão acontecem? Responda só com a resposta final."
+        }
+      ],
+      "max_tokens": 200,
+      "verificar": [
+        {
+          "tipo": "numero",
+          "valor": 66
+        }
+      ]
+    },
+    {
+      "id": "raciocinio-054",
+      "titulo": "números com o algarismo 7",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Quantos números de 1 a 100 têm pelo menos um algarismo 7? Responda só com a resposta final."
+        }
+      ],
+      "max_tokens": 200,
+      "verificar": [
+        {
+          "tipo": "numero",
+          "valor": 19
+        }
+      ]
+    },
+    {
+      "id": "raciocinio-055",
+      "titulo": "aprendizes sem espada nem arco",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Numa turma de 40 aprendizes, 22 sabem usar espada, 17 sabem usar arco e 9 sabem usar os dois. Quantos não sabem usar nenhum dos dois? Responda só com a resposta final."
+        }
+      ],
+      "max_tokens": 200,
+      "verificar": [
+        {
+          "tipo": "numero",
+          "valor": 10
+        }
+      ]
+    },
+    {
+      "id": "raciocinio-056",
+      "titulo": "combinações de roupa",
+      "mensagens": [
+        {
+          "papel": "user",
+          "texto": "Tenho 3 camisas e 4 calças, todas diferentes. Quantas combinações diferentes de uma camisa com uma calça posso vestir? Responda só com a resposta final."
+        }
+      ],
+      "max_tokens": 200,
+      "verificar": [
+        {
+          "tipo": "numero",
+          "valor": 12
+        }
+      ]
+    }
+  ]
+}

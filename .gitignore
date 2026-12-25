@@ -1,0 +1,21 @@
+/modelos/
+target/
+portable/dados/
+.venv-referencia/
+# licença própria: cada um baixa com ferramentas/baixar-referencia-lfm3.ps1
+/referencias-modelos/LFM3-*/
+clientes/csharp/**/bin/
+clientes/csharp/**/obj/
+.backup/
+node_modules/
+dist/
+.turbo/
+.mf/
+portable/*.exe
+portable/movimento.zip
+*.log
+docs/3d-nativo/lanterna-modelos/
+# copiados da raiz por rodar.ps1 -Acao portable
+/portable/LICENSE
+/portable/LICENCA.md
+/portable/LICENCAS-DEPENDENCIAS.txt

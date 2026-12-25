@@ -1,0 +1,11 @@
+<Project>
+  <!-- As MESMAS versões do host do modbridge (host\Directory.Packages.props): o cliente não traz pacote novo. -->
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageVersion Include="Grpc.Net.Client" Version="2.85.0" />
+    <PackageVersion Include="Google.Protobuf" Version="3.37.1" />
+    <PackageVersion Include="Grpc.Tools" Version="2.86.0" />
+  </ItemGroup>
+</Project>

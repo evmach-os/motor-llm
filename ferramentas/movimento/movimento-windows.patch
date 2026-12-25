@@ -1,0 +1,58 @@
+diff --git a/src/backend.cpp b/src/backend.cpp
+index e3d2343..fbacbbd 100644
+--- a/src/backend.cpp
++++ b/src/backend.cpp
+@@ -24,7 +24,7 @@ backend::backend(const std::string &module,const std::string &name,uint32_t inde
+         else if(std::filesystem::is_directory(canonical)){
+             ggml_backend_load_all_from_path(canonical.c_str());
+             registry=ggml_backend_reg_by_name(name.c_str());
+-        }else registry=ggml_backend_load(canonical.c_str());
++        }else registry=ggml_backend_reg_by_name(name.c_str()); // o backend vai dentro do executável
+         if(registry)registries.emplace(canonical,registry);
+     }
+     require(registry!=nullptr,"cannot load backend module");
+diff --git a/src/model.cpp b/src/model.cpp
+index ffda063..dd20946 100644
+--- a/src/model.cpp
++++ b/src/model.cpp
+@@ -5,6 +5,15 @@
+ #include <memory>
+ #include <vector>
+ 
++// No Windows, `long` tem 32 bits: sem isto, nada depois de 2 GB no arquivo seria lido.
++static int movimento_fseek(FILE *file,uint64_t offset){
++#ifdef _WIN32
++    return _fseeki64(file,static_cast<__int64>(offset),SEEK_SET);
++#else
++    return fseeko(file,static_cast<off_t>(offset),SEEK_SET);
++#endif
++}
++
+ namespace gemx {
+ model::model(const std::string &path,ggml_backend_buffer_type_t buffer_type,
+              const std::string &architecture,size_t expected_tensors){
+@@ -40,7 +49,7 @@ model::model(const std::string &path,ggml_backend_buffer_type_t buffer_type,
+         auto *value=tensors_.at(name);
+         const size_t size=ggml_nbytes(value);
+         bytes.resize(size);
+-        require(std::fseek(file.get(),static_cast<long>(base+gguf_get_tensor_offset(gguf_,i)),SEEK_SET)==0 &&
++        require(movimento_fseek(file.get(),base+gguf_get_tensor_offset(gguf_,i))==0 &&
+                 std::fread(bytes.data(),1,size,file.get())==size,"truncated GEM-X GGUF tensor data");
+         ggml_backend_tensor_set(value,bytes.data(),0,size);
+     }
+diff --git a/sam3d.cpp/src/neural.cpp b/sam3d.cpp/src/neural.cpp
+index 3f7c2f7..6c26863 100644
+--- a/sam3d.cpp/src/neural.cpp
++++ b/sam3d.cpp/src/neural.cpp
+@@ -66,9 +66,9 @@ neural_session::neural_session(const std::string &module, const std::string &kin
+     if(kind=="Vulkan" && require_strict_f32){
+         require(strict || hybrid,"F32 Vulkan requires strict environment flags or explicitly selected patched BF16/CM2 mode");
+         require(found==modules.end() || found->second.strict_f32,"Vulkan was previously loaded without strict F32; use a fresh process");
+-        require(found!=modules.end() || !ggml_backend_reg_by_name("Vulkan"),"cannot verify externally initialized Vulkan precision; initialize through sam3d first");
++        // o Vulkan já vem registrado no executável; movimento.exe põe o ambiente antes de abrir qualquer placa
+     }
+-    auto reg = found == modules.end() ? ggml_backend_load(path.c_str()) : found->second.reg;
++    auto reg = found == modules.end() ? ggml_backend_reg_by_name(kind.c_str()) : found->second.reg; // vai dentro do executável
+     if (!reg) throw std::runtime_error("cannot load requested backend module");
+     if(kind=="Vulkan" && hybrid){
+         require(ggml_backend_reg_get_proc_address(reg,"ggml_backend_vk_f32_matmul_cm2_v1")!=nullptr,"experimental BF16/CM2 requires the reviewed build-copy F32 matmul patch");

@@ -1,0 +1,24 @@
+[workspace]
+resolver = "3"
+members = ["motor", "fala", "malha", "xtask", "protocolo", "nucleo", "app"]
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.89"
+license = "AGPL-3.0-only"
+publish = false
+
+[workspace.dependencies]
+anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time", "fs", "io-util"] }
+tokio-stream = "0.1"
+tonic = "0.14"
+
+[profile.release]
+debug = false
+
+# conferir 1 GB de programa sem otimização levava um minuto
+[profile.dev.package.sha2]
+opt-level = 3

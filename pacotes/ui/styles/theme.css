@@ -1,0 +1,177 @@
+/**
+ * EvMach — Camada SEMÂNTICA única (design system @evmach/ui).
+ *
+ * FONTE ÚNICA dos tokens shadcn (--primary, --accent, --background, ...) + o mapeamento `@theme`
+ * do Tailwind v4 (--color-*). Todos os fronts importam este arquivo LOGO DEPOIS de
+ * `@import "tailwindcss"`, em vez de declararem os próprios tokens:
+ *
+ *   @import "tailwindcss";
+ *   @import "@evmach/ui/styles/theme.css";
+ *
+ * Os primitivos brutos (hex da marca) vêm de ./tokens.css; aqui só mapeamos primitivo → semântico.
+ * Tokens de PRODUTO (--color-bg, --color-action, etc.) ficam no evmach-tokens.css de cada app.
+ */
+@import "./tokens.css";
+/* Fonte da marca carregada na fonte-única : o token abaixo sempre resolve. */
+@import "@fontsource-variable/geist";
+
+/* Dark mode por classe. */
+@custom-variant dark (&:is(.dark *));
+
+/* MODO TOQUE (celular e tablet em retrato) — `toque:` nas classes. É POR APARELHO, nunca por largura: o
+   ponteiro principal é o dedo, não há "passar por cima" e a tela é de celular/tablet. Janela pequena de
+   computador continua desktop. ⚠️ O mesmo texto vive em `CONSULTA_TOQUE` (src/toque.ts) para o JS — mudou um,
+   mude o outro. */
+@custom-variant toque {
+  @media (pointer: coarse) and (hover: none) and (max-width: 1023px) {
+    @slot;
+  }
+}
+
+/* Fonte ÚNICA da plataforma — mesma lógica dos tokens de cor: definida AQUI, não em cada app.
+   Como token REAL (não `inline`), o preflight do Tailwind resolve `html { font-family: var(--font-sans) }`
+   para Geist em toda a tela. */
+@theme {
+  --font-sans: 'Geist Variable', sans-serif;
+}
+
+/* Ponte Tailwind v4: expõe os tokens semânticos como utilitários (bg-primary, text-accent, ...). */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-info-muted: var(--info-muted);
+  --color-success: var(--success);
+  --color-success-muted: var(--success-muted);
+  --color-warning: var(--warning);
+  --color-warning-muted: var(--warning-muted);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --background:                 var(--evmach-white);
+  --foreground:                 var(--evmach-text-dark);
+  --card:                       var(--evmach-white);
+  --card-foreground:            var(--evmach-text-dark);
+  --popover:                    var(--evmach-white);
+  --popover-foreground:         var(--evmach-text-dark);
+  --primary:                    var(--evmach-blue-800);
+  --primary-foreground:         var(--evmach-white);
+  --secondary:                  var(--evmach-slate-50);
+  --secondary-foreground:       var(--evmach-text-dark);
+  --muted:                      var(--evmach-slate-50);
+  --muted-foreground:           var(--evmach-slate-500);
+  --accent:                     var(--evmach-cyan-500);
+  --accent-foreground:          var(--evmach-white);
+  --destructive:                var(--evmach-destructive);
+  --destructive-foreground:     var(--evmach-white);
+  /* Informativo (sugestão da IA, aviso neutro): azul-claro que NÃO é o primary/5 (cor da mensagem do
+     atendente) nem o accent (cyan da marca, uso restrito). `--info` é o tom de texto/borda/ícone;
+     `--info-muted` o fundo suave; `--info-foreground` o texto sobre `--info` sólido. Derivados dos
+     primitivos da marca (sem hex novo); contraste de `--info` sobre `--info-muted` ≥ 7:1 no claro. */
+  --info:                       var(--evmach-blue-800);
+  --info-foreground:            var(--evmach-white);
+  --info-muted:                 color-mix(in srgb, var(--evmach-blue-600) 9%, var(--evmach-white));
+  /* Semânticos de leitura (melhor / em linha): `--success`/`--warning` são tom de texto, borda e ícone
+     (contraste ≥ 4,5:1 sobre o `-muted` e sobre o card); o `-muted` é o fundo suave. Pior = `--destructive`. */
+  --success:                    color-mix(in srgb, var(--evmach-success) 78%, var(--evmach-dark));
+  --success-muted:              color-mix(in srgb, var(--evmach-success) 12%, var(--evmach-white));
+  --warning:                    color-mix(in srgb, var(--evmach-warning) 72%, var(--evmach-dark));
+  --warning-muted:              color-mix(in srgb, var(--evmach-warning) 14%, var(--evmach-white));
+  --border:                     var(--evmach-slate-200);
+  --input:                      var(--evmach-slate-200);
+  --ring:                       var(--evmach-cyan-500);
+  --chart-1:                    var(--evmach-blue-800);
+  --chart-2:                    var(--evmach-blue-700);
+  --chart-3:                    var(--evmach-cyan-500);
+  --chart-4:                    var(--evmach-slate-400);
+  --chart-5:                    var(--evmach-blue-900);
+  --radius: 0.625rem;
+  --sidebar:                    var(--evmach-dark);
+  --sidebar-foreground:         var(--evmach-text-light);
+  --sidebar-primary:            var(--evmach-blue-800);
+  --sidebar-primary-foreground: var(--evmach-white);
+  --sidebar-accent:             var(--evmach-blue-800);
+  --sidebar-accent-foreground:  var(--evmach-white);
+  --sidebar-border:             var(--evmach-dark-border);
+  --sidebar-ring:               var(--evmach-cyan-500);
+}
+
+.dark {
+  --background:                 var(--evmach-slate-950);
+  --foreground:                 var(--evmach-text-light);
+  --card:                       var(--evmach-dark-card);
+  --card-foreground:            var(--evmach-text-light);
+  --popover:                    var(--evmach-dark-card);
+  --popover-foreground:         var(--evmach-text-light);
+  --primary:                    var(--evmach-blue-600);
+  --primary-foreground:         var(--evmach-white);
+  --secondary:                  var(--evmach-slate-900);
+  --secondary-foreground:       var(--evmach-text-light);
+  --muted:                      var(--evmach-slate-900);
+  --muted-foreground:           var(--evmach-slate-400);
+  --accent:                     var(--evmach-cyan-400);
+  --accent-foreground:          var(--evmach-dark);
+  --destructive:                var(--evmach-destructive);
+  --destructive-foreground:     var(--evmach-white);
+  --info:                       color-mix(in srgb, var(--evmach-blue-500) 55%, var(--evmach-white));
+  --info-foreground:            var(--evmach-dark);
+  --info-muted:                 color-mix(in srgb, var(--evmach-blue-500) 18%, var(--evmach-slate-950));
+  --success:                    color-mix(in srgb, var(--evmach-success) 62%, var(--evmach-white));
+  --success-muted:              color-mix(in srgb, var(--evmach-success) 20%, var(--evmach-slate-950));
+  --warning:                    color-mix(in srgb, var(--evmach-warning) 62%, var(--evmach-white));
+  --warning-muted:              color-mix(in srgb, var(--evmach-warning) 22%, var(--evmach-slate-950));
+  --border:                     var(--evmach-dark-border);
+  --input:                      var(--evmach-dark-border);
+  --ring:                       var(--evmach-cyan-400);
+  --chart-1:                    var(--evmach-blue-600);
+  --chart-2:                    var(--evmach-blue-500);
+  --chart-3:                    var(--evmach-cyan-400);
+  --chart-4:                    var(--evmach-slate-400);
+  --chart-5:                    var(--evmach-text-light);
+  --sidebar:                    var(--evmach-dark);
+  --sidebar-foreground:         var(--evmach-text-light);
+  --sidebar-primary:            var(--evmach-blue-800);
+  --sidebar-primary-foreground: var(--evmach-white);
+  --sidebar-accent:             var(--evmach-blue-800);
+  --sidebar-accent-foreground:  var(--evmach-white);
+  --sidebar-border:             var(--evmach-dark-border);
+  --sidebar-ring:               var(--evmach-cyan-400);
+}

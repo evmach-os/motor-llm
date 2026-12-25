@@ -1,0 +1,42 @@
+[package]
+name = "motor-llm-app"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "EvMach Motor LLM — o app de PC: janela própria (WebView2), bandeja, o núcleo e o gRPC externo."
+
+[[bin]]
+name = "EvMachMotorLLM"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+serde_json.workspace = true
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time", "net", "io-util", "signal"] }
+axum = "0.8"
+mime_guess = "2"
+rust-embed = "8"
+tao = "0.37.2"
+tray-icon = "0.24.2"
+wry = "0.57.2"
+nucleo = { path = "../nucleo" }
+protocolo = { path = "../protocolo" }
+
+# A região da barra de título (app-region: drag) pela API do WebView2 por baixo do wry (mesmas versões).
+[target.'cfg(windows)'.dependencies]
+webview2-com = "0.39"
+windows = { version = "0.62", features = [
+  "Win32_Foundation",
+  "Win32_Storage_FileSystem",
+  "Win32_System_LibraryLoader",
+  "Win32_UI_Controls",
+  "Win32_UI_WindowsAndMessaging",
+] }
+windows-core = "0.62"
+
+[build-dependencies]
+resvg = { version = "0.48.1", default-features = false }
+image = { version = "0.25.10", default-features = false, features = ["png", "ico"] }
+winresource = "0.1.34"

@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><GenerateDocumentationFile>false</GenerateDocumentationFile><NoWarn>$(NoWarn);CS1591</NoWarn></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\src\ModBridge.Scripting\ModBridge.Scripting.csproj" />
+    <Compile Include="..\examples\geral\09-CompanheiroQueConversa\**\*.cs" />
+  </ItemGroup>
+</Project>

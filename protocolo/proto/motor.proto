@@ -1,0 +1,173 @@
+// Contrato entre o MOTOR (cliente gRPC, um container por modelo) e o PAINEL (servidor gRPC + página web).
+//
+// Quem disca é o motor: ele sobe, carrega o modelo e abre `Conectar`. O canal fica aberto nos dois sentidos —
+// o painel manda pedidos e cancelamentos; o motor manda o registro (quem é) e os eventos de cada pedido.
+// (O nó de GPU não precisa de porta aberta.)
+syntax = "proto3";
+package motor.v1;
+
+service Painel {
+  rpc Conectar(stream DoMotor) returns (stream DoPainel);
+}
+
+message DoMotor {
+  oneof conteudo {
+    Registro registro = 1; // primeira mensagem, uma vez
+    Evento evento = 2;
+  }
+}
+
+message DoPainel {
+  oneof conteudo {
+    Pedido pedido = 1;
+    Cancelar cancelar = 2;
+  }
+}
+
+// ─── registro: quem é este motor ────────────────────────────────────────────────────────────────
+
+message Registro {
+  string motor_id = 1;          // ex.: "LFM3-1.7B@a1b2"
+  string modelo = 2;            // pasta do modelo, ex.: "LFM3-1.7B"
+  string arquitetura = 3;       // model_type: lfm3, qwen3_5, gemma4
+  string descricao = 4;
+  repeated string tipos_camadas = 5;
+  uint32 hidden = 6;
+  uint64 bytes_pesos = 7;       // tamanho dos arquivos de pesos
+  string dispositivo = 8;       // cpu | gpu
+  double carregado_em_ms = 9;
+  repeated string tokens_fim = 10;
+  bool srq = 11;                // arredondamento de ativação ligado (modelos QAT)
+  uint32 nucleos = 12;
+}
+
+// ─── pedido ────────────────────────────────────────────────────────────────────────────────────
+
+message Mensagem {
+  string papel = 1;    // user | assistant
+  string conteudo = 2;
+}
+
+message Pedido {
+  string id = 1;
+  string system = 2;                 // vazio = sem mensagem de sistema
+  repeated Mensagem mensagens = 3;   // a conversa inteira; a última é do usuário
+  uint32 max_tokens = 4;
+  float temperatura = 5;             // 0 = guloso (sempre o mais provável)
+  uint32 top_k = 6;                  // 0 = sem corte
+  float top_p = 7;                   // 0 ou 1 = sem corte
+  uint64 semente = 8;
+  string comparar_precisao = 9;      // "" | bf16 | fp16 | int8 — refaz o prefill nesse modo e compara
+  bool camadas_no_decode = 10;       // eventos por camada também a cada token gerado (volumoso)
+  uint32 candidatos = 11;            // quantos candidatos mostrar por token
+}
+
+message Cancelar {
+  string id = 1;
+}
+
+// ─── eventos ───────────────────────────────────────────────────────────────────────────────────
+
+message Evento {
+  string pedido_id = 1;
+  uint64 seq = 2;
+  double t_ms = 3;   // desde o início do pedido
+  oneof tipo {
+    Etapa etapa = 10;
+    Token token = 11;
+    Camada camada = 12;
+    Precisao precisao = 13;
+    Fim fim = 14;
+    Erro erro = 15;
+  }
+}
+
+// Um passo do processo: template, tokenização, prefill, amostragem…
+message Etapa {
+  string categoria = 1;   // pedido | template | tokenizacao | estado | prefill | decode | precisao
+  string nome = 2;
+  string detalhe = 3;     // texto livre (pode ser grande: o prompt renderizado, a lista de tokens…)
+  double duracao_ms = 4;
+}
+
+message Candidato {
+  uint32 id = 1;
+  string texto = 2;
+  float prob = 3;
+  float logit = 4;
+}
+
+// Um token gerado, com tudo o que levou a ele.
+message Token {
+  uint32 passo = 1;
+  uint32 posicao = 2;
+  uint32 id = 3;
+  string texto = 4;
+  float prob = 5;            // probabilidade CRUA do escolhido (softmax dos logits, T = 1)
+  float prob_amostragem = 13; // probabilidade na distribuição usada para sortear (depois de temperatura/top-k/top-p)
+  uint32 rank = 6;           // posição do escolhido entre os logits crus (0 = o mais provável)
+  float entropia = 7;        // em bits — quão "em dúvida" o modelo estava
+  bool pensamento = 8;       // dentro de <think>…</think>
+  repeated Candidato candidatos = 9;
+  double forward_ms = 10;    // tempo do forward que produziu estes logits
+  double amostragem_ms = 11;
+  uint64 bytes_estado = 12;  // memória da geração (KV cache + estados) depois deste token
+}
+
+message Parte {
+  string nome = 1;   // operador | mlp | ple
+  double ms = 2;
+}
+
+// Saída de uma camada (no último token processado).
+message Camada {
+  string fase = 1;    // prefill | decode
+  uint32 passo = 2;
+  uint32 indice = 3;  // 0 = embedding; i = camada i-1
+  string tipo = 4;
+  double ms = 5;
+  repeated Parte partes = 6;
+  float norma = 7;    // ‖h‖
+  float media = 8;
+  float desvio = 9;
+  float max_abs = 10;
+}
+
+message PrecisaoCamada {
+  uint32 indice = 1;
+  string tipo = 2;
+  float erro_relativo = 3;  // ‖modo − f32‖ / ‖f32‖
+  float cosseno = 4;
+}
+
+// O mesmo prefill em f32 e no modo pedido (bf16/fp16/int8 simulados), comparados.
+message Precisao {
+  string modo = 1;
+  repeated PrecisaoCamada camadas = 2;
+  float erro_logits = 3;
+  float kl = 4;          // divergência KL entre as distribuições do próximo token (bits)
+  bool top1_igual = 5;
+  uint32 top5_comuns = 6;
+  double ms_f32 = 7;
+  double ms_modo = 8;
+}
+
+message Fim {
+  string texto = 1;
+  string pensamento = 2;
+  string resposta = 3;
+  uint32 tokens_prompt = 4;
+  uint32 tokens_gerados = 5;
+  double prefill_ms = 6;
+  double decode_ms = 7;
+  double ttft_ms = 8;          // tempo até o primeiro token
+  double prefill_tok_s = 9;
+  double decode_tok_s = 10;
+  double gflops_prefill = 11;  // só das lineares
+  double gflops_decode = 12;
+  string motivo = 13;          // fim | limite | cancelado
+}
+
+message Erro {
+  string mensagem = 1;
+}

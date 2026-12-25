@@ -1,0 +1,131 @@
+AVISOS DE TERCEIROS - EvMach Motor LLM
+
+Este programa inclui o whisper.cpp / ggml (https://github.com/ggml-org/whisper.cpp), para transformar fala em texto:
+
+MIT License
+
+Copyright (c) 2023-2026 The ggml authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Para gerar modelos 3D neste computador, o programa inclui também, todos sob a MIT License (o mesmo texto acima):
+
+- trellis.cpp (https://github.com/pwilkin/trellis.cpp) - Copyright (c) 2026 Piotr Wilkin
+  e, dentro dele:
+  - ggml - Copyright (c) 2023-2026 The ggml authors
+  - xatlas - Copyright (c) 2018-2020 Jonathan Young; Copyright (c) 2013 Thekla, Inc; Copyright (c) 2012 Brandon Pelfrey.
+    Partes de Bruno Levy (OpenNL, licença BSD de 3 cláusulas, abaixo)
+  - Fast Quadric Mesh Simplification - Copyright (c) 2015-2019 Spacerat and contributors
+  - cgltf - Copyright (c) 2018-2021 Johannes Kuhlmann. Partes de jsmn - Copyright (c) 2010 Serge A. Zaitsev
+  - stb_image, stb_image_write e stb_image_resize - Sean Barrett (MIT ou domínio público)
+- meshoptimizer - Copyright (c) 2016-2025 Arseny Kapoulkine (também reduz a malha em "Otimizar para jogo")
+- xatlas (https://github.com/jpcy/xatlas), o mesmo de cima, que abre a malha otimizada na textura
+- mikktspace (https://github.com/gltf-rs/mikktspace, MIT ou Apache-2.0) - Copyright (c) 2017 The mikktspace Library
+  Developers; portado do mikktspace.c - Copyright (C) 2011 by Morten S. Mikkelsen (licença zlib)
+- TripoSR (https://github.com/VAST-AI-Research/TripoSR), de onde vem a conta portada para o motor -
+  Copyright (c) 2024 Tripo AI & Stability AI
+
+OpenNL (dentro do xatlas):
+
+Copyright (c) 2004-2010, Bruno Levy
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+* Redistributions of source code must retain the above copyright notice,
+this list of conditions and the following disclaimer.
+* Redistributions in binary form must reproduce the above copyright notice,
+this list of conditions and the following disclaimer in the documentation
+and/or other materials provided with the distribution.
+* Neither the name of the ALICE Project-Team nor the names of its
+contributors may be used to endorse or promote products derived from this
+software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE
+LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+POSSIBILITY OF SUCH DAMAGE.
+
+O add-on "Aplicar movimento" para o Blender (recursos/blender/movimento.py) e o script do cabelo em tiras
+(recursos/blender/cabelo.py) são da EvMach, sob a GPL-3.0-or-later.
+
+Baixados só quando você pede, direto da origem, com o hash conferido, cada um com a própria licença:
+
+- modelos de linguagem (tela Modelos): a licença aparece na página de origem de cada um;
+- modelos Whisper, da OpenAI (MIT);
+- VoxCPM2, da OpenBMB, para a voz local (Apache-2.0);
+- ACE-Step 1.5 Turbo, da ACE Studio e da StepFun, para a música (MIT), convertido para GGUF pelo projeto audio.cpp;
+- MOSS-SoundEffect v2, da OpenMOSS e da MOSS AI, para os efeitos sonoros (Apache-2.0), convertido para GGUF pelo projeto audio.cpp;
+- audio.cpp, que roda o VoxCPM2, o ACE-Step e o MOSS-SoundEffect - Copyright 2026 ShugoAI LLC (Apache-2.0; a licença vem na pasta do programa);
+- TripoSR (MIT);
+- TRELLIS.2, da Microsoft (MIT) - Copyright (c) Microsoft Corporation;
+- BiRefNet, que recorta o fundo das imagens e acha a pessoa nos vídeos (MIT), baixado sozinho ou com o TRELLIS.2 - Copyright (c) 2024 ZhengPeng;
+- DINOv3, da Meta, usado pelo TRELLIS.2: DINOv3 License (https://ai.meta.com/resources/models-and-libraries/dinov3-license).
+  O motor não o distribui: baixa da origem depois de a pessoa aceitar a licença na tela. Permite uso comercial; proíbe
+  uso militar, bélico, nuclear, de espionagem e em armas de fogo ou ilegais, uso por quem está sob sanções e engenharia
+  reversa; quem redistribuir os pesos precisa entregar junto uma cópia da licença;
+- as bibliotecas do trellis.cpp e do ggml (MIT) e as do NVIDIA CUDA Runtime (cublas, cublasLt, cudart e cufft), estas sob o
+  NVIDIA CUDA Toolkit EULA (https://docs.nvidia.com/cuda/eula/index.html);
+- stable-diffusion.cpp, que gera as imagens (https://github.com/leejet/stable-diffusion.cpp, MIT) - Copyright (c) 2023
+  leejet. O pacote oficial traz também o ggml (MIT) - Copyright (c) 2023-2026 The ggml authors; a libwebp e a libwebm
+  (BSD de 3 cláusulas) - Copyright (c) 2010, Google Inc.; e a BoringSSL (Apache-2.0). Os textos vêm na pasta do programa;
+- modelos de imagem livres (Apache-2.0), da Alibaba: Z-Image-Turbo, Qwen-Image-2512, Qwen-Image-Edit-2511, Qwen3, Qwen2.5-VL
+  e Qwen3-VL;
+- modelos de imagem com restrições, baixados da origem só depois de a pessoa aceitar a licença na tela (docs/IMAGENS.md):
+  Qwen-Image-2.1 e 2.1-Turbo, da Alibaba (Qwen Research License: não comercial); Pony Diffusion V6 XL, da PurpleSmartAI
+  (Fair AI Public License 1.0-SD modificada); MiniMax-H3-Image, da MiniMax, e o leitor de texto P-H3-Image, da Pruna AI
+  (MiniMax-H3 Community License: não vale na União Europeia, no Reino Unido, na Coreia do Sul e nos Estados Unidos);
+  LTX-2.3, da Lightricks (LTX-2 Community License); Gemma 3, da Google (Gemma Terms of Use);
+- RIFE 4.26, que aumenta os quadros de um vídeo (https://github.com/hzwer/Practical-RIFE, MIT) - Copyright (c) hzwer, e o
+  rife-ncnn-vulkan, que o roda (https://github.com/TNTwise/rife-ncnn-vulkan, MIT) - Copyright (c) 2021 nihui. O texto vem na
+  pasta do programa, com a vcomp140.dll, da Microsoft (parte redistribuível do Visual C++);
+- modelos de vídeo livres (docs/VIDEO.md), todos Apache-2.0: Wan2.2 TI2V 5B, Wan2.1 VACE 1.3B e 14B, da Alibaba (Wan-AI);
+  FastWan2.2 TI2V 5B, do FastVideo (Hao AI Lab), feito a partir do Wan2.2; UMT5-XXL, da Google, que lê o texto. Convertidos
+  para GGUF por QuantStack, PatiPix, calcuis e city96, e os decodificadores por Comfy-Org. O LTX-2.3 é o mesmo das imagens;
+- MediaPipe Pose Landmarker (BlazePose GHUM 3D), da Google, o padrão do vídeo para animação (Apache-2.0):
+  https://huggingface.co/litert-community/MediaPipe-PoseLandmarker-Heavy. Quem o roda é código do próprio motor-llm;
+- o GEM-X, opcional no vídeo para animação, baixado da origem só depois de a pessoa aceitar a licença na tela (docs/ANIMACAO.md):
+  modelos: GEM-X, da NVIDIA (https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/):
+  Licensed by NVIDIA Corporation under the NVIDIA Open Model License;
+  o leitor de pontos dele e o SAM 3D Body usam o DINOv3, da Meta (DINOv3 License, acima); SAM 3D Body, da Meta (SAM License,
+  https://github.com/facebookresearch/sam-3d-body/blob/main/LICENSE: permite uso comercial, com as mesmas proibições do
+  DINOv3); MHR, da Meta (Apache-2.0); YOLOX, da Megvii (Apache-2.0).
+  Convertidos para GGUF pelo projeto LocalAI.
+  O programa que roda o GEM-X (movimento.exe) não faz parte do motor: é outro programa, no arquivo movimento.zip
+  que pode vir ao lado dele, e só é instalado depois do mesmo aceite.
+  Os textos inteiros das licenças estão no movimento.zip e, depois de instalado, em dados\movimento\programa\LICENCAS.txt:
+  - gem-x.cpp (https://github.com/localai-org/gem-x.cpp, Apache-2.0) - Copyright 2026 gem-x.cpp contributors, com partes do GEM-X e
+    do SOMA (Apache-2.0) - Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. Modificado: leitura de arquivos acima de 2 GB e
+    registro do Vulkan no Windows (ferramentas/movimento/movimento-windows.patch)
+    e, dentro dele:
+    - sam3d.cpp (Apache-2.0) - Copyright 2026 sam3d.cpp contributors, modificado do mesmo jeito
+      Partes adaptadas do SAM 3D Body e do DINOv3 - Copyright (c) Meta Platforms, Inc. and affiliates - seguem a SAM License e a
+      DINOv3 License, não a AGPL nem a Apache. Por isso o movimento.exe é um programa à parte, só chamado pelo motor-llm.
+    - ggml (MIT) - Copyright (c) 2023-2026 The ggml authors
+    - YOLOX (Apache-2.0) - Copyright 2021 Megvii, Inc.; ByteTrack (MIT) - Copyright 2021 Yifu Zhang
+    - MHR (Apache-2.0) e Momentum (MIT), da Meta; Fast-SAM-3D-Body (MIT); trellis2cpp (MIT) - Copyright (c) 2026 rms80
+    - contas portadas do OpenCV, do PyTorch, do PyTorch3D, do RoMa e do timm, cada uma com a sua licença em LICENCAS.txt

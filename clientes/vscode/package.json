@@ -1,0 +1,32 @@
+{
+  "name": "motor-llm",
+  "displayName": "EvMach Motor LLM",
+  "description": "Os modelos do EvMach Motor LLM, rodando nesta máquina, no chat e no agente do VS Code.",
+  "version": "0.1.0",
+  "publisher": "evmach",
+  "license": "SEE LICENSE IN LICENSE",
+  "engines": { "vscode": "^1.127.0" },
+  "categories": ["AI", "Chat"],
+  "extensionKind": ["ui", "workspace"],
+  "main": "./extensao.js",
+  "activationEvents": ["onStartupFinished", "onLanguageModelChatProvider:motor-llm"],
+  "contributes": {
+    "languageModelChatProviders": [{ "vendor": "motor-llm", "displayName": "EvMach Motor LLM" }],
+    "commands": [{ "command": "motorLlm.verificar", "title": "Motor LLM: verificar a conexão" }],
+    "configuration": {
+      "title": "EvMach Motor LLM",
+      "properties": {
+        "motorLlm.endereco": {
+          "type": "string",
+          "default": "http://127.0.0.1:47951",
+          "description": "O endereço da API do motor (tela Conexões do EvMach Motor LLM)."
+        },
+        "motorLlm.pensar": {
+          "type": "boolean",
+          "default": false,
+          "description": "Deixa o modelo raciocinar antes de responder (mais devagar; só nos modelos que sabem)."
+        }
+      }
+    }
+  }
+}

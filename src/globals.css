@@ -1,0 +1,50 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+/* Tokens (primitivos + semânticos + @theme) na FONTE ÚNICA do design system.
+   NÃO redeclarar --primary/--accent aqui. Ver pacotes/ui/styles/theme.css. */
+@import '@evmach/ui/styles/theme.css';
+@import './evmach-tokens.css';
+/* Classes que só existem dentro do @evmach/ui: sem esta linha o Tailwind (que ignora node_modules) não as
+   gera e o componente sai sem estilo. */
+@source "../pacotes/ui/src/**/*.{ts,tsx}";
+/* O Rust (target tem milhares de arquivos), os modelos e as referências não têm classe nenhuma: fora da varredura. */
+@source not "../target";
+@source not "../motor";
+@source not "../nucleo";
+@source not "../app";
+@source not "../portable";
+@source not "../referencias-modelos";
+@source not "../.venv-referencia";
+@config '../tailwind.config.ts';
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    position: relative;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(circle at top left,  rgba(5, 172, 214, 0.06), transparent 32%),
+      radial-gradient(circle at top right, rgba(0, 61, 122, 0.08), transparent 26%);
+    z-index: -1;
+    pointer-events: none;
+  }
+}
+
+/* Barra de título do app (janela sem moldura): a área arrastável vira barra de título do Windows (arrastar,
+   duplo clique maximiza, Snap). Botões e controles dentro dela precisam sair da região. */
+.regiao-arrastavel {
+  app-region: drag;
+  -webkit-app-region: drag;
+}
+.regiao-livre {
+  app-region: no-drag;
+  -webkit-app-region: no-drag;
+}
