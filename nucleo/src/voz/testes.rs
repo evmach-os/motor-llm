@@ -445,6 +445,8 @@ fn o_motor_local_recebe_a_referencia_certa() {
 
 #[test]
 fn o_padrao_pode_ser_um_nivel() {
+    let gb = 1 << 30;
+    crate::nivel::MAQUINA_DE_TESTE.set(Some(crate::nivel::Maquina { ram_total: 32 * gb, ram_livre: 20 * gb, commit_livre: 40 * gb, ..Default::default() }));
     let dir = pasta("nivel");
     let v = abrir(&dir, 0);
     let motor = |nome, ram| Arc::new(MotorFalso { uso: Uso { vram: 0, ram, medido: true }, ..MotorFalso::novo(nome) });

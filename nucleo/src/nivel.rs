@@ -358,6 +358,12 @@ pub fn esperar_memoria<T>(parar: &dyn Fn() -> bool, avisar: &dyn Fn(&str), escol
     }
 }
 
+#[cfg(test)]
+thread_local! {
+    /// A máquina que [`Conta::agora`] vê nesta thread: o teste não depende da memória livre de onde roda.
+    pub(crate) static MAQUINA_DE_TESTE: std::cell::Cell<Option<Maquina>> = const { std::cell::Cell::new(None) };
+}
+
 /// A conta de uma das memórias: `sobra = livre + do_motor − margem − jogo − outros`.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Serialize)]
 pub struct Lado {
@@ -387,6 +393,10 @@ pub struct Conta {
 
 impl Conta {
     pub fn agora(dispositivo: &str, do_motor: &Uso, outros: &Uso) -> Self {
+        #[cfg(test)]
+        if let Some(m) = MAQUINA_DE_TESTE.get() {
+            return Self::calcular(&m, &Reserva::default(), String::new(), do_motor, outros);
+        }
         let r = RESERVA.read().unwrap().clone();
         // quem pediu a memória pelo contrato é o jogo: a reserva fixa da configuração não se soma à dele
         let aberto = Some(jogo_aberto(&r.jogos)).filter(|j| !j.is_empty()).unwrap_or_else(quem_reservou);
