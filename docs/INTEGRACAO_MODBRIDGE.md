@@ -1,6 +1,6 @@
 # Integração com o modbridge: cliente opcional do motor-llm
 
-> Como dar aos scripts do **[ModBridge](https://github.com/evmach-games/modbridge)** acesso ao **motor-llm**
+> Como dar aos scripts do **[ModBridge](https://github.com/evmach-os/modbridge)** acesso ao **motor-llm**
 > com uma biblioteca pronta (`ModBridge.Llm`) e métodos de uma linha: conversa, sessões, imagem e quadros da
 > captura, JSON tipado, ferramentas e as ferramentas internas do motor (conta, data, busca). Tudo é **opcional**. Sem o motor, os scripts seguem funcionando, e o
 > projeto que quiser IA conversa com o modelo local sem escrever cliente gRPC nem classes de contrato.

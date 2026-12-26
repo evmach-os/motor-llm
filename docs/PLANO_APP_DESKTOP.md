@@ -266,7 +266,7 @@ app funciona na CPU enquanto a GPU nativa não fica pronta. A E7 só depende da 
 
 ## 9. O modbridge (análise para o guia)
 
-[ModBridge](https://github.com/evmach-games/modbridge): a API única para controlar jogos por mod. Tem um bridge em Rust
+[ModBridge](https://github.com/evmach-os/modbridge): a API única para controlar jogos por mod. Tem um bridge em Rust
 (sidecar), shims dentro de cada jogo e o host em C# (.NET 10) que roda scripts com recarga a quente.
 Só leitura daqui.
 

@@ -4,14 +4,14 @@
 imagens, modelos 3D, música e efeitos sonoros no seu PC, e os oferece a outros programas por gRPC. É um app para Windows (`MotorLLM.exe`), com um motor de
 inferência próprio, escrito em Rust.
 
-**O objetivo principal é ser a IA do [ModBridge](https://github.com/evmach-games/modbridge)**, que controla jogos por mod: é ele quem faz os personagens
+**O objetivo principal é ser a IA do [ModBridge](https://github.com/evmach-os/modbridge)**, que controla jogos por mod: é ele quem faz os personagens
 pensarem, ouvirem e falarem em tempo real, sem mandar nada para fora do computador. Mas o motor não depende do ModBridge, e
 qualquer programa pode usá-lo pelo mesmo contrato.
 
 > **Situação: protótipo utilizável.** O contrato pode crescer, e só Windows é suportado.
 
 *In English: a local AI engine for Windows, written in Rust. It serves language models, text-to-speech, speech-to-text, image, 3D, music
-and sound-effect generation to other programs over gRPC. Its main consumer is [ModBridge](https://github.com/evmach-games/modbridge). The interface and docs are in
+and sound-effect generation to other programs over gRPC. Its main consumer is [ModBridge](https://github.com/evmach-os/modbridge). The interface and docs are in
 Brazilian Portuguese.*
 
 ## O que faz

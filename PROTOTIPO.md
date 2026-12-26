@@ -5,7 +5,7 @@
 | **Status** | utilizável:<br>• app de PC com motor próprio e GPU nativa;<br>• gRPC local;<br>• imagem e quadros ao vivo;<br>• JSON por esquema e ferramentas;<br>• cliente C# opcional para o modbridge, com guia.<br>Plano `docs/PLANO_APP_DESKTOP.md` E0–E9 entregue em 19/12/2026 |
 | **Tipo** | programa (app de PC: `portable\MotorLLM.exe`) + motor de inferência em Rust |
 | **Criado em** | 2026-11-03 (estudo do motor) · app de PC desde 2026-12-19 |
-| **Produto relacionado na plataforma** | consumidor principal: [ModBridge](https://github.com/evmach-games/modbridge) |
+| **Produto relacionado na plataforma** | consumidor principal: [ModBridge](https://github.com/evmach-os/modbridge) |
 
 ## Hipótese
 
