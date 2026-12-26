@@ -1195,7 +1195,7 @@ dependencies = [
 
 [[package]]
 name = "fala"
-version = "0.1.0"
+version = "0.0.0"
 dependencies = [
  "cc",
  "serde_json",
@@ -2446,7 +2446,7 @@ checksum = "fc04a4c58212d57930a24bf47d3fa87485264a3a054e9c10e042eb373573ad3c"
 
 [[package]]
 name = "malha"
-version = "0.1.0"
+version = "0.0.0"
 dependencies = [
  "cc",
  "image",
@@ -2630,7 +2630,7 @@ dependencies = [
 
 [[package]]
 name = "motor"
-version = "0.1.0"
+version = "0.0.0"
 dependencies = [
  "anyhow",
  "cudarc",
@@ -2653,7 +2653,7 @@ dependencies = [
 
 [[package]]
 name = "motor-llm-app"
-version = "0.1.0"
+version = "0.0.0"
 dependencies = [
  "anyhow",
  "axum",
@@ -2771,7 +2771,7 @@ dependencies = [
 
 [[package]]
 name = "nucleo"
-version = "0.1.0"
+version = "0.0.0"
 dependencies = [
  "anyhow",
  "axum",
@@ -3492,7 +3492,7 @@ checksum = "263a3f48f01e7309e857138bd47f785585b4a005e8e56c6d2824ce91195999c3"
 
 [[package]]
 name = "protocolo"
-version = "0.1.0"
+version = "0.0.0"
 dependencies = [
  "prost",
  "protoc-bin-vendored",
@@ -5645,7 +5645,7 @@ dependencies = [
 
 [[package]]
 name = "xtask"
-version = "0.1.0"
+version = "0.0.0"
 dependencies = [
  "anyhow",
  "ureq",

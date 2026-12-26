@@ -47,7 +47,15 @@ function Exe-EmUso {
   try { [IO.File]::Open($exe, 'Open', 'ReadWrite', 'None').Dispose(); return $false } catch { return $true }
 }
 
+# A versão vem da tag (docs/VERSOES.md). Na release, a CI já a define; aqui, "0.2.0" na tag ou "0.2.0-3-gabc1234" depois dela.
+function Definir-Versao {
+  if ($env:MOTOR_VERSAO) { return }
+  $tag = cmd /c "git -C `"$aqui`" describe --tags --match v[0-9]* 2>nul"
+  if ($tag) { $env:MOTOR_VERSAO = "$tag".Substring(1) }
+}
+
 function Gerar-Portable {
+  Definir-Versao
   if (Exe-EmUso) { throw "o app está aberto ($exe): feche-o pela bandeja (Sair) antes de gerar a pasta portable" }
   Write-Host '== painel (vite build) ==' -ForegroundColor Cyan
   Push-Location $raiz

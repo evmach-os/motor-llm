@@ -47,7 +47,8 @@ com a sua própria chave.
 
 ## Usar
 
-1. Compile (abaixo) e abra `portable\EvMachMotorLLM.exe`. Não precisa instalar.
+1. Baixe o `.zip` da [última versão](https://github.com/evmach-os/motor-llm/releases/latest), extraia e abra o `EvMachMotorLLM.exe`. Não
+   precisa instalar. Para compilar o seu, veja abaixo.
 2. Em **Modelos**, abra "Modelos recomendados" e baixe um. O padrão é o Gemma 4 E2B, com cerca de 10 GB.
 3. Em **Configurações › Modelos padrão**, escolha o principal e a reserva de cada função.
 
@@ -69,6 +70,7 @@ Rust estável (MSVC), Visual Studio Build Tools com C++ e CMake, e Node.js 22 ou
 
 | Documento | Conteúdo |
 | --- | --- |
+| [docs/VERSOES.md](docs/VERSOES.md) | Como sai uma versão nova |
 | [PROTOTIPO.md](PROTOTIPO.md) | Guia completo: escopo, modelos suportados, decisões e medidas |
 | [BLOQUEIO-DE-CONTEUDO.txt](BLOQUEIO-DE-CONTEUDO.txt) | O que a plataforma bloqueia e como saber se a recusa foi dela ou do modelo |
 | [docs/VSCODE.md](docs/VSCODE.md) | O chat e o agente do VS Code com os modelos daqui |

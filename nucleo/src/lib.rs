@@ -77,7 +77,11 @@ use std::sync::{Arc, Mutex, RwLock};
 use std::time::{Duration, Instant};
 use tokio::sync::broadcast;
 
-pub const VERSAO_MOTOR: &str = env!("CARGO_PKG_VERSION");
+/// A versão vem da tag do Git, passada na compilação (docs/VERSOES.md).
+pub const VERSAO_MOTOR: &str = match option_env!("MOTOR_VERSAO") {
+    Some(v) => v,
+    None => "0.0.0-dev",
+};
 
 /// Chamar no começo do `main`, antes de qualquer thread: a numeração das placas do CUDA passa a ser a do
 /// barramento PCI — a mesma do NVML, do `nvidia-smi` e da tela (sem isso, o CUDA põe a mais rápida em 0).

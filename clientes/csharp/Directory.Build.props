@@ -9,5 +9,7 @@
     <!-- CS1591: membro público sem comentário XML (inclui o código gerado pelo Grpc.Tools). -->
     <NoWarn>$(NoWarn);CS1591</NoWarn>
     <Deterministic>true</Deterministic>
+    <!-- a versão vem da tag (docs/VERSOES.md) -->
+    <Version Condition="'$(MOTOR_VERSAO)' != ''">$(MOTOR_VERSAO)</Version>
   </PropertyGroup>
 </Project>

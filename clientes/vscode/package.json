@@ -2,7 +2,7 @@
   "name": "motor-llm",
   "displayName": "EvMach Motor LLM",
   "description": "Os modelos do EvMach Motor LLM, rodando nesta máquina, no chat e no agente do VS Code.",
-  "version": "0.1.0",
+  "version": "0.0.0",
   "publisher": "evmach",
   "license": "SEE LICENSE IN LICENSE",
   "engines": { "vscode": "^1.127.0" },

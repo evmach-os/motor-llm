@@ -33,6 +33,15 @@ fn main() {
     gravar_ico(&ico, &[16, 24, 32, 48, 64, 256].map(|lado| renderizar_svg(&simbolo, lado)));
     if std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("windows") {
         let mut recurso = winresource::WindowsResource::new();
+        println!("cargo:rerun-if-env-changed=MOTOR_VERSAO");
+        let versao = std::env::var("MOTOR_VERSAO").unwrap_or_else(|_| "0.0.0-dev".into());
+        // "1.2.3-beta.1" → 1.2.3.0, o formato numérico do Windows
+        let numeros: Vec<u64> = versao.split(['-', '+']).next().unwrap_or_default().split('.').map(|n| n.parse().expect("MOTOR_VERSAO: use 1.2.3")).collect();
+        let numerica = numeros.iter().chain(&[0; 4]).take(4).fold(0, |v, n| v << 16 | n);
+        recurso.set_version_info(winresource::VersionInfo::FILEVERSION, numerica);
+        recurso.set_version_info(winresource::VersionInfo::PRODUCTVERSION, numerica);
+        recurso.set("FileVersion", &versao);
+        recurso.set("ProductVersion", &versao);
         recurso.set_icon(&ico.to_string_lossy());
         recurso.set("ProductName", "EvMach Motor LLM (protótipo)");
         recurso.set("FileDescription", "EvMach Motor LLM");

@@ -5,8 +5,7 @@ use std::io::{Cursor, Write};
 use std::path::PathBuf;
 
 const PACOTE: &str = include_str!("../../clientes/vscode/package.json");
-const ARQUIVOS: [(&str, &str); 5] = [
-    ("package.json", PACOTE),
+const ARQUIVOS: [(&str, &str); 4] = [
     ("extensao.js", include_str!("../../clientes/vscode/extensao.js")),
     ("conversao.js", include_str!("../../clientes/vscode/conversao.js")),
     ("README.md", include_str!("../../clientes/vscode/README.md")),
@@ -14,14 +13,15 @@ const ARQUIVOS: [(&str, &str); 5] = [
 ];
 const ID: &str = "evmach.motor-llm";
 
-/// A versão da extensão que vem neste motor.
-pub fn versao() -> String {
-    serde_json::from_str::<Value>(PACOTE).ok().and_then(|p| p["version"].as_str().map(String::from)).unwrap_or_default()
+/// A versão da extensão que vem neste motor: a do próprio motor.
+pub fn versao() -> &'static str {
+    crate::VERSAO_MOTOR
 }
 
 /// O pacote que o VS Code instala: um zip com o manifesto dele e a pasta `extension`.
 pub fn vsix() -> Result<Vec<u8>, String> {
-    let p: Value = serde_json::from_str(PACOTE).map_err(|e| e.to_string())?;
+    let mut p: Value = serde_json::from_str(PACOTE).map_err(|e| e.to_string())?;
+    p["version"] = versao().into();
     let campo = |c: &str| p[c].as_str().unwrap_or_default().replace('&', "&amp;").replace('<', "&lt;").replace('"', "&quot;");
     let manifesto = format!(
         r#"<?xml version="1.0" encoding="utf-8"?>
@@ -60,6 +60,7 @@ pub fn vsix() -> Result<Vec<u8>, String> {
     };
     por("[Content_Types].xml", tipos)?;
     por("extension.vsixmanifest", &manifesto)?;
+    por("extension/package.json", &serde_json::to_string_pretty(&p).map_err(|e| e.to_string())?)?;
     for (nome, texto) in ARQUIVOS {
         por(&format!("extension/{nome}"), texto)?;
     }
@@ -125,6 +126,7 @@ mod testes {
         {
             assert!(z.by_name(n).is_ok(), "{n}");
         }
-        assert!(!super::versao().is_empty());
+        let p: serde_json::Value = serde_json::from_reader(z.by_name("extension/package.json").unwrap()).unwrap();
+        assert_eq!(p["version"], super::versao());
     }
 }

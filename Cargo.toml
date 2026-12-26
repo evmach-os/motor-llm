@@ -3,6 +3,8 @@ resolver = "3"
 members = ["motor", "fala", "malha", "xtask", "protocolo", "nucleo", "app"]
 
 [workspace.package]
+# A versão de verdade vem da tag (docs/VERSOES.md): esta não muda.
+version = "0.0.0"
 edition = "2024"
 rust-version = "1.89"
 license = "AGPL-3.0-only"
