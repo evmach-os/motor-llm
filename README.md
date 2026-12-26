@@ -99,6 +99,6 @@ Rust estável (MSVC), Visual Studio Build Tools com C++ e CMake, e Node.js 22 ou
 
 Veja [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) e [SECURITY.md](SECURITY.md).
 
-Licença dupla: **[AGPL-3.0](LICENSE)** ou licença comercial da EvMach. Os detalhes, com as permissões para programas que só usam o
+Licença dupla: **[AGPL-3.0](LICENSE)** ou licença comercial da Evmach Tecnologia Ltda. Os detalhes, com as permissões para programas que só usam o
 contrato, estão em [LICENCA.md](LICENCA.md). Terceiros: [AVISOS-DE-TERCEIROS.txt](AVISOS-DE-TERCEIROS.txt) e
 [LICENCAS-DEPENDENCIAS.txt](LICENCAS-DEPENDENCIAS.txt). Os modelos de IA têm licenças próprias, e alguns proíbem uso comercial.

@@ -45,7 +45,8 @@ fn main() {
         recurso.set_icon(&ico.to_string_lossy());
         recurso.set("ProductName", "EvMach Motor LLM (protótipo)");
         recurso.set("FileDescription", "EvMach Motor LLM");
-        recurso.set("CompanyName", "EvMach");
+        recurso.set("CompanyName", "Evmach Tecnologia Ltda");
+        recurso.set("LegalCopyright", "Copyright (C) 2026 Evmach Tecnologia Ltda. AGPL-3.0-only");
         recurso.set("OriginalFilename", "EvMachMotorLLM.exe");
         recurso.set("InternalName", "EvMachMotorLLM");
         println!("cargo:rerun-if-changed=programa.manifest");

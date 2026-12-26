@@ -71,7 +71,7 @@ ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 POSSIBILITY OF SUCH DAMAGE.
 
 O add-on "Aplicar movimento" para o Blender (recursos/blender/movimento.py) e o script do cabelo em tiras
-(recursos/blender/cabelo.py) são da EvMach, sob a GPL-3.0-or-later.
+(recursos/blender/cabelo.py) são da Evmach Tecnologia Ltda, sob a GPL-3.0-or-later.
 
 Baixados só quando você pede, direto da origem, com o hash conferido, cada um com a própria licença:
 
