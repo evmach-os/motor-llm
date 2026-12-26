@@ -1,4 +1,4 @@
-AVISOS DE TERCEIROS - EvMach Motor LLM
+AVISOS DE TERCEIROS - Motor LLM
 
 Este programa inclui o whisper.cpp / ggml (https://github.com/ggml-org/whisper.cpp), para transformar fala em texto:
 

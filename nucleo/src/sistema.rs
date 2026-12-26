@@ -408,7 +408,9 @@ Register-ScheduledTask -TaskPath '\EvMach-Prototipos\' -TaskName 'placa-soltar-m
 // ─── iniciar com o Windows ───────────────────────────────────────────────────────────────────────
 
 const CHAVE_RUN: &str = r"HKCU\Software\Microsoft\Windows\CurrentVersion\Run";
-const VALOR_RUN: &str = "EvMachMotorLLM";
+const VALOR_RUN: &str = "MotorLLM";
+/// O nome até a primeira versão pública: sem apagar, o programa abriria duas vezes.
+const VALOR_RUN_ANTIGO: &str = "EvMachMotorLLM";
 
 /// Liga/desliga a abertura com o Windows (já na bandeja). Só para este usuário (HKCU), sem administrador.
 pub fn iniciar_com_windows(ligar: bool) -> Result<(), String> {
@@ -422,6 +424,9 @@ pub fn iniciar_com_windows(ligar: bool) -> Result<(), String> {
             sem_janela(std::process::Command::new("reg").args(["delete", CHAVE_RUN, "/v", VALOR_RUN, "/f"])).output()
         }
         .map_err(|e| e.to_string())?;
+        if s.status.success() || !ligar {
+            let _ = sem_janela(std::process::Command::new("reg").args(["delete", CHAVE_RUN, "/v", VALOR_RUN_ANTIGO, "/f"])).output();
+        }
         // apagar o que não existe também é "desligado"
         if s.status.success() || !ligar { Ok(()) } else { Err(String::from_utf8_lossy(&s.stderr).trim().to_string()) }
     }
@@ -429,6 +434,17 @@ pub fn iniciar_com_windows(ligar: bool) -> Result<(), String> {
     {
         let _ = ligar;
         Ok(())
+    }
+}
+
+/// Quem ligou a abertura com o Windows no nome antigo passa para o novo, com o caminho deste executável.
+pub fn atualizar_inicio_com_windows() {
+    #[cfg(windows)]
+    {
+        let antigo = sem_janela(std::process::Command::new("reg").args(["query", CHAVE_RUN, "/v", VALOR_RUN_ANTIGO])).output();
+        if antigo.is_ok_and(|s| s.status.success()) {
+            let _ = iniciar_com_windows(true);
+        }
     }
 }
 

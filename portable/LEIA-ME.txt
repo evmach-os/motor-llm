@@ -1,9 +1,9 @@
-﻿EvMach Motor LLM (protótipo) — o mestre dos modelos de linguagem desta máquina
+﻿Motor LLM — o mestre dos modelos de linguagem desta máquina
 ================================================================================
 
 USAR
   1. Copie esta pasta inteira para onde quiser (não precisa instalar nada).
-  2. Execute EvMachMotorLLM.exe.
+  2. Execute MotorLLM.exe.
   3. Na tela Modelos, baixe o Gemma 4 E2B (cerca de 10 GB) se a pasta dados\modelos ainda não o tiver.
 
 OUTROS MODELOS (Hugging Face)
@@ -48,7 +48,7 @@ O QUE PRECISA NA MÁQUINA
     Sem placa compatível, os modelos rodam na CPU (mais devagar).
 
 LEVAR PARA OUTRA MÁQUINA
-  Basta o EvMachMotorLLM.exe (e este LEIA-ME): não tem DLL nem instalador. O runtime do C vai dentro do .exe,
+  Basta o MotorLLM.exe (e este LEIA-ME): não tem DLL nem instalador. O runtime do C vai dentro do .exe,
   e a placa de vídeo usa o driver da NVIDIA que já está na máquina.
   Com os dados junto do programa, leve também a pasta dados\.
   O movimento.zip, ao lado, é opcional: o programa do GEM-X, para tirar animação de vídeos, com as licenças dele.

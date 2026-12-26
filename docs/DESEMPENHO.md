@@ -1,6 +1,6 @@
 # Desempenho do Motor LLM (Windows nativo)
 
-> Medido em 19/12/2026, no app (`portable\EvMachMotorLLM.exe`) ou nos testes do núcleo, sempre com o
+> Medido em 19/12/2026, no app (`portable\MotorLLM.exe`) ou nos testes do núcleo, sempre com o
 > registro do pedido em `nenhum` (a velocidade que os outros programas têm pelo gRPC). Máquina: Xeon
 > E5-2680 v4 (14 núcleos), 64 GB, RTX 3080 Ti (12 GB, sm_86) e GTX 1660 SUPER (6 GB, sm_75), driver CUDA 13.
 > Modelo: `google/gemma-4-E2B-it`, salvo indicação.

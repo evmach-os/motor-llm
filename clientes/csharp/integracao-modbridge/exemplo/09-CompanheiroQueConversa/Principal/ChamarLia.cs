@@ -18,7 +18,7 @@ public sealed class ChamarLia : ModScript
         }
         else
         {
-            ctx.Log.Warn("motor-llm fora do ar: a Lia responde frases prontas (abra o EvMachMotorLLM.exe para ela conversar).");
+            ctx.Log.Warn("motor-llm fora do ar: a Lia responde frases prontas (abra o MotorLLM.exe para ela conversar).");
         }
 
         var caps = ctx.Session.Capabilities;

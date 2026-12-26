@@ -1,7 +1,7 @@
 # 09 — Companheiro que conversa
 
 A **Lia** segue o jogador e conversa de verdade: quando o jogador interage com ela ou escreve no chat, a fala sai
-do **motor-llm** (o app `EvMachMotorLLM.exe`, que roda o modelo nesta máquina). A ação **olhar-a-tela** faz ela
+do **motor-llm** (o app `MotorLLM.exe`, que roda o modelo nesta máquina). A ação **olhar-a-tela** faz ela
 comentar o que está na tela do jogo, pela captura do bridge.
 
 O motor é **opcional**: sem ele, a Lia responde frases prontas e o projeto roda igual — inclusive contra o `mock`.

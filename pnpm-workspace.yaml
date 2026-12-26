@@ -54,6 +54,8 @@ overrides:
   # caminhos, o principal ← minimatch@10.2.5 ← eslint@10.5.0 (dependência legítima de
   # pacotes/eslint-config). Remover quando o eslint trouxer minimatch já corrigido.
   brace-expansion: ^5.0.9
+  # O mermaid 11 ainda pede a 0.16; o aviso do Dependabot vale até a 0.18.1. Remover quando o mermaid subir.
+  katex: ^0.18.2
 
 # Scripts de build de dependências (pnpm 11). true = pode rodar postinstall.
 allowBuilds:

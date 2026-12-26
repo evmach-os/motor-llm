@@ -197,7 +197,7 @@ impl Tresd {
             let e = e.to_string();
             if e == motor::triposr::CANCELADA { cancelada() } else { interno(e) }
         })?;
-        std::fs::write(pasta.join("modelo.glb"), malha.glb("EvMach Motor LLM (TripoSR)")).map_err(|e| interno(format!("não deu para gravar o modelo: {e}")))
+        std::fs::write(pasta.join("modelo.glb"), malha.glb("Motor LLM (TripoSR)")).map_err(|e| interno(format!("não deu para gravar o modelo: {e}")))
     }
 
     fn rodar_trellis(&self, t: &Tarefa3d, m: &'static ModeloLocal, parar: &dyn Fn() -> bool) -> Result<(), Falha> {

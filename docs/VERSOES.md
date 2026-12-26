@@ -13,7 +13,7 @@ git push origin v0.2.0
 
 A CI ([versao.yml](../.github/workflows/versao.yml)) roda os testes, compila com essa versão e publica a release com:
 
-- `EvMachMotorLLM-0.2.0-windows-x64.zip`: o programa, o LEIA-ME e as licenças;
+- `MotorLLM-0.2.0-windows-x64.zip`: o programa, o LEIA-ME e as licenças;
 - `SHA256SUMS.txt`: para conferir o download;
 - as notas, montadas com os PRs desde a versão anterior.
 

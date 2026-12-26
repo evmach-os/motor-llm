@@ -13,7 +13,7 @@ use tray_icon::menu::{Menu, MenuEvent, MenuItem, PredefinedMenuItem};
 use tray_icon::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent};
 use wry::{WebContext, WebViewBuilder};
 
-pub const TITULO: &str = "EvMach Motor LLM (protótipo)";
+pub const TITULO: &str = "Motor LLM";
 
 const ICONE_JANELA: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/icone-64.rgba"));
 const ICONE_BANDEJA: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/icone-32.rgba"));

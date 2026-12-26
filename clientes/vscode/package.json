@@ -1,7 +1,7 @@
 {
   "name": "motor-llm",
-  "displayName": "EvMach Motor LLM",
-  "description": "Os modelos do EvMach Motor LLM, rodando nesta máquina, no chat e no agente do VS Code.",
+  "displayName": "Motor LLM",
+  "description": "Os modelos do Motor LLM, rodando nesta máquina, no chat e no agente do VS Code.",
   "version": "0.0.0",
   "publisher": "evmach",
   "license": "SEE LICENSE IN LICENSE",
@@ -11,15 +11,15 @@
   "main": "./extensao.js",
   "activationEvents": ["onStartupFinished", "onLanguageModelChatProvider:motor-llm"],
   "contributes": {
-    "languageModelChatProviders": [{ "vendor": "motor-llm", "displayName": "EvMach Motor LLM" }],
+    "languageModelChatProviders": [{ "vendor": "motor-llm", "displayName": "Motor LLM" }],
     "commands": [{ "command": "motorLlm.verificar", "title": "Motor LLM: verificar a conexão" }],
     "configuration": {
-      "title": "EvMach Motor LLM",
+      "title": "Motor LLM",
       "properties": {
         "motorLlm.endereco": {
           "type": "string",
           "default": "http://127.0.0.1:47951",
-          "description": "O endereço da API do motor (tela Conexões do EvMach Motor LLM)."
+          "description": "O endereço da API do motor (tela Conexões do Motor LLM)."
         },
         "motorLlm.pensar": {
           "type": "boolean",

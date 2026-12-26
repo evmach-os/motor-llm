@@ -1,5 +1,5 @@
 @echo off
-rem Remove so o TripoSR (e o que ele baixou) do EvMach Motor LLM. Deixe este arquivo ao lado do EvMachMotorLLM.exe.
+rem Remove so o TripoSR (e o que ele baixou) do Motor LLM. Deixe este arquivo ao lado do MotorLLM.exe.
 set "MOTOR_PASTA=%~dp0"
 set "MOTOR_ESTE=%~f0"
 powershell -NoProfile -ExecutionPolicy Bypass -Command "$t=[IO.File]::ReadAllText($env:MOTOR_ESTE); $m='#'+'INICIO#'; & ([scriptblock]::Create($t.Substring($t.IndexOf($m)+$m.Length)))"
@@ -7,8 +7,8 @@ if not defined MOTOR_SEM_PAUSA pause
 exit /b
 #INICIO#
 $alvo = Join-Path $env:MOTOR_PASTA 'dados\3d\triposr'
-if (-not (Test-Path -LiteralPath (Join-Path $env:MOTOR_PASTA 'EvMachMotorLLM.exe'))) {
-  Write-Host 'Coloque este arquivo na mesma pasta do EvMachMotorLLM.exe e abra de novo. Nada foi apagado.' -ForegroundColor Yellow; return
+if (-not (Test-Path -LiteralPath (Join-Path $env:MOTOR_PASTA 'MotorLLM.exe'))) {
+  Write-Host 'Coloque este arquivo na mesma pasta do MotorLLM.exe e abra de novo. Nada foi apagado.' -ForegroundColor Yellow; return
 }
 if (-not (Test-Path -LiteralPath $alvo)) { Write-Host "O TripoSR não está nesta pasta ($alvo). Nada foi apagado."; return }
 $item = Get-Item -LiteralPath $alvo -Force

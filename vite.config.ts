@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { resolve } from 'path'
 
-// As telas do EvMach Motor LLM, embutidas no executável.
+// As telas do Motor LLM, embutidas no executável.
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: {

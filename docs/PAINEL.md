@@ -1,7 +1,7 @@
 # Painel de depuração do motor
 
 > **Hoje (19/12/2026), o painel é parte do app de PC.** As telas **Conversa** e **Depuração** do
-> `EvMachMotorLLM.exe` (React + @evmach/ui) fazem o que este documento descreve, e qualquer pedido pode ser
+> `MotorLLM.exe` (React + @evmach/ui) fazem o que este documento descreve, e qualquer pedido pode ser
 > depurado, inclusive os que chegam pelo gRPC com `detalhe = DEPURACAO`. O servidor antigo (`painel/`, porta
 > 8090), a página HTML e o motor como cliente gRPC (`trabalhador`) eram da fase de estudo. Foram removidos
 > em 19/12/2026, com cópia em `.backup/legado-fase-estudo-2026-12-19.zip`. Continuam valendo

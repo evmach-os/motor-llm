@@ -1,7 +1,7 @@
-//! EvMach Motor LLM — o app de PC: o MESTRE dos modelos de linguagem desta máquina. Janela própria (sem
+//! Motor LLM — o app de PC: o MESTRE dos modelos de linguagem desta máquina. Janela própria (sem
 //! navegador), bandeja, e o gRPC externo para outros programas (`\\.\pipe\motor-llm` e 127.0.0.1:47950).
 //!
-//!   EvMachMotorLLM.exe [--dados <pasta>] [--na-bandeja] [--sem-janela] [--porta-painel <n>]
+//!   MotorLLM.exe [--dados <pasta>] [--na-bandeja] [--sem-janela] [--porta-painel <n>]
 //!                      [--depuracao-remota <porta>]
 //!
 //! - Dados (configuração, modelos, registros): `dados\` ao lado do executável ou `%ProgramData%\Evmach\MotorLLM`. Na primeira
@@ -142,8 +142,11 @@ fn main() -> std::process::ExitCode {
         }
     };
     let _ = std::fs::write(&arquivo_porta, painel.port().to_string());
+    if a.janela && nucleo.comp.config().iniciar_com_windows {
+        nucleo::sistema::atualizar_inicio_com_windows();
+    }
     let url = format!("http://{painel}");
-    eprintln!("EvMach Motor LLM {} — painel {url} · dados {}", nucleo::VERSAO_MOTOR, nucleo.comp.dados.raiz.display());
+    eprintln!("Motor LLM {} — painel {url} · dados {}", nucleo::VERSAO_MOTOR, nucleo.comp.dados.raiz.display());
 
     let encerrar = {
         let (n, h) = (nucleo.clone(), execucao.handle().clone());

@@ -167,7 +167,7 @@ dotnet run --project host\src\ModBridge.Host -- --project host\examples\geral\09
 
 ## Os métodos prontos
 
-O motor roda no app `EvMachMotorLLM.exe`, na bandeja. A conexão é uma por processo (`MotorLlmClient.Shared`)
+O motor roda no app `MotorLLM.exe`, na bandeja. A conexão é uma por processo (`MotorLlmClient.Shared`)
 e sobrevive ao hot reload. Procura o motor, nesta ordem:
 1. o endereço explícito;
 2. o `MOTORLLM_ENDERECO`;

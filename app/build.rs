@@ -43,12 +43,12 @@ fn main() {
         recurso.set("FileVersion", &versao);
         recurso.set("ProductVersion", &versao);
         recurso.set_icon(&ico.to_string_lossy());
-        recurso.set("ProductName", "EvMach Motor LLM (protótipo)");
-        recurso.set("FileDescription", "EvMach Motor LLM");
+        recurso.set("ProductName", "Motor LLM");
+        recurso.set("FileDescription", "Motor LLM");
         recurso.set("CompanyName", "Evmach Tecnologia Ltda");
         recurso.set("LegalCopyright", "Copyright (C) 2026 Evmach Tecnologia Ltda. AGPL-3.0-only");
-        recurso.set("OriginalFilename", "EvMachMotorLLM.exe");
-        recurso.set("InternalName", "EvMachMotorLLM");
+        recurso.set("OriginalFilename", "MotorLLM.exe");
+        recurso.set("InternalName", "MotorLLM");
         println!("cargo:rerun-if-changed=programa.manifest");
         // Controles comuns 6: a janela que pergunta onde guardar os dados (src/onde.rs) só existe nessa versão. O winresource põe um
         // espaço antes do texto e troca os acentos; com `<?xml` ou acento, o Windows recusa o manifesto e o programa não abre.

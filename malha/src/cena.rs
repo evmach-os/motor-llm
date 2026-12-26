@@ -385,7 +385,7 @@ impl Cena {
         }
         bin.resize(bin.len().next_multiple_of(4), 0);
         let j = json!({
-            "asset": { "version": "2.0", "generator": "EvMach Motor LLM (otimizar para jogo)" },
+            "asset": { "version": "2.0", "generator": "Motor LLM (otimizar para jogo)" },
             "scene": 0,
             "scenes": [{ "nodes": [0] }],
             "nodes": [{ "mesh": 0 }],

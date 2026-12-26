@@ -5,7 +5,7 @@
 //
 //   node ferramentas\validar-app.mjs            (ou .\rodar.ps1 -Acao validar)
 //
-// Variáveis (opcionais): MOTOR_EXE (padrão ..\portable\EvMachMotorLLM.exe), PORTA_DEPURACAO (9471; se outro
+// Variáveis (opcionais): MOTOR_EXE (padrão ..\portable\MotorLLM.exe), PORTA_DEPURACAO (9471; se outro
 // programa já usa a porta, procura a próxima livre — e NUNCA age numa página que não seja a do Motor),
 // PLAYWRIGHT_PACOTE (package.json de onde vem o @playwright/test; padrão: a validação de UI da plataforma —
 // só o pacote é usado, nada é escrito lá).
@@ -20,7 +20,7 @@ const { chromium } = exigir('@playwright/test')
 
 const AQUI = dirname(fileURLToPath(import.meta.url))
 const RAIZ = join(AQUI, '..')
-const EXE = process.env.MOTOR_EXE ?? join(RAIZ, 'portable', 'EvMachMotorLLM.exe')
+const EXE = process.env.MOTOR_EXE ?? join(RAIZ, 'portable', 'MotorLLM.exe')
 const DADOS = join(dirname(EXE), 'dados')
 const IMAGEM = join(AQUI, 'amostras', 'casa.png')
 const CLIENTE = process.env.MOTOR_CLIENTE ?? join(RAIZ, 'target', 'release', 'examples', 'cliente_externo.exe')

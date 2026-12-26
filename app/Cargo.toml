@@ -5,10 +5,10 @@ edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 publish.workspace = true
-description = "EvMach Motor LLM — o app de PC: janela própria (WebView2), bandeja, o núcleo e o gRPC externo."
+description = "Motor LLM — o app de PC: janela própria (WebView2), bandeja, o núcleo e o gRPC externo."
 
 [[bin]]
-name = "EvMachMotorLLM"
+name = "MotorLLM"
 path = "src/main.rs"
 
 [dependencies]

@@ -1,4 +1,4 @@
-// Verificação da biblioteca ModBridge.Llm contra o motor-llm rodando (EvMachMotorLLM.exe aberto, com o Gemma 4).
+// Verificação da biblioteca ModBridge.Llm contra o motor-llm rodando (MotorLLM.exe aberto, com o Gemma 4).
 // Cada linha: OK/FALHOU/PULADO, o que foi testado e o que veio. Código de saída ≠ 0 se algo falhar (PULADO não
 // é falha: é o que depende de uma configuração do motor que está desligada).
 using System.Diagnostics;
@@ -284,12 +284,12 @@ if (Environment.GetEnvironmentVariable("TESTE_RECONEXAO") == "1")
 {
     await Passo("motor fecha e reabre: a sessão volta sozinha", async () =>
     {
-        var exe = Path.Combine(raiz, "portable", "EvMachMotorLLM.exe");
+        var exe = Path.Combine(raiz, "portable", "MotorLLM.exe");
         var porta = File.ReadAllText(Path.Combine(raiz, "portable", "dados", "motor-llm.instancia.porta")).Trim();
         var s = llm.Session("teste-cs-reconexao", system: "Responda em uma palavra.", defaults: new LlmParams { Temperature = 0, MaxTokens = 8 });
         var antes = await s.AskAsync("Diga: um.");
         using (var http = new HttpClient()) await http.PostAsync($"http://127.0.0.1:{porta}/api/janela/sair", null);
-        for (var i = 0; i < 40 && Process.GetProcessesByName("EvMachMotorLLM").Length > 0; i++) await Task.Delay(250);
+        for (var i = 0; i < 40 && Process.GetProcessesByName("MotorLLM").Length > 0; i++) await Task.Delay(250);
         string fechado;
         try
         {

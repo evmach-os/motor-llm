@@ -184,8 +184,8 @@ Gerado por ferramentas/gerar-licencas.py. Onde há mais de uma licença com OR, 
 - clsx 2.1.1 — MIT — https://github.com/lukeed/clsx#readme
 - cmdk 1.1.1 — MIT — https://github.com/pacocoursey/cmdk#readme
 - color_quant 1.1.0 — MIT — https://github.com/image-rs/color_quant.git
+- commander 15.1.0 — MIT — https://github.com/tj/commander.js#readme
 - commander 7.2.0 — MIT — https://github.com/tj/commander.js#readme
-- commander 8.3.0 — MIT — https://github.com/tj/commander.js#readme
 - compact_str 0.9.1 — MIT — https://github.com/ParkMyCar/compact_str
 - const-oid 0.10.3 — Apache-2.0 OR MIT — https://github.com/RustCrypto/formats
 - constant_time_eq 0.6.2 — CC0-1.0 OR MIT-0 OR Apache-2.0 — https://codeberg.org/cesarb/constant_time_eq
@@ -358,7 +358,7 @@ Gerado por ferramentas/gerar-licencas.py. Onde há mais de uma licença com OR, 
 - json-schema-traverse 0.4.1 — MIT — https://github.com/epoberezkin/json-schema-traverse#readme
 - json-stable-stringify-without-jsonify 1.0.1 — MIT — https://github.com/samn/json-stable-stringify
 - json5 2.2.3 — MIT — http://json5.org/
-- katex 0.16.47 — MIT — https://katex.org
+- katex 0.18.11 — MIT — https://katex.org
 - keyboard-types 0.7.0 — MIT OR Apache-2.0 — https://github.com/pyfisch/keyboard-types
 - keyv 5.6.0 — MIT — https://github.com/jaredwray/keyv
 - khroma 2.1.0 — Unknown — https://github.com/fabiospampinato/khroma#readme
@@ -3936,7 +3936,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ====================================================================================================
-Vale para: commander 7.2.0, commander 8.3.0
+Vale para: commander 15.1.0, commander 7.2.0
 ====================================================================================================
 
 (The MIT License)
@@ -9708,7 +9708,7 @@ SOFTWARE.
 [others]: https://github.com/json5/json5/contributors
 
 ====================================================================================================
-Vale para: katex 0.16.47
+Vale para: katex 0.18.11
 ====================================================================================================
 
 The MIT License (MIT)

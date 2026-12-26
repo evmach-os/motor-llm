@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | **Status** | utilizável:<br>• app de PC com motor próprio e GPU nativa;<br>• gRPC local;<br>• imagem e quadros ao vivo;<br>• JSON por esquema e ferramentas;<br>• cliente C# opcional para o modbridge, com guia.<br>Plano `docs/PLANO_APP_DESKTOP.md` E0–E9 entregue em 19/12/2026 |
-| **Tipo** | programa (app de PC: `portable\EvMachMotorLLM.exe`) + motor de inferência em Rust |
+| **Tipo** | programa (app de PC: `portable\MotorLLM.exe`) + motor de inferência em Rust |
 | **Criado em** | 2026-11-03 (estudo do motor) · app de PC desde 2026-12-19 |
 | **Produto relacionado na plataforma** | consumidor principal: [ModBridge](https://github.com/evmach-games/modbridge) |
 
@@ -18,7 +18,7 @@
 
 ## Como usar
 
-1. Copie `portable\` para onde quiser e execute **`EvMachMotorLLM.exe`**. Não precisa instalar nada; o
+1. Copie `portable\` para onde quiser e execute **`MotorLLM.exe`**. Não precisa instalar nada; o
    WebView2 já vem com o Windows.
 2. Na tela **Modelos**, baixe o Gemma 4 E2B (~10 GB) se `portable\dados\modelos` ainda não o tiver.
    Outros modelos vêm de **Adicionar do Hugging Face**: procure pelo nome (ou cole `dono/modelo`). O motor
@@ -52,7 +52,7 @@
 Toda opção da tela tem o "?" com para que serve, como configurar e um exemplo.
 
 ```powershell
-.\rodar.ps1 -Acao portable     # gera portable\EvMachMotorLLM.exe a partir do código (front + app)
+.\rodar.ps1 -Acao portable     # gera portable\MotorLLM.exe a partir do código (front + app)
 .\rodar.ps1 -Acao abrir        # abre o app
 .\rodar.ps1 -Acao testes       # cargo test + clippy + build/lint do painel
 .\rodar.ps1 -Acao validar      # ponta a ponta com o app rodando: telas, conversa, imagem, ferramenta, JSON, cliente gRPC externo

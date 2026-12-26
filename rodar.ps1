@@ -1,4 +1,4 @@
-﻿# EvMach Motor LLM — tudo NATIVO no Windows (sem Docker): o app de PC, o motor (CPU e GPU nativa) e as
+﻿# Motor LLM — tudo NATIVO no Windows (sem Docker): o app de PC, o motor (CPU e GPU nativa) e as
 # ferramentas de validação.
 #
 #   .\rodar.ps1                                   # abre o app (gera a pasta portable antes, se ainda não existe)
@@ -35,7 +35,7 @@ $ErrorActionPreference = 'Stop'
 $aqui = $PSScriptRoot
 $raiz = $aqui   # repo independente: o workspace pnpm é este próprio repo (pacotes/)
 $portable = Join-Path $aqui 'portable'
-$exe = Join-Path $portable 'EvMachMotorLLM.exe'
+$exe = Join-Path $portable 'MotorLLM.exe'
 $modelos = Join-Path $portable 'dados\modelos'
 $pastaModelo = Join-Path $modelos (($Modelo -split '/')[-1])
 $env:CUDA_DEVICE_ORDER = 'PCI_BUS_ID'
@@ -80,7 +80,7 @@ function Gerar-Portable {
   } finally { $ErrorActionPreference = $eapAntes; Pop-Location }
   New-Item -ItemType Directory -Force $portable | Out-Null
   if (Exe-EmUso) { throw "o app foi aberto durante o build ($exe): feche-o pela bandeja (Sair) e gere de novo" }
-  Copy-Item (Join-Path $aqui 'target\release\EvMachMotorLLM.exe') $exe -Force
+  Copy-Item (Join-Path $aqui 'target\release\MotorLLM.exe') $exe -Force
   Copy-Item (Join-Path $aqui 'LEIA-ME.portable.txt') (Join-Path $portable 'LEIA-ME.txt') -Force
   Copy-Item (Join-Path $aqui 'AVISOS-DE-TERCEIROS.txt') (Join-Path $portable 'AVISOS-DE-TERCEIROS.txt') -Force
   foreach ($f in 'BLOQUEIO-DE-CONTEUDO.txt', 'LICENSE', 'LICENCA.md', 'LICENCAS-DEPENDENCIAS.txt') { Copy-Item (Join-Path $aqui $f) (Join-Path $portable $f) -Force }

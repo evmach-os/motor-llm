@@ -1,7 +1,7 @@
 ﻿BLOQUEIO DE CONTEÚDO: FOI A PLATAFORMA OU O MODELO?
 ===================================================
 
-Quando a recusa é da plataforma (o EvMach Motor LLM), a mensagem SEMPRE começa assim:
+Quando a recusa é da plataforma (o Motor LLM), a mensagem SEMPRE começa assim:
 
   [Bloqueado pela plataforma EvMach, não pelo modelo]
 

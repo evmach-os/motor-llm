@@ -12,7 +12,7 @@ Windows 10/11 de 64 bits, com:
 - opcional: placa NVIDIA com driver 580 ou mais novo. O CUDA Toolkit só é preciso para mudar os kernels.
 
 ```powershell
-.\rodar.ps1 -Acao portable   # gera portable\EvMachMotorLLM.exe
+.\rodar.ps1 -Acao portable   # gera portable\MotorLLM.exe
 .\rodar.ps1 -Acao testes     # testes, clippy, build e lint das telas
 ```
 

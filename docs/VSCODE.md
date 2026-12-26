@@ -2,8 +2,8 @@
 
 ## Ligar
 
-1. Com o EvMach Motor LLM aberto, vá em **Conexões › VS Code › Instalar no VS Code** (ou baixe o `.vsix` e use “Instalar do VSIX…”).
-2. Recarregue o VS Code e escolha o modelo no seletor do chat. Se ele não aparecer, abra “Gerenciar modelos” e marque os do EvMach Motor LLM.
+1. Com o Motor LLM aberto, vá em **Conexões › VS Code › Instalar no VS Code** (ou baixe o `.vsix` e use “Instalar do VSIX…”).
+2. Recarregue o VS Code e escolha o modelo no seletor do chat. Se ele não aparecer, abra “Gerenciar modelos” e marque os do Motor LLM.
 
 Os modelos baixados aparecem sozinhos, com o contexto, a visão e o suporte a ferramentas de cada um. O comando **Motor LLM: verificar a conexão** diz o que está errado quando algo falha.
 

@@ -190,7 +190,7 @@ const PROGRAMA: [(&str, u64, &str); 2] = [
     ("LICENCAS.txt", 131_740, "348511d6f63e74c3ea45dce2c6dfd0a4870c81fdf03043c1c68500018948ad5f"),
     ("movimento.exe", 57_879_552, "516cc35447d32d6d22e1d08f56bd131046bd50b9a6ec0e59a59d77a40e7a75a4"),
 ];
-pub const SEM_PACOTE: &str = "Falta o movimento.zip, que vem com o motor. Ponha o arquivo .zip desta versão, sem extrair, na mesma pasta do EvMachMotorLLM.exe.";
+pub const SEM_PACOTE: &str = "Falta o movimento.zip, que vem com o motor. Ponha o arquivo .zip desta versão, sem extrair, na mesma pasta do MotorLLM.exe.";
 
 #[derive(Default, Clone)]
 pub(super) struct Baixando {

@@ -7,7 +7,7 @@
   temporária, aplica ali os passos 1–8 do docs\INTEGRACAO_MODBRIDGE.md e:
     1. compila o Scripting com a biblioteca, a cola, o exemplo 09 e as receitas do guia (0 erros);
     2. compila o exemplo pelo próprio ScriptCompiler (Roslyn), carrega num AssemblyLoadContext coletável, chama o
-       motor-llm (precisa do EvMachMotorLLM.exe aberto) e confere que o contexto é descarregado.
+       motor-llm (precisa do MotorLLM.exe aberto) e confere que o contexto é descarregado.
 
 .EXAMPLE
   .\validar-integracao.ps1
@@ -86,7 +86,7 @@ try {
   } else {
     Write-Host '== 2) ScriptCompiler + AssemblyLoadContext coletável + motor-llm =='
     dotnet run -c Release --no-build --project teste-roslyn\TesteRoslyn.csproj
-    if ($LASTEXITCODE -ne 0) { throw 'a prova pelo ScriptCompiler falhou (o EvMachMotorLLM.exe está aberto?)' }
+    if ($LASTEXITCODE -ne 0) { throw 'a prova pelo ScriptCompiler falhou (o MotorLLM.exe está aberto?)' }
   }
   Write-Host "integração OK contra $Modbridge (cópia em $Destino)" -ForegroundColor Green
 } finally { Pop-Location }

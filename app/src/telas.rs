@@ -20,7 +20,7 @@ pub enum PedidoJanela {
     Sair,
 }
 
-const SEM_TELAS: &str = "<!doctype html><meta charset=utf-8><title>EvMach Motor LLM</title>\
+const SEM_TELAS: &str = "<!doctype html><meta charset=utf-8><title>Motor LLM</title>\
 <body style=\"font-family:system-ui;padding:2rem\"><h1>As telas não foram construídas</h1>\
 <p>Gere o executável com <code>.\\rodar.ps1 -Acao portable</code> (ele constrói o painel antes).</p>\
 <p>O motor e o gRPC estão funcionando mesmo assim.</p></body>";
@@ -46,7 +46,7 @@ fn arquivo(caminho: &str) -> Response {
 /// `config.js` do executável: mesma origem, sem base de API.
 async fn config_js() -> Response {
     let corpo = format!(
-        "window.__APP_CONFIG__ = {{ API_URL: \"\", APP_NAME: \"EvMach Motor LLM\", APP_VERSION: \"{}\", APP_COMPANY: \"EvMach\", NO_APP: true }};",
+        "window.__APP_CONFIG__ = {{ API_URL: \"\", APP_NAME: \"Motor LLM\", APP_VERSION: \"{}\", APP_COMPANY: \"EvMach\", NO_APP: true }};",
         nucleo::VERSAO_MOTOR
     );
     ([(header::CONTENT_TYPE, "application/javascript; charset=utf-8")], corpo).into_response()

@@ -456,7 +456,7 @@ impl Online {
             Familia::OpenAi => vec![("authorization".to_string(), format!("Bearer {chave}"))],
         };
         if p.id == "openrouter" {
-            v.push(("x-title".into(), "EvMach Motor LLM".into()));
+            v.push(("x-title".into(), "Motor LLM".into()));
         }
         v
     }

@@ -47,7 +47,7 @@ fn livre(p: &Path) -> String {
     if r.is_ok() { format!("  ({} GB livres)", n / 1_000_000_000) } else { String::new() }
 }
 
-const TITULO: &str = "EvMach Motor LLM";
+const TITULO: &str = "Motor LLM";
 const PERGUNTA: &str = "Onde guardar os dados e os modelos?";
 const DETALHE: &str = "Configurações, conversas e os modelos baixados ficam nesta pasta. Um modelo pode ocupar mais de 10 GB: veja o espaço livre. \
     A pasta dos modelos pode ser trocada depois, em Configurações.";

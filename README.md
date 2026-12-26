@@ -1,7 +1,7 @@
 # motor-llm
 
 **A IA local do computador, num programa só.** O motor-llm roda modelos de linguagem, voz, transcrição de fala e geração de
-imagens, modelos 3D, música e efeitos sonoros no seu PC, e os oferece a outros programas por gRPC. É um app para Windows (`EvMachMotorLLM.exe`), com um motor de
+imagens, modelos 3D, música e efeitos sonoros no seu PC, e os oferece a outros programas por gRPC. É um app para Windows (`MotorLLM.exe`), com um motor de
 inferência próprio, escrito em Rust.
 
 **O objetivo principal é ser a IA do [ModBridge](https://github.com/evmach-games/modbridge)**, que controla jogos por mod: é ele quem faz os personagens
@@ -47,7 +47,7 @@ com a sua própria chave.
 
 ## Usar
 
-1. Baixe o `.zip` da [última versão](https://github.com/evmach-os/motor-llm/releases/latest), extraia e abra o `EvMachMotorLLM.exe`. Não
+1. Baixe o `.zip` da [última versão](https://github.com/evmach-os/motor-llm/releases/latest), extraia e abra o `MotorLLM.exe`. Não
    precisa instalar. Para compilar o seu, veja abaixo.
 2. Em **Modelos**, abra "Modelos recomendados" e baixe um. O padrão é o Gemma 4 E2B, com cerca de 10 GB.
 3. Em **Configurações › Modelos padrão**, escolha o principal e a reserva de cada função.
@@ -62,7 +62,7 @@ texto e necessária para gerar imagens, sons e para os modelos 3D TRELLIS.2.
 Rust estável (MSVC), Visual Studio Build Tools com C++ e CMake, e Node.js 22 ou mais novo.
 
 ```powershell
-.\rodar.ps1 -Acao portable   # telas + app → portable\EvMachMotorLLM.exe
+.\rodar.ps1 -Acao portable   # telas + app → portable\MotorLLM.exe
 .\rodar.ps1 -Acao testes     # testes, clippy e lint
 ```
 

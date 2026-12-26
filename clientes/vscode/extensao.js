@@ -1,4 +1,4 @@
-// Os modelos do EvMach Motor LLM no chat do VS Code (API pública `languageModelChatProviders`). O motor faz o trabalho; aqui
+// Os modelos do Motor LLM no chat do VS Code (API pública `languageModelChatProviders`). O motor faz o trabalho; aqui
 // só se traduz o pedido e a resposta.
 'use strict'
 const http = require('node:http')
@@ -31,7 +31,7 @@ function pedir(caminho, corpo, { prazo = 0, token } = {}) {
         falhar(new Error(m || `o motor respondeu ${res.statusCode}`))
       })
     })
-    req.on('error', (e) => falhar(e.code === 'ECONNREFUSED' ? new Error('O EvMach Motor LLM não está aberto (ou a API está desligada em Configurações).') : e))
+    req.on('error', (e) => falhar(e.code === 'ECONNREFUSED' ? new Error('O Motor LLM não está aberto (ou a API está desligada em Configurações).') : e))
     if (prazo) req.setTimeout(prazo, () => req.destroy(new Error('o motor não respondeu a tempo')))
     // fechar a conexão cancela a geração no motor
     const cancelar = token?.onCancellationRequested(() => req.destroy(new Error('cancelado')))

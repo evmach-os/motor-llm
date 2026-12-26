@@ -72,11 +72,11 @@ jobs:
         shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
-          $exe = (Get-Item portable\EvMachMotorLLM.exe).VersionInfo.ProductVersion
+          $exe = (Get-Item portable\MotorLLM.exe).VersionInfo.ProductVersion
           if ($exe -ne $env:MOTOR_VERSAO) { throw "o .exe diz $exe, e a versao e $env:MOTOR_VERSAO" }
-          $nome = "EvMachMotorLLM-$env:MOTOR_VERSAO-windows-x64"
+          $nome = "MotorLLM-$env:MOTOR_VERSAO-windows-x64"
           New-Item -ItemType Directory "saida\$nome" | Out-Null
-          foreach ($f in 'EvMachMotorLLM.exe', 'LEIA-ME.txt', 'LICENSE', 'LICENCA.md', 'AVISOS-DE-TERCEIROS.txt', 'LICENCAS-DEPENDENCIAS.txt', 'BLOQUEIO-DE-CONTEUDO.txt') {
+          foreach ($f in 'MotorLLM.exe', 'LEIA-ME.txt', 'LICENSE', 'LICENCA.md', 'AVISOS-DE-TERCEIROS.txt', 'LICENCAS-DEPENDENCIAS.txt', 'BLOQUEIO-DE-CONTEUDO.txt') {
             Copy-Item "portable\$f" "saida\$nome"
           }
           Compress-Archive "saida\$nome" "saida\$nome.zip"
@@ -116,4 +116,4 @@ jobs:
           fi
           previa=()
           case "$GITHUB_REF_NAME" in *-*) previa=(--prerelease) ;; esac
-          gh release create "$GITHUB_REF_NAME" ./*.zip SHA256SUMS.txt --verify-tag --title "EvMach Motor LLM ${GITHUB_REF_NAME#v}" --generate-notes "${previa[@]}"
+          gh release create "$GITHUB_REF_NAME" ./*.zip SHA256SUMS.txt --verify-tag --title "Motor LLM ${GITHUB_REF_NAME#v}" --generate-notes "${previa[@]}"

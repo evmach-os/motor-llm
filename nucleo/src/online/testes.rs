@@ -521,7 +521,7 @@ fn openai_think_no_texto_e_custo_do_openrouter() {
     assert_eq!((t.as_str(), pe.as_str()), ("Resposta", "hmm"));
     assert_eq!(r.fim.metricas.unwrap().custo_usd, 0.00042);
     let q = &srv.recebidos()[0];
-    assert_eq!(q.cabecalho("x-title"), Some("EvMach Motor LLM"));
+    assert_eq!(q.cabecalho("x-title"), Some("Motor LLM"));
     assert_eq!(q.json()["reasoning"]["enabled"], false);
 }
 

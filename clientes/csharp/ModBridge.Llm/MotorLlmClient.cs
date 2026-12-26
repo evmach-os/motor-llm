@@ -10,7 +10,7 @@ using MotorLlm.Protocolo.V1;
 namespace ModBridge.Llm;
 
 /// <summary>
-/// Cliente do motor-llm (o app <c>EvMachMotorLLM.exe</c>, que roda na bandeja). Uma conexão por processo
+/// Cliente do motor-llm (o app <c>MotorLLM.exe</c>, que roda na bandeja). Uma conexão por processo
 /// (<see cref="Shared"/>), que sobrevive à recarga dos scripts. Endereço: o explícito, senão
 /// <c>MOTORLLM_ENDERECO</c>, senão o pipe <c>motor-llm</c> e, se ele não responder, o TCP 127.0.0.1:47950.
 /// </summary>
@@ -144,7 +144,7 @@ public sealed partial class MotorLlmClient : IAsyncDisposable
                 }
             }
             throw new LlmUnavailableException(
-                $"O motor-llm não respondeu em {string.Join(" nem em ", candidatos.Select(c => c.ToString()))}. Abra o EvMachMotorLLM.exe (ele fica na bandeja).");
+                $"O motor-llm não respondeu em {string.Join(" nem em ", candidatos.Select(c => c.ToString()))}. Abra o MotorLLM.exe (ele fica na bandeja).");
         }
         finally
         {
