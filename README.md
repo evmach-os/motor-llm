@@ -1,6 +1,6 @@
-# motor-llm
+# Motor LLM
 
-**A IA local do computador, num programa só.** O motor-llm roda modelos de linguagem, voz, transcrição de fala e geração de
+**A IA local do computador, num programa só.** O Motor LLM roda modelos de linguagem, voz, transcrição de fala e geração de
 imagens, modelos 3D, música e efeitos sonoros no seu PC, e os oferece a outros programas por gRPC. É um app para Windows (`MotorLLM.exe`), com um motor de
 inferência próprio, escrito em Rust.
 
@@ -35,7 +35,7 @@ com a sua própria chave.
 
 ```
  jogo ──► ModBridge (scripts, companheira, Studio) ──┐
-                                                     ├── gRPC: \\.\pipe\motor-llm ou 127.0.0.1:47950 ──► motor-llm
+                                                     ├── gRPC: \\.\pipe\motor-llm ou 127.0.0.1:47950 ──► Motor LLM
  qualquer outro programa ────────────────────────────┘
 ```
 
