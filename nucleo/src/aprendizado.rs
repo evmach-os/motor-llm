@@ -3,7 +3,7 @@
 //! manda. O modelo de linguagem nunca é alterado: o que se aprende é uma lista de experiências por (modelo, tarefa),
 //! consultada na hora de cada decisão (vizinhos parecidos; não há treino nem pesos para ajustar).
 //!
-//! **Como decide** (os números são o desenho combinado; ver `docs/PLANO_ESCOLHER.md` §4):
+//! **Como decide** (os números são o desenho combinado; ver `docs/ESCOLHER.md` §4):
 //! 1. **Projeção.** O resumo do modelo (a saída da última camada no ponto da decisão: 1 536 a 2 560 números) vira
 //!    [`DIM`] números por uma matriz fixa de ±1/√DIM. Projeção aleatória preserva ângulos o bastante para dizer o
 //!    que é parecido, deixa 20 mil experiências em 20 MB e, com semente fixa, dá a mesma matriz em qualquer

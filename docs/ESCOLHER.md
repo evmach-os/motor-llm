@@ -1,6 +1,6 @@
-# Plano — nível 2 "Escolher" e menu "Aprendizado" no motor-llm
+# Nível 2 "Escolher" e menu "Aprendizado": como foi desenhado
 
-> Pedido: `docs/propostas/MOTOR-LLM-ESCOLHER.md`, no repositório do ModBridge (o desenho completo,
+> Pedido: `docs/desenho/MOTOR-LLM-ESCOLHER.md`, no repositório do ModBridge (o desenho completo,
 > com o lado do modbridge, em `APRENDIZADO-3-NIVEIS.md`, na mesma pasta). Este arquivo é a resposta do motor:
 > o que vale, o que mudou em relação à proposta e por quê. **Uma fase só**: tudo entra junto.
 

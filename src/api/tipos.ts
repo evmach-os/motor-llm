@@ -1481,7 +1481,7 @@ export interface ResultadoFerramenta {
   conteudo: string
 }
 
-// ─── nível 2: Escolher e o aprendizado por (modelo, tarefa) (docs/PLANO_ESCOLHER.md) ────────────
+// ─── nível 2: Escolher e o aprendizado por (modelo, tarefa) (docs/ESCOLHER.md) ────────────
 
 /** Como o motor explora (escolhe outra opção que não a melhor para descobrir se ela rende mais). */
 export type ModoExploracao = 'auto' | 'desligada' | 'treino'
@@ -1689,7 +1689,7 @@ export interface ResultadoDecisao {
   nota: string
 }
 
-// ─── Comparar modelos (docs/PLANO_COMPARAR.md §5 e §6) ──────────────────────────────────────────
+// ─── Comparar modelos (docs/COMPARAR.md §5 e §6) ──────────────────────────────────────────
 
 /** Um tipo de cenário do catálogo (GET /api/comparacao/catalogo). */
 export interface TipoCatalogo {

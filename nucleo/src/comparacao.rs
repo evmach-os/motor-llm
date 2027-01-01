@@ -1,7 +1,7 @@
 //! A tela "Comparar modelos": roda uma bateria de cenários (7 tipos, embutidos no executável + extras em
 //! `dados\comparacao\cenarios\*.json`) em vários modelos, confere cada resposta contra o esperado — sem modelo juiz —
 //! e grava tudo em `dados\comparacoes\<id>\resultado.json`, o arquivo para levar e trazer da máquina final.
-//! Desenho e formato: `docs/PLANO_COMPARAR.md`.
+//! Desenho e formato: `docs/COMPARAR.md`.
 //!
 //! Uma rodada de cada vez, numa thread: modelo a modelo (a base primeiro), cenário a cenário. As perguntas passam
 //! pela mesma fila dos clientes (pergunta avulsa; o Escolher pela fila urgente), com temperatura 0. Um modelo que não
@@ -1122,7 +1122,7 @@ mod testes {
         assert_eq!(r["modelo"], BASE_SUGERIDA);
         let (cs, _) = cenarios(Path::new("nao-existe"));
         let (feitos, faltam) = da_referencia(&r, &cs);
-        assert_eq!(faltam, 0, "cenários mudaram depois da medição: rode de novo e extraia a referência (docs/PLANO_COMPARAR.md §6b)");
+        assert_eq!(faltam, 0, "cenários mudaram depois da medição: rode de novo e extraia a referência (docs/COMPARAR.md §6b)");
         assert_eq!(feitos.len(), cs.len());
     }
 
