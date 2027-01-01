@@ -1,4 +1,4 @@
-"""Gera as imagens sintéticas da comparação de modelos e o que depende delas (docs/PLANO_COMPARAR.md §3):
+"""Gera as imagens sintéticas da comparação de modelos e o que depende delas (docs/COMPARAR.md §3):
 
 - `nucleo/comparacao/imagens/img-NNN.png` — formas grandes, fundo liso, cores básicas, texto em fonte grande;
 - `nucleo/comparacao/cenarios/imagem.json` — um cenário por imagem, com a pergunta e o esperado;

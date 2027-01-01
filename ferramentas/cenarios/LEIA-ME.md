@@ -1,6 +1,6 @@
 # Geradores dos cenários da comparação
 
-Os cenários da tela **Comparar modelos** (`docs/PLANO_COMPARAR.md` §3) vêm destes scripts. Cada um tem o conteúdo
+Os cenários da tela **Comparar modelos** (`docs/COMPARAR.md` §3) vêm destes scripts. Cada um tem o conteúdo
 como dados em Python, **calcula** os esperados (contas, datas, feriados, força bruta nos quebra-cabeças) e grava um
 arquivo em `nucleo/comparacao/cenarios/` (UTF-8 sem BOM, LF). Rodar de novo gera os mesmos bytes.
 

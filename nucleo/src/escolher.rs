@@ -1,6 +1,6 @@
 //! O nível "Escolher": o modelo lê a situação e devolve a probabilidade de cada opção de uma lista numa leitura só
 //! — nada é escrito, nada é sorteado, nada precisa ser interpretado. A camada aprendida (`crate::aprendizado`)
-//! corrige o palpite com o que deu certo em situações parecidas. Desenho: `docs/PLANO_ESCOLHER.md`.
+//! corrige o palpite com o que deu certo em situações parecidas. Desenho: `docs/ESCOLHER.md`.
 //!
 //! Como:
 //! 1. o prompt põe o que é estável antes (a ficha da sessão + o papel; a lista de ações) e a situação por último,

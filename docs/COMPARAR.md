@@ -1,4 +1,4 @@
-# Plano — tela "Comparar modelos"
+# Tela "Comparar modelos": como foi desenhada
 
 > Pedido do dono (20/12/2026): uma tela nova, com item próprio no menu, para comparar modelos no que o projeto usa.
 > Em português, com resultados em JSON, para rodar a mesma comparação na máquina final.

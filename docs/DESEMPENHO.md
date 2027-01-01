@@ -262,7 +262,7 @@ Dados: `.docs/validacoes/motor-llm-escolher-2026-12-20/`.
   - a cópia exportada/importada escolhe igual;
   - reprocessar com a água a −5 volta A para fugir;
   - zerar volta ao palpite.
-- **Por que o desenho mudou** (A3 e A7 do `PLANO_ESCOLHER.md`): com um limiar de 3% para explorar, ou com o ajuste
+- **Por que o desenho mudou** (A3 e A7 do `ESCOLHER.md`): com um limiar de 3% para explorar, ou com o ajuste
   somado ao palpite (com teto), a escolha nunca virava.
 
 **Camada aprendida:** decidir com 20 mil experiências leva ~1 ms de CPU, nos testes de unidade.

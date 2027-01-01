@@ -1,5 +1,5 @@
 """Confere os cenários da comparação de modelos (`nucleo/comparacao/cenarios/*.json`) contra o contrato do
-`docs/PLANO_COMPARAR.md` §3 — o formato que o executor em Rust lê.
+`docs/COMPARAR.md` §3 — o formato que o executor em Rust lê.
 
   python ferramentas/conferir_cenarios.py              # todos os tipos
   python ferramentas/conferir_cenarios.py json escolher  # só esses (útil enquanto se escreve)

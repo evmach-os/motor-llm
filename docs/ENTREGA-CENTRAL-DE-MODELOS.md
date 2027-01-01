@@ -2,7 +2,7 @@
 
 > 23/12/2026. **Implementado e compilado. Nada foi testado:** o motor não foi aberto, nenhuma suíte rodou e nenhum modelo foi baixado.
 > A exceção é a otimização de malha, medida fora do motor com a sua espada.
-> Memória e tempo são estimativas. Plano de origem: [PLANO_CENTRAL_MODELOS.md](PLANO_CENTRAL_MODELOS.md).
+> Memória e tempo são estimativas.
 
 ## O que entrou
 

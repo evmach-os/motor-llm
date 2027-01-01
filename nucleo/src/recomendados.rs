@@ -1,6 +1,6 @@
 //! Os modelos recomendados para rodar junto com o jogo, por faixa de memória: o que cada um faz bem e as
 //! medidas desta máquina de referência nas tarefas de um NPC (`nucleo/examples/medir_npc.rs`). As medidas
-//! vêm de `recomendados-medidas.json`, gerado da medição (ver `docs/PLANO_RECOMENDACOES.md`).
+//! vêm de `recomendados-medidas.json`, gerado da medição (ver `docs/DESEMPENHO.md`).
 
 use crate::catalogo;
 use crate::config::{ConfigModelo, FormatoCache, PrecisaoPesos};

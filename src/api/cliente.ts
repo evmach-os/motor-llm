@@ -381,7 +381,7 @@ export const api = {
   limparChamadas: () => chamar<{ ok: boolean; apagadas: number }>('DELETE', '/online/chamadas'),
   retencaoOnline: () => chamar<EstadoRetencao>('GET', '/online/depuracao'),
   gravarRetencaoOnline: (r: RetencaoOnline) => chamar<EstadoRetencao>('PUT', '/online/depuracao', r),
-  // ─── Comparar modelos (docs/PLANO_COMPARAR.md §5) ───
+  // ─── Comparar modelos (docs/COMPARAR.md §5) ───
   /** Os 7 tipos de cenário (com os extras da pasta) e a base sugerida. */
   comparacaoCatalogo: () => chamar<CatalogoComparacao>('GET', '/comparacao/catalogo'),
   /** Começa uma rodada (uma de cada vez). `por_tipo` 0 = todos os cenários. */

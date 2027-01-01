@@ -473,7 +473,7 @@ try {
   registrar('tarefa da validação zerada (o aprendizado do dono fica intacto)', false, e.message.split('\n')[0])
 }
 
-// 12) Comparar modelos (docs/PLANO_COMPARAR.md): a tela, o catálogo e uma rodada curta (1 cenário por tipo, o
+// 12) Comparar modelos (docs/COMPARAR.md): a tela, o catálogo e uma rodada curta (1 cenário por tipo, o
 // modelo padrão contra ele mesmo), apagada no fim — os dados do dono ficam como estavam.
 // 12a) a tela
 try {

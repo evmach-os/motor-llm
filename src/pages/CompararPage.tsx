@@ -1,7 +1,7 @@
 // Comparar modelos: roda os mesmos cenários (os 7 tipos do que o projeto usa) em vários modelos, confere as
 // respostas sem modelo juiz e mostra cada um contra a base (o Gemma 4 E4B). Uma rodada de cada vez; o
 // resultado vai para dados\comparacoes\<id>\resultado.json, que é o arquivo para levar e trazer da máquina
-// final. Desenho: docs/PLANO_COMPARAR.md.
+// final. Desenho: docs/COMPARAR.md.
 import { useMemo, useRef, useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { ChevronDown, ChevronRight, FolderOpen, Scale } from 'lucide-react'
